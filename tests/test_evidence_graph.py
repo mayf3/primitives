@@ -463,7 +463,7 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
         self.assertTrue(first["compiler_revision"])
         self.assertEqual(len(first["compiler_revision"]), 32)
         code = self.root / "src/service.py"
-        code.write_text("def apply_transition(state, event):\\n    return 'changed'\\n", encoding="utf-8")
+        code.write_text("def apply_transition(state, event):\n    return 'changed'\n", encoding="utf-8")
         second = assess(self.root)["evidence-graph.json"]
         self.assertNotEqual(first["build_id"], second["build_id"])
 
@@ -483,7 +483,7 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
                     item["coordinate"]["sha256"] = receipt_hash
                     rows[index] = node(**item)
                     break
-        authority.write_text("\\n".join(rows), encoding="utf-8")
+        authority.write_text("\n".join(rows), encoding="utf-8")
         result = self.run_cli("validate")
         self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(self.graph_nodes()["TEST-001"]["evidence_status"], "UNKNOWN")
@@ -499,7 +499,7 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
                     item.pop("test_source", None)
                     rows[index] = node(**item)
                     break
-        authority.write_text("\\n".join(rows), encoding="utf-8")
+        authority.write_text("\n".join(rows), encoding="utf-8")
         result = self.run_cli("validate")
         self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(self.graph_nodes()["TEST-001"]["evidence_status"], "UNKNOWN")
