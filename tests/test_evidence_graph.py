@@ -1,6 +1,7 @@
 from __future__ import annotations
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -440,7 +441,7 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
         for seed in ("1", "3", "7", "12", "82"):
             result = subprocess.run(
                 [sys.executable, str(SCRIPT), "validate", "--project", str(self.root)],
-                env={**__import__("os").environ, "PYTHONHASHSEED": seed},
+                env={**os.environ, "PYTHONHASHSEED": seed},
                 text=True, capture_output=True, timeout=10)
             self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
             graph = json.loads((self.root / ".evidence-graph/evidence-graph.json").read_text())
@@ -453,7 +454,7 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
         result = self.run_cli("validate")
         self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
         report = json.loads((self.root / ".evidence-graph/coverage-report.json").read_text())
-        self.assertIn("PROBE_SCOPE_MISMATCH", report["failure_codes"]["stale"])
+        self.assertIn("PROBE_STALE", report["failure_codes"]["stale"])
 
 
 if __name__=="__main__":
