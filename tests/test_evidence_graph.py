@@ -427,9 +427,9 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
         receipt = {"schema": "core-model-pilot-test-run/v1",
                    "node_version": "v26.7.0", "started_at": "2026-11-27T23:34:13Z"}
         self.assertEqual(adapted_field(receipt, "toolchain", (("core-model-pilot-test-run/v1", "node_version"),)),
-                         "v26.7.0")
+                         ("v26.7.0", "node_version"))
         self.assertEqual(adapted_field(receipt, "executed_at", (("core-model-pilot-test-run/v1", "started_at"),)),
-                         "2026-11-27T23:34:13Z")
+                         ("2026-11-27T23:34:13Z", "started_at"))
 
     def test_build_id_is_stable_when_multiple_receipt_bindings_are_missing(self):
         self.valid_fixture()
