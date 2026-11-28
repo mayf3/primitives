@@ -1,0 +1,30 @@
+{
+  "schema": "gate-profile/v1",
+  "project": "fixture-release-integrity",
+  "checks": [
+    {
+      "id": "c1b",
+      "type": "unique_key_hash",
+      "ledger_path": "exports/ledger.jsonl",
+      "key_pointer": "/releaseId",
+      "hash_pointer": "/contentSha256"
+    },
+    {
+      "id": "c2b",
+      "type": "count_equals",
+      "declared_path": "exports/releases/map-release-v1-1-5/release.json",
+      "declared_pointer": "/meta/episodeCount",
+      "actual_path": "exports/releases/map-release-v1-1-5/content.json",
+      "actual_pointer": "/episodes"
+    }
+  ],
+  "gates": [
+    {
+      "id": "G-RELEASE-INTEGRITY",
+      "checks": [
+        "c1b",
+        "c2b"
+      ]
+    }
+  ]
+}

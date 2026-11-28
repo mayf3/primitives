@@ -1,0 +1,5 @@
+{
+  "control": "removed-evidence-must-fail",
+  "outcome": "detected",
+  "detail": "deleting evidence.md made the gate fail as required"
+}

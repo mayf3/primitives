@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mayf3.github.io/primitives/schemas/gate-profile-v1.schema.json",
+  "title": "Gate profile (project-owned) | gate-profile/v1",
+  "description": "Declares, in the consuming project's own vocabulary, which evidence each business gate requires. The validator interprets this profile; the profile itself remains project authority. A profile declaring no gates can never yield a pass.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "project", "checks", "gates"],
+  "properties": {
+    "schema": { "const": "gate-profile/v1" },
+    "project": { "type": "string", "minLength": 1, "description": "Owning project identifier; business semantics stay in the project." },
+    "description": { "type": "string" },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/check" }
+    },
+    "gates": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Each check must be assigned to exactly one gate; gates pass only when every assigned check passes.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "checks"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "description": { "type": "string" },
+          "checks": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+        }
+      }
+    },
+    "negative_controls": {
+      "type": "array",
+      "description": "Controls whose receipt must record outcome=detected (the control caught a deliberately broken input).",
+      "items": { "$ref": "#/$defs/control" }
+    },
+    "positive_controls": {
+      "type": "array",
+      "description": "Controls whose receipt must record outcome=passed.",
+      "items": { "$ref": "#/$defs/control" }
+    }
+  },
+  "$defs": {
+    "control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "receipt"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "receipt": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    },
+    "check": {
+      "type": "object",
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "type": { "enum": ["file_present", "not_placeholder", "ref_resolves", "sha256_matches",
+                            "count_equals", "unique_key_hash", "doc_count_matches", "control_receipt"] },
+        "path": { "type": "string", "description": "Repository-relative path (never absolute, no '..')." },
+        "pointer": { "type": "string", "description": "JSON pointer into the document at path." },
+        "scope": { "type": "string", "description": "ref_resolves only: resolved paths must start with this prefix." },
+        "expected_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "declared_path": { "type": "string" },
+        "declared_pointer": { "type": "string" },
+        "actual_path": { "type": "string" },
+        "actual_pointer": { "type": "string" },
+        "ledger_path": { "type": "string" },
+        "key_pointer": { "type": "string" },
+        "hash_pointer": { "type": "string" },
+        "doc_path": { "type": "string" },
+        "pattern": { "type": "string", "description": "Regex whose first group captures the declared count." },
+        "tests_glob": { "type": "string" },
+        "count_pattern": { "type": "string" },
+        "placeholder_tokens": { "type": "array", "items": { "type": "string" } },
+        "min_substantive_chars": { "type": "integer", "minimum": 1 },
+        "expect": { "enum": ["detected", "passed"] }
+      }
+    }
+  }
+}

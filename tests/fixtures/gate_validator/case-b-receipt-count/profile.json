@@ -1,0 +1,22 @@
+{
+  "schema": "gate-profile/v1",
+  "project": "fixture-receipt-count",
+  "checks": [
+    {
+      "id": "b1",
+      "type": "doc_count_matches",
+      "doc_path": "docs/acceptance.md",
+      "pattern": "(\\d+)/\\d+ OK",
+      "tests_glob": "tests/*.py",
+      "count_pattern": "^def test_"
+    }
+  ],
+  "gates": [
+    {
+      "id": "G-RECEIPT-COUNT",
+      "checks": [
+        "b1"
+      ]
+    }
+  ]
+}

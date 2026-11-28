@@ -1,0 +1,385 @@
+#!/usr/bin/env python3
+"""Gate non-bypass validator: missing or placeholder evidence can never pass.
+
+Each consuming project owns a gate profile (schemas/gate-profile-v1.schema.json)
+describing, in its own business vocabulary, which evidence its gates require.
+This tool interprets that profile against the project tree and emits a typed
+receipt. It reuses the Evidence Graph receipt discipline (schema versioning,
+sha256 bindings, exact revisions) but is deliberately not a second Evidence
+Graph: it checks content-level gate semantics - placeholder evidence,
+unresolvable references, duplicate identity bindings, declared-vs-actual
+counts - that an ID/link graph cannot express.
+
+Non-bypass rules enforced here:
+- A profile declaring no gates, or a missing profile, is a failure, not a pass.
+- Every check must be explicitly assigned to a gate; unassigned checks are a
+  profile error, never silently skipped.
+- Absent, unreadable or ambiguous evidence is FAIL or UNKNOWN, never PASS.
+- Control receipts must show the recorded outcome the profile demands.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+PROFILE_SCHEMA = "gate-profile/v1"
+RECEIPT_SCHEMA = "gate-validation/v1"
+CHECK_TYPES = ("file_present", "not_placeholder", "ref_resolves", "sha256_matches",
+               "count_equals", "unique_key_hash", "doc_count_matches", "control_receipt")
+REQUIRED_FIELDS = {
+    "file_present": ("path",),
+    "not_placeholder": ("path",),
+    "ref_resolves": ("path", "pointer"),
+    "sha256_matches": ("path", "expected_sha256"),
+    "count_equals": ("declared_path", "declared_pointer", "actual_path", "actual_pointer"),
+    "unique_key_hash": ("ledger_path", "key_pointer", "hash_pointer"),
+    "doc_count_matches": ("doc_path", "pattern", "tests_glob", "count_pattern"),
+    "control_receipt": ("path", "expect"),
+}
+OPTIONAL_FIELDS = {
+    "not_placeholder": {"placeholder_tokens", "min_substantive_chars"},
+    "ref_resolves": {"scope"},
+    "control_receipt": set(),
+}
+
+
+class ProfileError(Exception):
+    """The profile cannot be interpreted; this is an input error, not a gate failure."""
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def resolve_pointer(document, pointer: str):
+    if pointer in ("", "/"):
+        return document
+    if not pointer.startswith("/"):
+        raise KeyError(f"Unsupported JSON pointer: {pointer!r}")
+    current = document
+    for token in pointer[1:].split("/"):
+        token = token.replace("~1", "/").replace("~0", "~")
+        if isinstance(current, dict):
+            if token not in current:
+                raise KeyError(f"Pointer member missing: {token!r}")
+            current = current[token]
+        elif isinstance(current, list):
+            if not token.isdigit() or int(token) >= len(current):
+                raise KeyError(f"Pointer index missing: {token!r}")
+            current = current[int(token)]
+        else:
+            raise KeyError(f"Pointer descends into a scalar at {token!r}")
+    return current
+
+
+def load_json(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def project_file(root: Path, relative: str, *, must_exist: bool = True) -> Path:
+    if not isinstance(relative, str) or not relative or Path(relative).is_absolute() \
+            or ".." in Path(relative).parts:
+        raise ProfileError(f"Expected a repository-relative path: {relative!r}")
+    path = root / relative
+    if must_exist and not path.is_file():
+        raise ProfileError(f"Profile path does not exist: {relative}")
+    return path
+
+
+def validate_profile(profile) -> None:
+    if not isinstance(profile, dict) or profile.get("schema") != PROFILE_SCHEMA:
+        raise ProfileError(f"Profile schema must be {PROFILE_SCHEMA!r}")
+    if not isinstance(profile.get("project"), str) or not profile["project"]:
+        raise ProfileError("Profile must name its project")
+    checks = profile.get("checks")
+    gates = profile.get("gates")
+    if not isinstance(checks, list) or not checks:
+        raise ProfileError("Profile must declare at least one check")
+    if not isinstance(gates, list) or not gates:
+        raise ProfileError("Profile must declare at least one gate; an empty profile is never a pass")
+    seen: set[str] = set()
+    for check in checks:
+        if not isinstance(check, dict) or check.get("id") in (None, ""):
+            raise ProfileError(f"Malformed check: {check!r}")
+        if check["id"] in seen:
+            raise ProfileError(f"Duplicate check id: {check['id']}")
+        seen.add(check["id"])
+        kind = check.get("type")
+        if kind not in CHECK_TYPES:
+            raise ProfileError(f"Unknown check type: {kind!r}")
+        missing = [field for field in REQUIRED_FIELDS[kind] if field not in check]
+        if missing:
+            raise ProfileError(f"Check {check['id']} ({kind}) misses fields: {missing}")
+        glob_value = check.get("tests_glob")
+        if glob_value is not None and (Path(glob_value).is_absolute() or ".." in Path(glob_value).parts):
+            raise ProfileError(f"Check {check['id']} glob must stay inside the project: {glob_value!r}")
+        path_value = check.get("path") or check.get("ledger_path") or check.get("declared_path") \
+            or check.get("doc_path")
+        if path_value is not None and (Path(path_value).is_absolute() or ".." in Path(path_value).parts):
+            raise ProfileError(f"Check {check['id']} path must stay inside the project: {path_value!r}")
+        unexpected = set(check) - {"id", "type", "description", *REQUIRED_FIELDS[kind],
+                                   *OPTIONAL_FIELDS.get(kind, set())}
+        if unexpected:
+            raise ProfileError(f"Check {check['id']} has unsupported fields: {sorted(unexpected)}")
+    referenced: set[str] = set()
+    for gate in gates:
+        if not isinstance(gate, dict) or not isinstance(gate.get("id"), str) or not gate["id"] \
+                or not isinstance(gate.get("checks"), list) or not gate["checks"]:
+            raise ProfileError(f"Malformed gate: {gate!r}")
+        for check_id in gate["checks"]:
+            if check_id not in seen:
+                raise ProfileError(f"Gate {gate['id']} references unknown check: {check_id}")
+            if check_id in referenced:
+                raise ProfileError(f"Check assigned to multiple gates: {check_id}")
+            referenced.add(check_id)
+    if referenced != seen:
+        raise ProfileError(f"Checks assigned to no gate: {sorted(seen - referenced)}")
+    for kind, field in (("negative_controls", "receipt"), ("positive_controls", "receipt")):
+        for control in profile.get(kind, []) or []:
+            if not isinstance(control, dict) or not control.get("id") or field not in control:
+                raise ProfileError(f"Malformed {kind} entry: {control!r}")
+
+
+def is_placeholder(text: str, tokens: list[str], min_substantive: int) -> bool:
+    body = []
+    for line in text.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith(("#", ">", "-", "*", "+")):
+            continue
+        body.append(stripped)
+    normalized = "\n".join(body).casefold()
+    for token in tokens:
+        normalized = normalized.replace(token.casefold(), "")
+    substantive = len(re.findall(r"[a-z0-9\u4e00-\u9fff]", normalized))
+    return substantive < min_substantive
+
+
+def run_check(check: dict, root: Path) -> dict:
+    kind = check["type"]
+    result = {"id": check["id"], "type": kind, "status": "FAIL", "code": "", "detail": ""}
+
+    def fail(code: str, detail: str) -> dict:
+        result.update(code=code, detail=detail)
+        return result
+
+    def unknown(code: str, detail: str) -> dict:
+        result.update(status="UNKNOWN", code=code, detail=detail)
+        return result
+
+    def passed(detail: str = "") -> dict:
+        result.update(status="PASS", detail=detail)
+        return result
+
+    try:
+        if kind == "file_present":
+            path = project_file(root, check["path"], must_exist=False)
+            if not path.is_file():
+                return fail("REQUIRED_FILE_MISSING", f"{check['path']} is absent")
+            return passed(f"{check['path']} present ({path.stat().st_size} bytes)")
+
+        if kind == "not_placeholder":
+            path = project_file(root, check["path"], must_exist=False)
+            if not path.is_file():
+                return fail("EVIDENCE_FILE_MISSING", f"{check['path']} is absent")
+            tokens = check.get("placeholder_tokens") or ["todo", "tbd", "待定", "尚未", "未实测"]
+            minimum = int(check.get("min_substantive_chars", 20))
+            if is_placeholder(path.read_text(encoding="utf-8", errors="replace"),
+                              tokens, minimum):
+                return fail("PLACEHOLDER_ONLY",
+                            f"{check['path']} carries no substantive evidence beyond placeholders")
+            return passed(f"{check['path']} carries substantive content")
+
+        if kind == "ref_resolves":
+            document = load_json(project_file(root, check["path"]))
+            try:
+                value = resolve_pointer(document, check["pointer"])
+            except KeyError as error:
+                return unknown("REF_TARGET_MISSING", str(error))
+            if not isinstance(value, str) or not value.strip():
+                return fail("REF_EMPTY", f"{check['pointer']} is empty or not a string")
+            if value.startswith("http://"):
+                return fail("INSECURE_URL", f"{check['pointer']} uses http://")
+            if value.startswith("https://"):
+                return passed("external https reference recorded (not dereferenced)")
+            if ".." in Path(value).parts or Path(value).is_absolute():
+                return fail("REF_ESCAPES_ROOT", f"{value!r} is not repository-relative")
+            target = root / value
+            if not target.is_file():
+                return fail("REF_UNRESOLVED", f"{check['pointer']} -> {value!r} does not exist")
+            scope = check.get("scope")
+            if scope and not Path(value).as_posix().startswith(scope):
+                return fail("REF_OUT_OF_SCOPE",
+                            f"{value!r} is outside the declared scope {scope!r}")
+            return passed(f"{check['pointer']} resolves to {value}")
+
+        if kind == "sha256_matches":
+            path = project_file(root, check["path"], must_exist=False)
+            if not path.is_file():
+                return fail("EVIDENCE_FILE_MISSING", f"{check['path']} is absent")
+            actual = sha256_file(path)
+            expected = check["expected_sha256"]
+            if actual != expected:
+                return fail("HASH_MISMATCH",
+                            f"{check['path']} is {actual[:16]}…, profile pins {expected[:16]}…")
+            return passed(f"{check['path']} matches the pinned digest")
+
+        if kind == "count_equals":
+            declared = resolve_pointer(load_json(project_file(root, check["declared_path"])),
+                                       check["declared_pointer"])
+            actual_doc = load_json(project_file(root, check["actual_path"]))
+            actual = resolve_pointer(actual_doc, check["actual_pointer"])
+            if not isinstance(declared, int) or isinstance(declared, bool):
+                return unknown("DECLARED_COUNT_NOT_NUMERIC", f"{check['declared_pointer']} is not an integer")
+            actual_count = len(actual) if isinstance(actual, list) else actual
+            if not isinstance(actual_count, int):
+                return unknown("ACTUAL_COUNT_NOT_COUNTABLE", f"{check['actual_pointer']} is not countable")
+            if declared != actual_count:
+                return fail("COUNT_MISMATCH",
+                            f"{check['declared_path']}:{check['declared_pointer']} declares {declared}, "
+                            f"{check['actual_path']}:{check['actual_pointer']} has {actual_count}")
+            return passed(f"declared {declared} == actual {actual_count}")
+
+        if kind == "unique_key_hash":
+            ledger_path = project_file(root, check["ledger_path"])
+            text = ledger_path.read_text(encoding="utf-8")
+            records = [json.loads(line) for line in text.splitlines() if line.strip()] \
+                if ledger_path.suffix in (".jsonl", ".ndjson") else load_json(ledger_path)
+            if not isinstance(records, list):
+                return unknown("LEDGER_NOT_A_LIST", f"{check['ledger_path']} is not a record list")
+            bindings: dict[str, str] = {}
+            for index, record in enumerate(records):
+                try:
+                    key = resolve_pointer(record, check["key_pointer"])
+                    digest = resolve_pointer(record, check["hash_pointer"])
+                except KeyError as error:
+                    return unknown("LEDGER_RECORD_INCOMPLETE",
+                                   f"record {index}: {error}; it contributes no coverage")
+                if not isinstance(key, str) or not isinstance(digest, str):
+                    return unknown("LEDGER_RECORD_INCOMPLETE", f"record {index} fields are not strings")
+                previous = bindings.get(key)
+                if previous is not None and previous != digest:
+                    return fail("DUPLICATE_KEY_WITH_DIFFERENT_CONTENT",
+                                f"{key!r} is bound to two different content digests")
+                bindings[key] = digest
+            return passed(f"{len(bindings)} identity bindings, each bound to exactly one digest")
+
+        if kind == "doc_count_matches":
+            doc_path = project_file(root, check["doc_path"])
+            declared_match = re.search(check["pattern"], doc_path.read_text(encoding="utf-8"))
+            if not declared_match:
+                return unknown("DECLARED_COUNT_NOT_FOUND",
+                               f"{check['doc_path']} never states the claimed count")
+            declared = int(declared_match.group(1))
+            actual = 0
+            files = sorted(root.glob(check["tests_glob"]))
+            if not files:
+                return unknown("TEST_FILES_MISSING", f"no files match {check['tests_glob']!r}")
+            for path in files:
+                actual += len(re.findall(check["count_pattern"],
+                                         path.read_text(encoding="utf-8", errors="replace"), re.M))
+            if declared != actual:
+                return fail("RECEIPT_COUNT_MISMATCH",
+                            f"{check['doc_path']} claims {declared} but {check['tests_glob']} "
+                            f"contains {actual}")
+            return passed(f"declared {declared} == counted {actual}")
+
+        if kind == "control_receipt":
+            path = project_file(root, check["path"], must_exist=False)
+            if not path.is_file():
+                return fail("CONTROL_NOT_EXECUTED", f"{check['path']} is absent; "
+                            "an unexecuted control can never support a pass")
+            receipt = load_json(path)
+            outcome = receipt.get("outcome")
+            if outcome != check["expect"]:
+                return fail("CONTROL_OUTCOME_WRONG",
+                            f"{check['path']} records outcome {outcome!r}, profile demands "
+                            f"{check['expect']!r}")
+            return passed(f"control executed with outcome {outcome!r}")
+
+        return unknown("CHECK_TYPE_UNHANDLED", kind)  # pragma: no cover
+    except ProfileError:
+        raise
+    except (OSError, ValueError, KeyError) as error:
+        return unknown("CHECK_INPUT_UNREADABLE", f"{type(error).__name__}: {error}")
+
+
+def git_head(root: Path) -> str | None:
+    try:
+        result = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True,
+                                text=True, timeout=10)
+        return result.stdout.strip() or None if result.returncode == 0 else None
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+
+
+def evaluate(profile_path: Path, root: Path) -> dict:
+    profile = load_json(profile_path)
+    validate_profile(profile)
+    results = {check["id"]: run_check(check, root) for check in profile["checks"]}
+    gates = []
+    for gate in profile["gates"]:
+        statuses = [results[check_id] for check_id in gate["checks"]]
+        gate_status = "PASS" if all(item["status"] == "PASS" for item in statuses) else \
+            "UNKNOWN" if any(item["status"] == "UNKNOWN" for item in statuses) else "FAIL"
+        gates.append({"id": gate["id"], "status": gate_status,
+                      "checks": [results[check_id] for check_id in gate["checks"]]})
+    controls = []
+    for kind, expect in (("negative_controls", "detected"), ("positive_controls", "passed")):
+        for control in profile.get(kind) or []:
+            outcome = run_check({"id": control["id"], "type": "control_receipt",
+                                 "path": control["receipt"], "expect": expect}, root)
+            controls.append({"role": kind, **outcome})
+    overall = "PASS" if all(gate["status"] == "PASS" for gate in gates) \
+        and all(control["status"] == "PASS" for control in controls) else "FAIL"
+    return {
+        "schema": RECEIPT_SCHEMA,
+        "project": profile["project"],
+        "profile": str(profile_path),
+        "profile_sha256": sha256_file(profile_path),
+        "project_root": str(root),
+        "git_head": git_head(root),
+        "overall": overall,
+        "gates": gates,
+        "controls": controls,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    check = sub.add_parser("check", help="Evaluate a project's gate profile against its tree")
+    check.add_argument("--profile", type=Path, required=True, help="Project-owned gate profile JSON")
+    check.add_argument("--root", type=Path, required=True, help="Project tree the profile describes")
+    check.add_argument("--output", type=Path, help="Write the gate-validation receipt here")
+    args = parser.parse_args()
+    if args.command != "check":  # pragma: no cover
+        parser.error("unsupported command")
+    root = args.root.resolve()
+    if not root.is_dir():
+        print(f"FAIL: project root is not a directory: {root}", file=sys.stderr)
+        return 2
+    try:
+        receipt = evaluate(args.profile.resolve(), root)
+    except (ProfileError, OSError, ValueError) as error:
+        print(f"FAIL: {error}", file=sys.stderr)
+        return 2
+    rendered = json.dumps(receipt, ensure_ascii=False, indent=2) + "\n"
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        temporary = args.output.with_name(args.output.name + ".tmp")
+        temporary.write_text(rendered, encoding="utf-8")
+        temporary.replace(args.output)
+    print(rendered, end="")
+    return 0 if receipt["overall"] == "PASS" else 1
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except KeyboardInterrupt:  # pragma: no cover
+        sys.exit(130)

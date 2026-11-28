@@ -1,0 +1,34 @@
+{
+  "schema": "gate-profile/v1",
+  "project": "fixture-verified-without-evidence",
+  "checks": [
+    {
+      "id": "a1",
+      "type": "file_present",
+      "path": "source-data/tent/blockers.csv",
+      "description": "疑点登记表必须存在，verified 才允许全关判断"
+    },
+    {
+      "id": "a2",
+      "type": "not_placeholder",
+      "path": "content/projects/tent/evidence.md"
+    },
+    {
+      "id": "a3",
+      "type": "ref_resolves",
+      "path": "source-data/tent/workflow.json",
+      "pointer": "/status_history/0/evidence_ref",
+      "scope": "source-data/tent/"
+    }
+  ],
+  "gates": [
+    {
+      "id": "G-VERIFIED-EVIDENCE",
+      "checks": [
+        "a1",
+        "a2",
+        "a3"
+      ]
+    }
+  ]
+}
