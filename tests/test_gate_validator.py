@@ -42,6 +42,12 @@ class ProfileValidationTests(unittest.TestCase):
         # Regression: primitives/.gitignore has a bare `data/` rule that once
         # silently dropped a fixture file from the commit, so the fixture was
         # green on disk and red on CI checkout. Guard against that class.
+        probe = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=ROOT,
+                               capture_output=True, text=True)
+        if probe.returncode != 0:
+            # Without repository context every file is "untracked" by
+            # definition; the assertion is only meaningful in a real checkout.
+            self.skipTest("not inside a git checkout")
         tracked = subprocess.run(["git", "ls-files", "tests/fixtures"], cwd=ROOT,
                                  capture_output=True, text=True, check=True).stdout.splitlines()
         tracked_set = set(tracked)
