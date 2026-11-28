@@ -81,9 +81,12 @@ jobs:
               local = root / repo
               local.mkdir(parents=True)
               subprocess.run(["git", "init", "--bare", "-q", str(local)], check=True)
-              for revision in sorted(revisions):
-                  subprocess.run(["git", "-C", str(local), "fetch", "--no-tags", "--depth=1", "--quiet",
-                                  f"https://github.com/mayf3/{repo}.git", revision], check=True, timeout=120)
+              # Fetch all exact fixture SHAs in one transaction. Repeated shallow
+              # fetches mutate the shared shallow file and can race Git's pack
+              # negotiation even in this sequential loop.
+              subprocess.run(["git", "-C", str(local), "fetch", "--no-tags", "--depth=1", "--quiet",
+                              f"https://github.com/mayf3/{repo}.git", *sorted(revisions)],
+                             check=True, timeout=240)
           PY
       - name: Compile three real Workflow fixtures and detect deliberate evidence drift
         run: |

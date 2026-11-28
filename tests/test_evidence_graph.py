@@ -427,9 +427,9 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
         receipt = {"schema": "core-model-pilot-test-run/v1",
                    "node_version": "v26.7.0", "started_at": "2026-11-27T23:34:13Z"}
         self.assertEqual(adapted_field(receipt, "toolchain", (("core-model-pilot-test-run/v1", "node_version"),)),
-                         "v26.7.0")
+                         ("v26.7.0", "node_version"))
         self.assertEqual(adapted_field(receipt, "executed_at", (("core-model-pilot-test-run/v1", "started_at"),)),
-                         "2026-11-27T23:34:13Z")
+                         ("2026-11-27T23:34:13Z", "started_at"))
 
     def test_build_id_is_stable_when_multiple_receipt_bindings_are_missing(self):
         self.valid_fixture()
@@ -453,8 +453,8 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
         self.probe_fixture(scope_change=True)
         result = self.run_cli("validate")
         self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
-        report = json.loads((self.root / ".evidence-graph/coverage-report.json").read_text())
-        self.assertIn("PROBE_STALE", report["failure_codes"]["stale"])
+        output = json.loads(result.stdout)
+        self.assertIn("PROBE_STALE", output["failure_codes"]["stale"])
 
 
     def test_compiler_revision_is_recorded_and_build_id_tracks_input(self):
@@ -487,6 +487,18 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
         result = self.run_cli("validate")
         self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(self.graph_nodes()["TEST-001"]["evidence_status"], "UNKNOWN")
+
+    def test_missing_bound_test_source_withdraws_test_coverage(self):
+        self.valid_fixture()
+        source = self.root / "test/test_service.py"
+        source.unlink()
+        result = self.run_cli("validate")
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(self.graph_nodes()["TEST-001"]["evidence_status"], "STALE")
+        self.assertIn("TEST_SOURCE_MISSING", self.stale_codes())
+        report = json.loads((self.root / ".evidence-graph/coverage-report.json").read_text())
+        row = next(item for item in report["tests"] if item["id"] == "TEST-001")
+        self.assertFalse(row["covered"])
 
     def test_missing_test_source_binding_keeps_passing_test_receipt_unknown(self):
         self.valid_fixture()

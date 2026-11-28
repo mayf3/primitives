@@ -210,8 +210,14 @@ class CoverageSnapshots:
             passed = observable_coverage(report)
             suffix = label.upper().replace("_", "-")
             identifier = f"{CLAIM}.{suffix}"
+            node_version = subprocess.run(["node", "--version"], capture_output=True, text=True,
+                                           check=True, timeout=10).stdout.strip()
+            lean_version = subprocess.run(["lean", "--version"], capture_output=True, text=True,
+                                          check=True, timeout=10).stdout.strip()
             receipt = {"status": "PASS_OBSERVABLE_TRANSITIONS" if passed else status,
                        "exit_code": 0 if passed else 1, "adapter_status": status,
+                       "toolchain": f"python-{sys.version.split()[0]}; {node_version}; {lean_version}",
+                       "executed_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
                        "evidence_bindings": bindings, "adapter_receipt_sha256": digest(json_bytes(report))}
             filename = f"adapter-{phase}-{label}.json"
             coord = self.material(filename, json_bytes(receipt), CORE_REVISION)
