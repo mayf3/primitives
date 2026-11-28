@@ -13,6 +13,22 @@ jobs:
         run: python3 tools/primitives.py validate
       - name: Check complete Lean source and domain ownership inventory
         run: python3 tools/verify_lean.py --check-layout
+      - name: Check the committed Lean receipt matches current sources
+        run: python3 tools/verify_lean.py --check-receipt
+      - name: Reject gate fixtures that ship broken or absent evidence
+        run: |
+          for fixture in tests/fixtures/gate_validator/*/profile.json; do
+            case_dir=$(dirname "$fixture")
+            if [ "$case_dir" = "tests/fixtures/gate_validator/positive" ]; then
+              python3 tools/gate_validator.py check --profile "$fixture" --root "$case_dir" \
+                --output "$RUNNER_TEMP/gate-positive.json"
+            else
+              if python3 tools/gate_validator.py check --profile "$fixture" --root "$case_dir" > /dev/null 2>&1; then
+                echo "non-bypass fixture unexpectedly passed: $case_dir"
+                exit 1
+              fi
+            fi
+          done
       - name: Check validator regression scenarios
         run: python3 -m unittest discover -s tests -v
   lean:

@@ -8,12 +8,13 @@
     "domains/agent-workflow/lean/AgentWorkflow/DueFeedHandoff.lean": "2ffb13be7cf376639f7582032bd6f650f61619bcd4d66d9310731e9616a07205",
     "domains/agent-workflow/lean/AgentWorkflow/Evidence.lean": "b924b4921ea8ae9171dacdc675920d600bc371a99720ba1b05b4208f89e30759",
     "domains/agent-workflow/lean/AgentWorkflow/ExecutionRecovery.lean": "35163771f51801a15ed4d9aaf441b52c427be98a4d6e57fcd7d566a039b8f1dc",
+    "domains/agent-workflow/lean/AgentWorkflow/ExecutionRecoveryDecision.lean": "e7a482fb905152c05d3257b6822a3d8f0c73c11c27d4e1feaf2e554850c79e0c",
     "domains/agent-workflow/lean/AgentWorkflow/GovernanceRecovery.lean": "71434a6539bd609e0ae5632ca13ab461a1485a6ed8ad53a0f7d30e51ebfaf922",
     "domains/agent-workflow/lean/AgentWorkflow/GovernanceTakeover.lean": "af653b819602de312665d2cc5ec0be693769ee7b61ce29e41f158794d53f27a6",
     "domains/agent-workflow/lean/AgentWorkflow/OriginalObligation.lean": "4cbe038da8dfb1200fc622af01bc646c7aac43652662869153a132e2ce9d6c90",
     "domains/agent-workflow/lean/AgentWorkflow/Outbox.lean": "39e58ab895c95b4e6d3299a38ccc09b21787b1b4b9d528a3c6340f41a83e0698",
     "domains/agent-workflow/lean/AgentWorkflow/Progress.lean": "09305a88c52b27ce311701a5896307be9b43808ecab8e4dfab1fd69bb857ed7a",
-    "domains/agent-workflow/lean/AgentWorkflow.lean": "699251b001ddb3f8490bb120d703dccf91ed94359b38cf96ed7e703c4fe55f39",
+    "domains/agent-workflow/lean/AgentWorkflow.lean": "a9e62f779d66e8801b0d21784eec3561680a3cf32740d0f04110844782436acc",
     "domains/design/lean/Design/Disclosure.lean": "25f99287edc8d86d97d30203befad89d2c37899f1af6487bcbae7d1e62ee9789",
     "domains/design/lean/Design.lean": "bacecb862dc737183f95af70ceedf5ece903194c5ff0b2ed42ac9c4bac812a3f",
     "domains/learning/lean/Learning/Identifiability.lean": "5d3473611828d4128d1cd376b904ff8cd4a42708e3c379362974fdb8e6428c10",
@@ -28,16 +29,17 @@
     "domains/writing/lean/Writing.lean": "30daeb6c10ee864ac70cf9243ab5994ebe641be115adadf5d370ee4bb366f705",
     "lake-manifest.json": "00d6cf90b0de4a988e7c2ebc39e675fa69aa73c11553a343ef483cbe6a2edab8",
     "lakefile.toml": "a7cbf5000b3be45bb67abc88865e7d819932eee7200e63b1e2bf9582d49ef873",
-    "lean-projects.json": "90b8579275e20f46808267df9964e1d55f991627a7b68f7e869faa831d942622",
+    "lean-projects.json": "383cd469543601c28c45d751f6da252563a92fccebeadecdf85ae6a30bcf78a0",
     "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "meta/lean/PrimitiveCore/Abstraction.lean": "e9dd5a196a2f7c1749aa1f5e251639ed9fa199cfd6fdbb5cfe1970fd7f02c12a",
     "meta/lean/PrimitiveCore/Contracts.lean": "28a30d31f90e4e3642e8c06ff156ceddf031f84011680ed2ebe21e7a41a28945",
-    "meta/lean/PrimitiveCore.lean": "c87886e5b7f4d464327786408b019ffcf8f8b500f2944b19a9d4d6cc66b8183c",
+    "meta/lean/PrimitiveCore/Refinement.lean": "62e6df895f2989cd7e23066a84d69e4d6d3557af36df466b4eb0fed8c8ad9745",
+    "meta/lean/PrimitiveCore.lean": "bc12a09d635876e9fe2f7efbd19c63e3d72a7983f31a98bb447697b395e1bf0d",
     "registry.json": "22e8dc754e6a3851679f238f8c4ded55c55dcdaf7a25cc525693ce97cbf41085",
-    "tools/verify_lean.py": "d89e8bf67143f091c7a24fd03fb2359c6c7858b6aaeff3b4cc1d823ae8fc0e11"
+    "tools/verify_lean.py": "c74ec450fafb5b1f633223886272017a84e1bad689574e7dedc73c8ad202a326"
   },
   "input_hashes_match_before_after": true,
-  "generated_axiom_audit_sha256": "91a5c082c65125bb21942c28cf23fd6f84d4268dc084b41cce0158263a31fecc",
+  "generated_axiom_audit_sha256": "ed7b2f4318afac0c944c4f718bf4a3871a3b80323ac225a1208004baadfa361d",
   "commands": [
     {
       "command": [
@@ -80,9 +82,9 @@
       "exit_code": 0
     }
   ],
-  "theorems_audited": 156,
-  "compiled_declarations_audited": 2188,
-  "compiled_theorems_audited": 840,
+  "theorems_audited": 160,
+  "compiled_declarations_audited": 2238,
+  "compiled_theorems_audited": 862,
   "compiled_audit_scope": "Every safe logical declaration in the registered modules",
   "unsafe_compiler_declarations_excluded": [
     "AgentWorkflow.DueFeedHandoff.FailureReport.noConfusion._cstage1",
@@ -229,6 +231,67 @@
     "AgentWorkflow.Evidence.sharedWrong._closed_1._cstage2",
     "AgentWorkflow.Evidence.sharedWrong._cstage1",
     "AgentWorkflow.Evidence.sharedWrong._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_1._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_10._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_11._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_12._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_13._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_14._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_15._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_16._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_17._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_18._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_19._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_2._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_20._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_21._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_22._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_23._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_24._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_25._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_26._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_27._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_3._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_4._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_5._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_6._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_7._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_8._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._closed_9._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._cstage1",
+    "AgentWorkflow.ExecutionRecovery.Decision.events._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.exportTable._cstage1",
+    "AgentWorkflow.ExecutionRecovery.Decision.exportTable._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.exportTable.match_1._cstage1",
+    "AgentWorkflow.ExecutionRecovery.Decision.exportTable.match_2._cstage1",
+    "AgentWorkflow.ExecutionRecovery.Decision.exportTable.match_3._cstage1",
+    "AgentWorkflow.ExecutionRecovery.Decision.exportTable.match_4._cstage1",
+    "AgentWorkflow.ExecutionRecovery.Decision.phases._closed_1._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.phases._closed_10._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.phases._closed_11._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.phases._closed_12._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.phases._closed_13._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.phases._closed_14._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.phases._closed_15._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.phases._closed_16._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.phases._closed_17._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.phases._closed_18._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.phases._closed_19._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.phases._closed_2._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.phases._closed_20._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.phases._closed_21._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.phases._closed_3._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.phases._closed_4._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.phases._closed_5._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.phases._closed_6._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.phases._closed_7._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.phases._closed_8._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.phases._closed_9._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.phases._cstage1",
+    "AgentWorkflow.ExecutionRecovery.Decision.phases._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.stepResult._cstage1",
+    "AgentWorkflow.ExecutionRecovery.Decision.stepResult._cstage2",
+    "AgentWorkflow.ExecutionRecovery.Decision.stepResult.match_1._cstage1",
     "AgentWorkflow.ExecutionRecovery.Event.noConfusion._cstage1",
     "AgentWorkflow.ExecutionRecovery.Event.noConfusion._cstage2",
     "AgentWorkflow.ExecutionRecovery.Event.noConfusion._rarg._cstage2",
@@ -595,6 +658,23 @@
     "List.foldl._at.AgentWorkflow.GovernanceTakeover.scan._spec_1._cstage2",
     "List.foldl._at._private.Life.Commitments.0.Life.Commitments.reprState.«_@».Life.Commitments._hyg.460._spec_4",
     "List.foldl._at._private.Life.Commitments.0.Life.Commitments.reprState.«_@».Life.Commitments._hyg.460._spec_4._cstage2",
+    "List.forIn'.loop._at.AgentWorkflow.ExecutionRecovery.Decision.exportTable._spec_1",
+    "List.forIn'.loop._at.AgentWorkflow.ExecutionRecovery.Decision.exportTable._spec_1._closed_1._cstage2",
+    "List.forIn'.loop._at.AgentWorkflow.ExecutionRecovery.Decision.exportTable._spec_1._closed_2._cstage2",
+    "List.forIn'.loop._at.AgentWorkflow.ExecutionRecovery.Decision.exportTable._spec_1._closed_3._cstage2",
+    "List.forIn'.loop._at.AgentWorkflow.ExecutionRecovery.Decision.exportTable._spec_1._closed_4._cstage2",
+    "List.forIn'.loop._at.AgentWorkflow.ExecutionRecovery.Decision.exportTable._spec_1._closed_5._cstage2",
+    "List.forIn'.loop._at.AgentWorkflow.ExecutionRecovery.Decision.exportTable._spec_1._closed_6._cstage2",
+    "List.forIn'.loop._at.AgentWorkflow.ExecutionRecovery.Decision.exportTable._spec_1._closed_7._cstage2",
+    "List.forIn'.loop._at.AgentWorkflow.ExecutionRecovery.Decision.exportTable._spec_1._closed_8._cstage2",
+    "List.forIn'.loop._at.AgentWorkflow.ExecutionRecovery.Decision.exportTable._spec_1._cstage2",
+    "List.forIn'.loop._at.AgentWorkflow.ExecutionRecovery.Decision.exportTable._spec_1._lambda_1._cstage2",
+    "List.forIn'.loop._at.AgentWorkflow.ExecutionRecovery.Decision.exportTable._spec_2",
+    "List.forIn'.loop._at.AgentWorkflow.ExecutionRecovery.Decision.exportTable._spec_2._cstage2",
+    "List.forIn'.loop._at.AgentWorkflow.ExecutionRecovery.Decision.exportTable._spec_3",
+    "List.forIn'.loop._at.AgentWorkflow.ExecutionRecovery.Decision.exportTable._spec_3._closed_1._cstage2",
+    "List.forIn'.loop._at.AgentWorkflow.ExecutionRecovery.Decision.exportTable._spec_3._closed_2._cstage2",
+    "List.forIn'.loop._at.AgentWorkflow.ExecutionRecovery.Decision.exportTable._spec_3._cstage2",
     "List.hasDecEq._at._private.Life.Commitments.0.Life.Commitments.decEqState.«_@».Life.Commitments._hyg.258._spec_1",
     "List.hasDecEq._at._private.Life.Commitments.0.Life.Commitments.decEqState.«_@».Life.Commitments._hyg.258._spec_1._cstage2",
     "List.repr._at._private.Life.Commitments.0.Life.Commitments.reprState.«_@».Life.Commitments._hyg.460._spec_1",
@@ -1132,6 +1212,9 @@
     "_private.AgentWorkflow.ExecutionRecovery.0.AgentWorkflow.ExecutionRecovery.reprPhase.«_@».AgentWorkflow.ExecutionRecovery._hyg.109._closed_9._cstage2",
     "_private.AgentWorkflow.ExecutionRecovery.0.AgentWorkflow.ExecutionRecovery.reprPhase.«_@».AgentWorkflow.ExecutionRecovery._hyg.109._cstage1",
     "_private.AgentWorkflow.ExecutionRecovery.0.AgentWorkflow.ExecutionRecovery.reprPhase.«_@».AgentWorkflow.ExecutionRecovery._hyg.109._cstage2",
+    "_private.AgentWorkflow.ExecutionRecoveryDecision.0.AgentWorkflow.ExecutionRecovery.Decision.stepResult.match_1.splitter._cstage1",
+    "_private.AgentWorkflow.ExecutionRecoveryDecision.0.AgentWorkflow.ExecutionRecovery.Decision.stepResult.match_1.splitter._cstage2",
+    "_private.AgentWorkflow.ExecutionRecoveryDecision.0.AgentWorkflow.ExecutionRecovery.Decision.stepResult.match_1.splitter._rarg._cstage2",
     "_private.AgentWorkflow.GovernanceRecovery.0.AgentWorkflow.GovernanceRecovery.binding._closed_1._cstage2",
     "_private.AgentWorkflow.GovernanceRecovery.0.AgentWorkflow.GovernanceRecovery.binding._closed_2._cstage2",
     "_private.AgentWorkflow.GovernanceRecovery.0.AgentWorkflow.GovernanceRecovery.binding._closed_3._cstage2",
@@ -1887,6 +1970,8 @@
     "_private.Video.Temporal.0.Video.Temporal.reprInterval.«_@».Video.Temporal._hyg.400._rarg._closed_8._cstage2",
     "_private.Video.Temporal.0.Video.Temporal.reprInterval.«_@».Video.Temporal._hyg.400._rarg._closed_9._cstage2",
     "_private.Video.Temporal.0.Video.Temporal.reprInterval.«_@».Video.Temporal._hyg.400._rarg._cstage2",
+    "main._cstage1",
+    "main._cstage2",
     "repr._at._private.Life.Commitments.0.Life.Commitments.reprState.«_@».Life.Commitments._hyg.460._spec_2",
     "repr._at._private.Life.Commitments.0.Life.Commitments.reprState.«_@».Life.Commitments._hyg.460._spec_2._cstage2"
   ],
@@ -1899,12 +1984,12 @@
     "meta": {
       "library": "PrimitiveCore",
       "directory": "meta/lean",
-      "theorems_audited": 6
+      "theorems_audited": 9
     },
     "agent-workflow": {
       "library": "AgentWorkflow",
       "directory": "domains/agent-workflow/lean",
-      "theorems_audited": 97
+      "theorems_audited": 98
     },
     "design": {
       "library": "Design",
@@ -1980,6 +2065,9 @@
     "AgentWorkflow.Evidence.trace_contains_actual": [],
     "AgentWorkflow.Evidence.unsound_gate_can_close_false_goal": [],
     "AgentWorkflow.Evidence.update_contains_actual": [],
+    "AgentWorkflow.ExecutionRecovery.Decision.step_result_exact": [
+      "propext"
+    ],
     "AgentWorkflow.ExecutionRecovery.begin_delivery_requires_clear_fence": [
       "propext"
     ],
@@ -2197,6 +2285,9 @@
     ],
     "PrimitiveCore.Contracts.hoare_sequence": [],
     "PrimitiveCore.Contracts.trace_preserves_invariant": [],
+    "PrimitiveCore.Refinement.finite_trace_refinement": [],
+    "PrimitiveCore.Refinement.probe_establishes_assumption": [],
+    "PrimitiveCore.Refinement.snapshot_evidence_establishes_assumption": [],
     "Video.Temporal.affine_completed_count": [
       "Classical.choice",
       "Quot.sound",
@@ -4532,6 +4623,105 @@
       "module": "AgentWorkflow.ExecutionRecovery",
       "kind": "definition",
       "axioms": []
+    },
+    "AgentWorkflow.ExecutionRecovery.Decision.events": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ExecutionRecovery.Decision.exportTable": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "definition",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ExecutionRecovery.Decision.exportTable.match_1": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ExecutionRecovery.Decision.exportTable.match_2": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ExecutionRecovery.Decision.exportTable.match_3": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ExecutionRecovery.Decision.exportTable.match_4": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ExecutionRecovery.Decision.phases": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ExecutionRecovery.Decision.stepResult": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ExecutionRecovery.Decision.stepResult.eq_1": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ExecutionRecovery.Decision.stepResult.eq_2": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ExecutionRecovery.Decision.stepResult.eq_3": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ExecutionRecovery.Decision.stepResult.eq_4": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ExecutionRecovery.Decision.stepResult.eq_5": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ExecutionRecovery.Decision.stepResult.eq_6": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ExecutionRecovery.Decision.stepResult.eq_7": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ExecutionRecovery.Decision.stepResult.eq_8": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ExecutionRecovery.Decision.stepResult.eq_9": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ExecutionRecovery.Decision.stepResult.match_1": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ExecutionRecovery.Decision.step_result_exact": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
     },
     "AgentWorkflow.ExecutionRecovery.Event": {
       "module": "AgentWorkflow.ExecutionRecovery",
@@ -10429,6 +10619,106 @@
       "kind": "theorem",
       "axioms": []
     },
+    "PrimitiveCore.Refinement.ProbeResult": {
+      "module": "PrimitiveCore.Refinement",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.Refinement.ProbeSound": {
+      "module": "PrimitiveCore.Refinement",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.Refinement.Refines": {
+      "module": "PrimitiveCore.Refinement",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.Refinement.SnapshotEvidence": {
+      "module": "PrimitiveCore.Refinement",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.Refinement.StepSimulation": {
+      "module": "PrimitiveCore.Refinement",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.Refinement.Trace": {
+      "module": "PrimitiveCore.Refinement",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "PrimitiveCore.Refinement.Trace.append": {
+      "module": "PrimitiveCore.Refinement",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.Refinement.Trace.below": {
+      "module": "PrimitiveCore.Refinement",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "PrimitiveCore.Refinement.Trace.below.casesOn": {
+      "module": "PrimitiveCore.Refinement",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.Refinement.Trace.below.cons": {
+      "module": "PrimitiveCore.Refinement",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "PrimitiveCore.Refinement.Trace.below.nil": {
+      "module": "PrimitiveCore.Refinement",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "PrimitiveCore.Refinement.Trace.below.rec": {
+      "module": "PrimitiveCore.Refinement",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "PrimitiveCore.Refinement.Trace.casesOn": {
+      "module": "PrimitiveCore.Refinement",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.Refinement.Trace.cons": {
+      "module": "PrimitiveCore.Refinement",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "PrimitiveCore.Refinement.Trace.nil": {
+      "module": "PrimitiveCore.Refinement",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "PrimitiveCore.Refinement.Trace.rec": {
+      "module": "PrimitiveCore.Refinement",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "PrimitiveCore.Refinement.Trace.recOn": {
+      "module": "PrimitiveCore.Refinement",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.Refinement.finite_trace_refinement": {
+      "module": "PrimitiveCore.Refinement",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "PrimitiveCore.Refinement.probe_establishes_assumption": {
+      "module": "PrimitiveCore.Refinement",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "PrimitiveCore.Refinement.snapshot_evidence_establishes_assumption": {
+      "module": "PrimitiveCore.Refinement",
+      "kind": "theorem",
+      "axioms": []
+    },
     "Video.Temporal.Affine": {
       "module": "Video.Temporal",
       "kind": "inductive",
@@ -11721,6 +12011,56 @@
     },
     "_private.AgentWorkflow.ExecutionRecovery.0.AgentWorkflow.ExecutionRecovery.reprPhase.match_1._@.AgentWorkflow.ExecutionRecovery._hyg.109": {
       "module": "AgentWorkflow.ExecutionRecovery",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ExecutionRecoveryDecision.0.AgentWorkflow.ExecutionRecovery.Decision.stepResult.match_1.eq_1": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ExecutionRecoveryDecision.0.AgentWorkflow.ExecutionRecovery.Decision.stepResult.match_1.eq_2": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ExecutionRecoveryDecision.0.AgentWorkflow.ExecutionRecovery.Decision.stepResult.match_1.eq_3": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ExecutionRecoveryDecision.0.AgentWorkflow.ExecutionRecovery.Decision.stepResult.match_1.eq_4": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ExecutionRecoveryDecision.0.AgentWorkflow.ExecutionRecovery.Decision.stepResult.match_1.eq_5": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ExecutionRecoveryDecision.0.AgentWorkflow.ExecutionRecovery.Decision.stepResult.match_1.eq_6": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ExecutionRecoveryDecision.0.AgentWorkflow.ExecutionRecovery.Decision.stepResult.match_1.eq_7": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ExecutionRecoveryDecision.0.AgentWorkflow.ExecutionRecovery.Decision.stepResult.match_1.eq_8": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ExecutionRecoveryDecision.0.AgentWorkflow.ExecutionRecovery.Decision.stepResult.match_1.eq_9": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ExecutionRecoveryDecision.0.AgentWorkflow.ExecutionRecovery.Decision.stepResult.match_1.splitter": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
       "kind": "definition",
       "axioms": []
     },
@@ -13583,6 +13923,13 @@
       "module": "Video.Temporal",
       "kind": "definition",
       "axioms": []
+    },
+    "main": {
+      "module": "AgentWorkflow.ExecutionRecoveryDecision",
+      "kind": "definition",
+      "axioms": [
+        "propext"
+      ]
     }
   },
   "scope": {
