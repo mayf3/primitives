@@ -39,11 +39,13 @@ Check/Gate 级：`PASS` / `FAIL`（有证据证明不满足）/ `UNKNOWN`（输�
 | `ref_resolves` | `path`、`pointer`（可选 `scope`） | JSON 指针值可解析为仓库内文件；`scope` 限定前缀 |
 | `sha256_matches` | `path`、`expected_sha256` | 文件字节与 profile 固定摘要一致 |
 | `count_equals` | `declared_path`/`declared_pointer`、`actual_path`/`actual_pointer` | 声明计数 == 实际可数条目 |
-| `unique_key_hash` | `ledger_path`、`key_pointer`、`hash_pointer` | 同一身份只允许绑定一个内容摘要（JSONL 或 JSON 数组） |
+| `unique_key_hash` | `ledger_path`、`key_pointer`、`hash_pointer` | 同一身份只允许绑定一个内容摘要（JSONL 或 JSON 数组）；**空账本（0 条记录）是零覆盖证据 → `LEDGER_EMPTY`（UNKNOWN），不得通过** |
 | `doc_count_matches` | `doc_path`、`pattern`、`tests_glob`、`count_pattern` | 文档声明计数（正则第一捕获组）== 按模式重放的计数 |
 | `control_receipt` | `path`、`expect`（`detected`/`passed`） | 控制回执存在且记录了要求的结局 |
 
-信任边界：工具读取的是调用方提供的 profile 与项目树；它不验证 profile 是否忠实于项目真实意图，也不阻止能同时改写 profile、树与回执的写入者。与 Evidence Graph 相同，语义审查仍归 Owner/Reviewer；独立 CI 与审阅是真正的门禁（Wave 0 在 primitives 上以 required 步骤 + 单元测试落位；消费仓库的 CI 接线由各项目自行完成）。
+其他失败码：`DOCUMENT_MISSING`（profile 引用的文档不存在 → check FAIL，不是整体输入错误）、`REF_ESCAPES_ROOT`（含符号链接逃逸）、`LEDGER_NOT_A_LIST`、`RECEIPT_COUNT_MISMATCH`、`CONTROL_NOT_EXECUTED`、`CONTROL_OUTCOME_WRONG`、`CHECK_INPUT_UNREADABLE`（畸形 profile 字段导致的 check 级异常，保持类型化且绝不 PASS）。
+
+信任边界：工具读取的是调用方提供的 profile 与项目树；它不验证 profile 是否忠实于项目真实意图，也不阻止能同时改写 profile、树与回执的写入者。**Lean 回执与真实 lake 运行之间没有密码学绑定**：`lean-verification.json` 的 `commands` 是记录而非签名，能够同时改写源码并重算哈希的提交者可以让 `--check-receipt` 通过——真正的锚点是 CI 的 `lean` job（钉扎工具链下完整重编译 + 内核公理审计）与人工审阅，两层缺一不可。与 Evidence Graph 相同，语义审查仍归 Owner/Reviewer；独立 CI 与审阅是真正的门禁（Wave 0 在 primitives 上以 required 步骤 + 单元测试落位；消费仓库的 CI 接线由各项目自行完成）。
 
 ## 5. CLI
 

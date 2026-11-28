@@ -181,6 +181,34 @@ class ReceiptFreshnessTests(unittest.TestCase):
         self.assertEqual("RECEIPT_INVALID", verdict["status"])
         self.assertIn("PARTIAL_ROOT_RECEIPT", self.codes(verdict))
 
+    def test_unrecognized_status_vocabulary_is_stale(self):
+        receipt = self.full_receipt()
+        receipt["status"] = "PASS_EVERYTHING_ASSUMED"
+        verdict = self.verdict_for(receipt)
+        self.assertEqual("RECEIPT_STALE", verdict["status"])
+        self.assertIn("UNKNOWN_STATUS", self.codes(verdict))
+
+    def test_unattested_input_stability_is_stale(self):
+        receipt = self.full_receipt()
+        receipt["input_hashes_match_before_after"] = False
+        verdict = self.verdict_for(receipt)
+        self.assertEqual("RECEIPT_STALE", verdict["status"])
+        self.assertIn("INPUT_STABILITY_UNVERIFIED", self.codes(verdict))
+
+    def test_receipt_without_recorded_commands_is_invalid(self):
+        receipt = self.full_receipt()
+        receipt["commands"] = []
+        verdict = self.verdict_for(receipt)
+        self.assertEqual("RECEIPT_INVALID", verdict["status"])
+        self.assertIn("NO_RECORDED_COMMANDS", self.codes(verdict))
+
+    def test_foreign_receipt_schema_is_invalid(self):
+        receipt = self.full_receipt()
+        receipt["schema"] = "primitives-lean-verification/v0"
+        verdict = self.verdict_for(receipt)
+        self.assertEqual("RECEIPT_INVALID", verdict["status"])
+        self.assertIn("RECEIPT_SCHEMA_UNSUPPORTED", self.codes(verdict))
+
     # -- positive controls over the real repository ---------------------------
     def test_real_repository_receipt_is_current(self):
         verdict = verify.check_receipt(ROOT)

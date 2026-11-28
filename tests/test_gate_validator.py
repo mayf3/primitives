@@ -211,7 +211,91 @@ class CommandLineAndInputErrors(unittest.TestCase):
             self.assertEqual("FAIL", receipt["overall"])
             self.assertIn("REF_OUT_OF_SCOPE", codes(receipt))
 
-    def test_receipt_is_stable_and_written_atomically(self):
+    def test_pointer_into_missing_member_is_unknown_not_pass(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "data").mkdir()
+            (root / "data/status.json").write_text(json.dumps({"other": 1}))
+            profile = {"schema": gv.PROFILE_SCHEMA, "project": "missing-pointer",
+                       "checks": [{"id": "r", "type": "ref_resolves", "path": "data/status.json",
+                                   "pointer": "/evidence_ref"}],
+                       "gates": [{"id": "g", "checks": ["r"]}]}
+            (root / "profile.json").write_text(json.dumps(profile))
+            receipt = gv.evaluate(root / "profile.json", root)
+            self.assertEqual("FAIL", receipt["overall"])
+            self.assertIn("REF_TARGET_MISSING", codes(receipt))
+
+    def test_empty_ledger_is_unknown_and_never_passes(self):
+        # Regression for the adversarial review's vacuous-PASS finding: zero
+        # records means zero-coverage evidence, not a binding integrity pass.
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "exports").mkdir()
+            (root / "exports/ledger.jsonl").write_text("")
+            profile = {"schema": gv.PROFILE_SCHEMA, "project": "empty-ledger",
+                       "checks": [{"id": "u", "type": "unique_key_hash",
+                                   "ledger_path": "exports/ledger.jsonl",
+                                   "key_pointer": "/releaseId", "hash_pointer": "/contentSha256"}],
+                       "gates": [{"id": "g", "checks": ["u"]}]}
+            (root / "profile.json").write_text(json.dumps(profile))
+            receipt = gv.evaluate(root / "profile.json", root)
+            self.assertEqual("FAIL", receipt["overall"])
+            self.assertIn("LEDGER_EMPTY", codes(receipt))
+            check = receipt["gates"][0]["checks"][0]
+            self.assertEqual("UNKNOWN", check["status"])
+
+    def test_boolean_count_target_is_not_countable(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "a.json").write_text(json.dumps({"declared": 1}))
+            (root / "b.json").write_text(json.dumps({"actual": True}))
+            profile = {"schema": gv.PROFILE_SCHEMA, "project": "bool-count",
+                       "checks": [{"id": "c", "type": "count_equals", "declared_path": "a.json",
+                                   "declared_pointer": "/declared", "actual_path": "b.json",
+                                   "actual_pointer": "/actual"}],
+                       "gates": [{"id": "g", "checks": ["c"]}]}
+            (root / "profile.json").write_text(json.dumps(profile))
+            receipt = gv.evaluate(root / "profile.json", root)
+            self.assertEqual("FAIL", receipt["overall"])
+            self.assertIn("ACTUAL_COUNT_NOT_COUNTABLE", codes(receipt))
+
+    def test_symlinked_evidence_cannot_leave_the_project(self):
+        with tempfile.TemporaryDirectory() as outside:
+            with tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                (root / "docs").mkdir()
+                secret = Path(outside) / "secret.md"
+                secret.write_text("密级材料" * 40, encoding="utf-8")
+                (root / "docs/evidence.md").symlink_to(secret)
+                profile = {"schema": gv.PROFILE_SCHEMA, "project": "symlink",
+                           "checks": [{"id": "n", "type": "not_placeholder",
+                                       "path": "docs/evidence.md"}],
+                           "gates": [{"id": "g", "checks": ["n"]}]}
+                (root / "profile.json").write_text(json.dumps(profile))
+                with self.assertRaises(gv.ProfileError):
+                    gv.evaluate(root / "profile.json", root)
+
+    def test_min_substantive_chars_must_stay_positive(self):
+        profile = {"schema": gv.PROFILE_SCHEMA, "project": "zero-threshold",
+                   "checks": [{"id": "n", "type": "not_placeholder", "path": "x.md",
+                               "min_substantive_chars": 0}],
+                   "gates": [{"id": "g", "checks": ["n"]}]}
+        with self.assertRaisesRegex(gv.ProfileError, "positive integer"):
+            gv.validate_profile(profile)
+
+    def test_zero_gate_profile_fails_the_cli_with_input_error(self):
+        with tempfile.TemporaryDirectory() as temp:
+            profile = Path(temp) / "empty.json"
+            profile.write_text(json.dumps({"schema": gv.PROFILE_SCHEMA, "project": "x",
+                                           "checks": [{"id": "c", "type": "file_present",
+                                                       "path": "README"}], "gates": []}))
+            result = subprocess.run([sys.executable, str(ROOT / "tools/gate_validator.py"),
+                                     "check", "--profile", str(profile), "--root", temp],
+                                    capture_output=True, text=True)
+            self.assertEqual(2, result.returncode)
+            self.assertIn("never a pass", result.stderr)
+
+    def test_receipt_is_stable_and_leaves_no_partial_file(self):
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp) / "receipts/gate.json"
             case = FIXTURES / "case-a-diy-style"
@@ -224,6 +308,8 @@ class CommandLineAndInputErrors(unittest.TestCase):
             self.assertEqual(stored["overall"], again["overall"])
             self.assertEqual({c["id"] for g in stored["gates"] for c in g["checks"]},
                              {c["id"] for g in again["gates"] for c in g["checks"]})
+            # The atomic tmp+replace write must not leave residue behind.
+            self.assertEqual([], list(output.parent.glob("*.tmp")))
 
 
 if __name__ == "__main__":

@@ -98,6 +98,8 @@ def project_file(root: Path, relative: str, *, must_exist: bool = True) -> Path:
             or ".." in Path(relative).parts:
         raise ProfileError(f"Expected a repository-relative path: {relative!r}")
     path = root / relative
+    if path.is_symlink() or (path.exists() and not path.resolve().is_relative_to(root.resolve())):
+        raise ProfileError(f"Path must stay inside the project without symlinks: {relative}")
     if must_exist and not path.is_file():
         raise ProfileError(f"Profile path does not exist: {relative}")
     return path
@@ -134,6 +136,16 @@ def validate_profile(profile) -> None:
             or check.get("doc_path")
         if path_value is not None and (Path(path_value).is_absolute() or ".." in Path(path_value).parts):
             raise ProfileError(f"Check {check['id']} path must stay inside the project: {path_value!r}")
+        digest = check.get("expected_sha256")
+        if digest is not None and not re.fullmatch(r"[0-9a-f]{64}", digest):
+            raise ProfileError(f"Check {check['id']} expected_sha256 must be 64 lowercase hex")
+        minimum = check.get("min_substantive_chars")
+        if minimum is not None and (not isinstance(minimum, int) or isinstance(minimum, bool)
+                                    or minimum < 1):
+            raise ProfileError(f"Check {check['id']} min_substantive_chars must be a positive integer")
+        expectation = check.get("expect")
+        if expectation is not None and expectation not in ("detected", "passed"):
+            raise ProfileError(f"Check {check['id']} expect must be 'detected' or 'passed'")
         unexpected = set(check) - {"id", "type", "description", *REQUIRED_FIELDS[kind],
                                    *OPTIONAL_FIELDS.get(kind, set())}
         if unexpected:
@@ -167,7 +179,10 @@ def is_placeholder(text: str, tokens: list[str], min_substantive: int) -> bool:
     normalized = "\n".join(body).casefold()
     for token in tokens:
         normalized = normalized.replace(token.casefold(), "")
-    substantive = len(re.findall(r"[a-z0-9\u4e00-\u9fff]", normalized))
+    # \w counts letters and digits across scripts, so padding in a script the
+    # default tokens ignore cannot fake substance, and non-ASCII evidence is
+    # not misjudged as placeholder.
+    substantive = len(re.findall(r"\w", normalized, re.UNICODE))
     return substantive < min_substantive
 
 
@@ -223,6 +238,9 @@ def run_check(check: dict, root: Path) -> dict:
             if ".." in Path(value).parts or Path(value).is_absolute():
                 return fail("REF_ESCAPES_ROOT", f"{value!r} is not repository-relative")
             target = root / value
+            if target.is_symlink() or (target.exists()
+                                       and not target.resolve().is_relative_to(root.resolve())):
+                return fail("REF_ESCAPES_ROOT", f"{value!r} leaves the project via a symlink")
             if not target.is_file():
                 return fail("REF_UNRESOLVED", f"{check['pointer']} -> {value!r} does not exist")
             scope = check.get("scope")
@@ -254,7 +272,7 @@ def run_check(check: dict, root: Path) -> dict:
             if not isinstance(declared, int) or isinstance(declared, bool):
                 return unknown("DECLARED_COUNT_NOT_NUMERIC", f"{check['declared_pointer']} is not an integer")
             actual_count = len(actual) if isinstance(actual, list) else actual
-            if not isinstance(actual_count, int):
+            if isinstance(actual_count, bool) or not isinstance(actual_count, int):
                 return unknown("ACTUAL_COUNT_NOT_COUNTABLE", f"{check['actual_pointer']} is not countable")
             if declared != actual_count:
                 return fail("COUNT_MISMATCH",
@@ -271,6 +289,11 @@ def run_check(check: dict, root: Path) -> dict:
                 if ledger_path.suffix in (".jsonl", ".ndjson") else load_json(ledger_path)
             if not isinstance(records, list):
                 return unknown("LEDGER_NOT_A_LIST", f"{check['ledger_path']} is not a record list")
+            if not records:
+                # Zero records is zero-coverage evidence, not an empty pass: the
+                # binding-integrity claim is unverified for every identity.
+                return unknown("LEDGER_EMPTY",
+                               f"{check['ledger_path']} has no records; nothing is bound or checked")
             bindings: dict[str, str] = {}
             for index, record in enumerate(records):
                 try:
@@ -326,7 +349,10 @@ def run_check(check: dict, root: Path) -> dict:
         return unknown("CHECK_TYPE_UNHANDLED", kind)  # pragma: no cover
     except ProfileError:
         raise
-    except (OSError, ValueError, KeyError) as error:
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError) as error:
+        # Malformed profile fields (bad regexes, wrong pointer types, non-object
+        # control receipts) are input errors in spirit, but a check-level crash
+        # must stay typed and must never pass.
         return unknown("CHECK_INPUT_UNREADABLE", f"{type(error).__name__}: {error}")
 
 

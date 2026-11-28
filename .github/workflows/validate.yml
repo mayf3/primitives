@@ -17,7 +17,13 @@ jobs:
         run: python3 tools/verify_lean.py --check-receipt
       - name: Reject gate fixtures that ship broken or absent evidence
         run: |
-          for fixture in tests/fixtures/gate_validator/*/profile.json; do
+          shopt -s nullglob
+          fixtures=(tests/fixtures/gate_validator/*/profile.json)
+          if [ "${#fixtures[@]}" -lt 4 ]; then
+            echo "expected at least 4 gate fixtures (3 negative + 1 positive); found ${#fixtures[@]}"
+            exit 1
+          fi
+          for fixture in "${fixtures[@]}"; do
             case_dir=$(dirname "$fixture")
             if [ "$case_dir" = "tests/fixtures/gate_validator/positive" ]; then
               python3 tools/gate_validator.py check --profile "$fixture" --root "$case_dir" \
