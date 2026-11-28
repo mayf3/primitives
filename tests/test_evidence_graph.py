@@ -488,6 +488,18 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(self.graph_nodes()["TEST-001"]["evidence_status"], "UNKNOWN")
 
+    def test_missing_bound_test_source_withdraws_test_coverage(self):
+        self.valid_fixture()
+        source = self.root / "test/test_service.py"
+        source.unlink()
+        result = self.run_cli("validate")
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(self.graph_nodes()["TEST-001"]["evidence_status"], "STALE")
+        self.assertIn("TEST_SOURCE_MISSING", self.stale_codes())
+        report = json.loads((self.root / ".evidence-graph/coverage-report.json").read_text())
+        row = next(item for item in report["tests"] if item["id"] == "TEST-001")
+        self.assertFalse(row["covered"])
+
     def test_missing_test_source_binding_keeps_passing_test_receipt_unknown(self):
         self.valid_fixture()
         authority = self.root / "spec/requirements.md"
