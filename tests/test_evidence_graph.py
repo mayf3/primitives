@@ -457,5 +457,42 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
         self.assertIn("PROBE_STALE", report["failure_codes"]["stale"])
 
 
+    def test_compiler_revision_is_recorded_and_build_id_tracks_input(self):
+        self.valid_fixture()
+        first = assess(self.root)["evidence-graph.json"]
+        self.assertTrue(first["compiler_revision"])
+        self.assertEqual(len(first["compiler_revision"]), 32)
+        code = self.root / "src/service.py"
+        code.write_text("def apply_transition(state, event):\\n    return 'changed'\\n", encoding="utf-8")
+        second = assess(self.root)["evidence-graph.json"]
+        self.assertNotEqual(first["build_id"], second["build_id"])
+
+    def test_missing_toolchain_keeps_passing_test_receipt_unknown(self):
+        self.valid_fixture()
+        receipt_path = self.root / "test-run.json"
+        receipt = json.loads(receipt_path.read_text())
+        receipt.pop("toolchain")
+        receipt_path.write_text(json.dumps(receipt), encoding="utf-8")
+        result = self.run_cli("validate")
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(self.graph_nodes()["TEST-001"]["evidence_status"], "UNKNOWN")
+
+    def test_missing_test_source_binding_keeps_passing_test_receipt_unknown(self):
+        self.valid_fixture()
+        authority = self.root / "spec/requirements.md"
+        rows = authority.read_text().splitlines()
+        for index, row in enumerate(rows):
+            if row.startswith("@evidence-node "):
+                item = json.loads(row[len("@evidence-node "):])
+                if item["id"] == "TEST-001":
+                    item.pop("test_source", None)
+                    rows[index] = node(**item)
+                    break
+        authority.write_text("\\n".join(rows), encoding="utf-8")
+        result = self.run_cli("validate")
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(self.graph_nodes()["TEST-001"]["evidence_status"], "UNKNOWN")
+
+
 if __name__=="__main__":
     unittest.main()
