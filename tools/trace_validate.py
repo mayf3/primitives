@@ -91,6 +91,9 @@ def event_schema_valid(row, schema):
     for key in schema['optional_text']:
         if key in row and not nonempty(row[key]):
             return False
+    for key, minimum in schema['optional_integers'].items():
+        if key in row and not integer(row[key], minimum):
+            return False
     parents = row['causal_parent_ids']
     return (isinstance(parents, list) and all(nonempty(p) for p in parents)
             and len(set(parents)) == len(parents) and identity_valid(row['identity'])
@@ -106,7 +109,10 @@ def read_schema(schema_bytes):
         'required_set': set(schema['required']),
         'field_names': set(properties),
         'required_text': {key for key in schema['required'] if properties[key].get('type') == 'string'},
-        'optional_text': {key for key in properties if key not in schema['required']},
+        'optional_text': {key for key in properties
+                          if key not in schema['required'] and properties[key].get('type') == 'string'},
+        'optional_integers': {key: properties[key].get('minimum') for key in properties
+                              if key not in schema['required'] and properties[key].get('type') == 'integer'},
         'nullable_text': {key for key, field in properties.items() if field.get('type') == ['string', 'null']},
     }
 
@@ -204,6 +210,7 @@ def segment_parts(manifest):
     if not isinstance(streams, list) or not isinstance(initial, dict):
         return None
     ranges = {}
+    watermarks = {}
     for s in streams:
         if (not isinstance(s, dict) or not nonempty(s.get('producer_id'))
                 or not integer(s.get('producer_epoch')) or not integer(s.get('first_seq'), 1)
@@ -213,6 +220,13 @@ def segment_parts(manifest):
         if stream in ranges:
             return None
         ranges[stream] = s['first_seq'], s['last_seq']
+        # Optional per-stream delivery watermark promised by the collector. When
+        # declared, the segment must observe a monotone watermark reaching it.
+        if 'watermark_final' in s:
+            if (not integer(s['watermark_final'], 0)
+                    or s['watermark_final'] > s['last_seq']):
+                return None
+            watermarks[stream] = s['watermark_final']
     identities = set()
     for subject, start in initial.items():
         if (not nonempty(subject) or not isinstance(start, dict) or not nonempty(start.get('state'))
@@ -222,7 +236,33 @@ def segment_parts(manifest):
         if identity in identities:
             return None
         identities.add(identity)
-    return ranges, initial
+    return ranges, initial, watermarks
+
+
+def check_watermarks(rows):
+    """Watermark monotonicity within each (producer_id, producer_epoch) stream.
+
+    A watermark on an event claims that every observation up to that sequence
+    position is present. It must therefore never exceed the carrying event's
+    own seq, and it must never move backwards within a stream. Absent
+    watermarks impose no constraint (backward compatible with v1 traces)."""
+    issues = []
+    last_wm = {}
+    for row in sorted(rows, key=lambda r: (r['producer_id'], r['producer_epoch'], r['seq'])):
+        wm = row.get('watermark')
+        if wm is None:
+            continue
+        stream = row['producer_id'], row['producer_epoch']
+        if wm > row['seq']:
+            issues.append(issue('WATERMARK_BEYOND_SEQ', event_id=row['event_id'],
+                                watermark=wm, seq=row['seq']))
+        previous = last_wm.get(stream)
+        if previous is not None and wm < previous:
+            issues.append(issue('WATERMARK_REGRESSION', event_id=row['event_id'],
+                                producer_id=stream[0], producer_epoch=stream[1],
+                                previous=previous, watermark=wm))
+        last_wm[stream] = wm
+    return issues, {stream: wm for stream, wm in sorted(last_wm.items())}
 
 
 def check_sequences(rows, ranges, raw_count):
@@ -353,7 +393,7 @@ def validate_trace(graph, contract, manifest, normalized_bytes, raw_bytes):
     segment = segment_parts(manifest)
     if segment is None:
         return finish('TRACE_INCOMPLETE', issue('SEGMENT_MANIFEST_INVALID'))
-    ranges, initial = segment
+    ranges, initial, watermark_finals = segment
     for field in ('trace_id', 'environment_profile', 'revisions'):
         if manifest[field] != contract[field]:
             return finish('STALE', issue('SEGMENT_CONTRACT_MISMATCH', field=field))
@@ -405,6 +445,20 @@ def validate_trace(graph, contract, manifest, normalized_bytes, raw_bytes):
     if issues:
         return finish(status, *issues)
     report['event_order'] = order
+    watermark_issues, observed_finals = check_watermarks(rows)
+    if watermark_issues:
+        return finish('TRACE_DRIFTED', *watermark_issues)
+    # A closed, completely collected segment must honour every promised
+    # watermark. A promise below the observed final watermark is fine; falling
+    # short means the collector sealed a segment it never fully delivered.
+    shortfall = [(stream, declared, observed_finals.get(stream, 0))
+                 for stream, declared in sorted(watermark_finals.items())
+                 if observed_finals.get(stream, 0) < declared]
+    if shortfall:
+        stream, declared, observed = shortfall[0]
+        return finish('TRACE_INCOMPLETE', issue('SEGMENT_WATERMARK_SHORTFALL',
+                                                producer_id=stream[0], producer_epoch=stream[1],
+                                                declared=declared, observed=observed))
     status, problem = check_steps(rows, order, parents, initial, rules, stutters)
     return finish(status, *([problem] if problem else []))
 
