@@ -211,6 +211,8 @@ class CoverageSnapshots:
             suffix = label.upper().replace("_", "-")
             identifier = f"{CLAIM}.{suffix}"
             receipt = {"status": "PASS_OBSERVABLE_TRANSITIONS" if passed else status,
+                       "toolchain": report["execution_toolchain"],
+                       "executed_at": report["executed_at"],
                        "exit_code": 0 if passed else 1, "adapter_status": status,
                        "evidence_bindings": bindings, "adapter_receipt_sha256": digest(json_bytes(report))}
             filename = f"adapter-{phase}-{label}.json"
@@ -290,6 +292,7 @@ def exercise(args, core, project, table, replay):
         environment = {"id": "core-generation-two" if scenario == "stale-generation" else "core-recovery",
                        "scope": "isolated-scratch-Core-Node", "core_source": CORE_REVISION,
                        "probe_scope": "companion Core fixture, independently collected; no inheritance of its live socket"}
+        started = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         report = run_adapter(
             sut_argv=[sys.executable, str(TOOLS / "core_recovery_adapter.py"), "--core", str(core)],
             oracle_argv=[sys.executable, str(TOOLS / "execution_recovery_oracle.py"), "--table", str(table)],
@@ -297,6 +300,13 @@ def exercise(args, core, project, table, replay):
             observation_id="CORE.OBS.ROUTER-ORIGINAL", versions=case_versions, stutters=STUTTERS,
             evidence=inclusive if evidence is None else evidence, sut_cwd=core,
         )
+        finished = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        # v1 receipt contract (Evidence Graph Task 3): every TEST/TRACE receipt
+        # must carry the real toolchain and a valid execution timestamp. Both are
+        # recorded from the actual adapter run that produced this report.
+        report["execution_toolchain"] = f"{Path(sys.executable).name} {sys.version.split()[0]}"
+        report["executed_at"] = finished
+        report["execution_window"] = {"started_at": started, "finished_at": finished}
         report["core_pilot_replay"] = {"scenario": scenario, "mutation": mutation,
                                       "core_source": CORE_REVISION}
         write(output / f"{label}.json", report)
