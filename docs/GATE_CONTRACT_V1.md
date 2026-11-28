@@ -28,7 +28,7 @@
 
 ## 3. 状态词汇
 
-Check/Gate 级：`PASS` / `FAIL`（有证据证明不满足）/ `UNKNOWN`（输入缺失或不可判，例如指针目标缺失、文件不可读）。Receipt 级：`overall = PASS | FAIL`。与 [Conformance 协议](../../agent-development-governance)一致：UNKNOWN 不得升级为 PASS，本工具在求值时把任何 UNKNOWN gate 视为未通过。
+Check/Gate 级：`PASS` / `FAIL`（有证据证明不满足）/ `UNKNOWN`（输入缺失或不可判，例如指针目标缺失、文件不可读）。Receipt 级：`overall = PASS | FAIL`。与 agent-development-governance 的 MODEL_CODE_CONFORMANCE_V1 状态词汇一致：UNKNOWN 不得升级为 PASS，本工具在求值时把任何 UNKNOWN gate 视为未通过。
 
 ## 4. 检查类型
 
