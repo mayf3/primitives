@@ -638,6 +638,7 @@ def assess(root, excluded=None, now=None):
     generated = now or datetime.now(timezone.utc)
     input_issues = [d for d in errors if d.get("code") in {
         "SOURCE_HASH_MISMATCH", "COORDINATE_REVISION_MISMATCH", "COORDINATE_FILE_MISSING",
+        "TEST_SOURCE_MISSING", "TEST_SOURCE_HASH_MISMATCH",
         "SYMBOL_NOT_FOUND", "INVALID_SOURCE_LOCATION", "SOURCE_MATERIAL_UNBOUND",
     }]
     # Resolve input invalidations before any evidence consumes them. Source
