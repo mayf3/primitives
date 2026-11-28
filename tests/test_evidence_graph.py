@@ -11,7 +11,7 @@ from pathlib import Path
 SCRIPT = Path(__file__).resolve().parents[1] / "tools" / "evidence_graph.py"
 sys.path.insert(0, str(SCRIPT.parent))
 import assumption_freshness as freshness
-from evidence_graph import assess
+from evidence_graph import adapted_field, assess, find_symbol
 
 
 def node(**value):
@@ -413,6 +413,47 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
         _, assumption, claim = self.probe_report(now)
         self.assertTrue(assumption["covered"])
         self.assertFalse(claim["covered"])
+
+
+    def test_dart_and_kotlin_call_sites_are_not_declarations(self):
+        self.assertFalse(find_symbol("void wrapper() {\n  return missing();\n}", "missing", ".dart"))
+        self.assertFalse(find_symbol("void wrapper() {\n  yield missing();\n}", "missing", ".dart"))
+        self.assertTrue(find_symbol("Future<void> present() async {\n}", "present", ".dart"))
+        self.assertFalse(find_symbol("fun wrapper() {\n  return missing();\n}", "missing", ".kt"))
+        self.assertTrue(find_symbol("fun present() {\n}", "present", ".kt"))
+
+    def test_native_core_receipt_schema_adapts_frozen_fields(self):
+        receipt = {"schema": "core-model-pilot-test-run/v1",
+                   "node_version": "v26.7.0", "started_at": "2026-11-27T23:34:13Z"}
+        self.assertEqual(adapted_field(receipt, "toolchain", (("core-model-pilot-test-run/v1", "node_version"),)),
+                         "v26.7.0")
+        self.assertEqual(adapted_field(receipt, "executed_at", (("core-model-pilot-test-run/v1", "started_at"),)),
+                         "2026-11-27T23:34:13Z")
+
+    def test_build_id_is_stable_when_multiple_receipt_bindings_are_missing(self):
+        self.valid_fixture()
+        receipt_path = self.root / "test-run.json"
+        receipt = json.loads(receipt_path.read_text())
+        receipt["evidence_bindings"].pop("CODE-001")
+        receipt_path.write_text(json.dumps(receipt), encoding="utf-8")
+        outcomes = []
+        for seed in ("1", "3", "7", "12", "82"):
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), "validate", "--project", str(self.root)],
+                env={**__import__("os").environ, "PYTHONHASHSEED": seed},
+                text=True, capture_output=True, timeout=10)
+            self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+            graph = json.loads((self.root / ".evidence-graph/evidence-graph.json").read_text())
+            test_node = next(n for n in graph["nodes"] if n["id"] == "TEST-001")
+            outcomes.append((graph["build_id"], test_node["unverified_reasons"]))
+        self.assertTrue(all(item == outcomes[0] for item in outcomes))
+
+    def test_stale_failure_codes_report_probe_scope_mismatch(self):
+        self.probe_fixture(scope_change=True)
+        result = self.run_cli("validate")
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        report = json.loads((self.root / ".evidence-graph/coverage-report.json").read_text())
+        self.assertIn("PROBE_SCOPE_MISMATCH", report["failure_codes"]["stale"])
 
 
 if __name__=="__main__":
