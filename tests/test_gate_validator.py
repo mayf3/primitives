@@ -37,6 +37,43 @@ class ProfileValidationTests(unittest.TestCase):
             with self.subTest(profile=str(profile.relative_to(FIXTURES))):
                 gv.validate_profile(gv.load_json(profile))
 
+    def test_every_file_a_shipped_profile_references_is_git_tracked(self):
+        # Regression: primitives/.gitignore has a bare `data/` rule that once
+        # silently dropped a fixture file from the commit, so the fixture was
+        # green on disk and red on CI checkout. Guard against that class.
+        tracked = subprocess.run(["git", "ls-files", "tests/fixtures"], cwd=ROOT,
+                                 capture_output=True, text=True, check=True).stdout.splitlines()
+        tracked_set = set(tracked)
+        for profile_path in sorted(FIXTURES.glob("*/profile.json")):
+            profile = gv.load_json(profile_path)
+            for check in profile["checks"]:
+                for field in ("path", "ledger_path", "declared_path", "actual_path",
+                              "doc_path", "receipt"):
+                    relative = check.get(field)
+                    if not relative or relative.startswith("https://"):
+                        continue
+                    if check["type"] == "file_present" and field == "path":
+                        # file_present targets MAY be absent: absence is exactly
+                        # what negative fixtures demonstrate.
+                        continue
+                    with self.subTest(profile=str(profile_path.relative_to(FIXTURES)),
+                                      check=check["id"], path=relative):
+                        self.assertIn(f"{profile_path.parent.relative_to(ROOT)}/{relative}",
+                                      tracked_set,
+                                      "referenced file exists on disk but is not committed")
+
+    def test_missing_referenced_document_is_a_gate_failure_not_input_error(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            profile = {"schema": gv.PROFILE_SCHEMA, "project": "missing-doc",
+                       "checks": [{"id": "r", "type": "ref_resolves",
+                                   "path": "gone/status.json", "pointer": "/evidence_ref"}],
+                       "gates": [{"id": "g", "checks": ["r"]}]}
+            (root / "profile.json").write_text(json.dumps(profile))
+            receipt = gv.evaluate(root / "profile.json", root)  # must not raise
+            self.assertEqual("FAIL", receipt["overall"])
+            self.assertIn("DOCUMENT_MISSING", codes(receipt))
+
     def test_profile_without_gates_is_an_input_error_never_a_pass(self):
         profile = {"schema": gv.PROFILE_SCHEMA, "project": "x",
                    "checks": [{"id": "c", "type": "file_present", "path": "README"}],

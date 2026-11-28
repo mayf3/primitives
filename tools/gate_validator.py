@@ -81,6 +81,18 @@ def load_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def fail_document(relative: str):
+    return {"code": "DOCUMENT_MISSING", "detail": f"{relative} is absent"}
+
+
+def load_document(root: Path, relative: str):
+    """Load a profile-named document; absence is gate evidence, not harness misuse."""
+    path = project_file(root, relative, must_exist=False)
+    if not path.is_file():
+        return None
+    return load_json(path)
+
+
 def project_file(root: Path, relative: str, *, must_exist: bool = True) -> Path:
     if not isinstance(relative, str) or not relative or Path(relative).is_absolute() \
             or ".." in Path(relative).parts:
@@ -195,7 +207,9 @@ def run_check(check: dict, root: Path) -> dict:
             return passed(f"{check['path']} carries substantive content")
 
         if kind == "ref_resolves":
-            document = load_json(project_file(root, check["path"]))
+            document = load_document(root, check["path"])
+            if document is None:
+                return fail(**fail_document(check["path"]))
             try:
                 value = resolve_pointer(document, check["pointer"])
             except KeyError as error:
@@ -229,9 +243,13 @@ def run_check(check: dict, root: Path) -> dict:
             return passed(f"{check['path']} matches the pinned digest")
 
         if kind == "count_equals":
-            declared = resolve_pointer(load_json(project_file(root, check["declared_path"])),
-                                       check["declared_pointer"])
-            actual_doc = load_json(project_file(root, check["actual_path"]))
+            declared_doc = load_document(root, check["declared_path"])
+            if declared_doc is None:
+                return fail(**fail_document(check["declared_path"]))
+            declared = resolve_pointer(declared_doc, check["declared_pointer"])
+            actual_doc = load_document(root, check["actual_path"])
+            if actual_doc is None:
+                return fail(**fail_document(check["actual_path"]))
             actual = resolve_pointer(actual_doc, check["actual_pointer"])
             if not isinstance(declared, int) or isinstance(declared, bool):
                 return unknown("DECLARED_COUNT_NOT_NUMERIC", f"{check['declared_pointer']} is not an integer")
@@ -245,7 +263,9 @@ def run_check(check: dict, root: Path) -> dict:
             return passed(f"declared {declared} == actual {actual_count}")
 
         if kind == "unique_key_hash":
-            ledger_path = project_file(root, check["ledger_path"])
+            ledger_path = project_file(root, check["ledger_path"], must_exist=False)
+            if not ledger_path.is_file():
+                return fail(**fail_document(check["ledger_path"]))
             text = ledger_path.read_text(encoding="utf-8")
             records = [json.loads(line) for line in text.splitlines() if line.strip()] \
                 if ledger_path.suffix in (".jsonl", ".ndjson") else load_json(ledger_path)
@@ -269,7 +289,9 @@ def run_check(check: dict, root: Path) -> dict:
             return passed(f"{len(bindings)} identity bindings, each bound to exactly one digest")
 
         if kind == "doc_count_matches":
-            doc_path = project_file(root, check["doc_path"])
+            doc_path = project_file(root, check["doc_path"], must_exist=False)
+            if not doc_path.is_file():
+                return fail(**fail_document(check["doc_path"]))
             declared_match = re.search(check["pattern"], doc_path.read_text(encoding="utf-8"))
             if not declared_match:
                 return unknown("DECLARED_COUNT_NOT_FOUND",

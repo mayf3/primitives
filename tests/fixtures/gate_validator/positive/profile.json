@@ -15,7 +15,7 @@
     {
       "id": "c3",
       "type": "ref_resolves",
-      "path": "data/status.json",
+      "path": "records/status.json",
       "pointer": "/evidence_ref",
       "scope": "docs/"
     },
