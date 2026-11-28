@@ -290,6 +290,24 @@ def index_graph(root, excluded):
         node["resolved_coordinate"] = actual
         node["coordinate_valid"] = not issues and actual is not None
         errors.extend(issues)
+        # TEST evidence must bind the executed test source itself, not only the
+        # receipt file. A missing binding is UNKNOWN (not a coordinate failure);
+        # a stale/missing source coordinate invalidates the evidence.
+        if node["kind"] == "TEST":
+            test_source = node.get("test_source")
+            if isinstance(test_source, dict) and test_source.get("path"):
+                ts_actual, ts_issues = coords.inspect({**node, "coordinate": test_source})
+                if ts_actual is None or ts_issues:
+                    errors.extend(
+                        {**issue, "id": node["id"],
+                         "code": ("TEST_SOURCE_MISSING" if issue.get("code") == "COORDINATE_FILE_MISSING"
+                                  else issue.get("code", "TEST_SOURCE_INVALID"))}
+                        for issue in ts_issues
+                    )
+                elif ts_actual.get("sha256") != test_source.get("sha256"):
+                    errors.append(diagnostic(
+                        "TEST_SOURCE_HASH_MISMATCH", id=node["id"], path=test_source["path"],
+                        expected=test_source.get("sha256"), observed=ts_actual.get("sha256")))
     for edge in links:
         a, b = edge["from"], edge["to"]
         if a not in by_id or b not in by_id:
@@ -488,6 +506,10 @@ def verify_evidence(node, neighbors, coords, now, issues):
         if node.get(field) and expected and expected != [node[field]]:
             stale.append(diagnostic(field.upper() + "_MISMATCH", id=identifier,
                                     expected=expected, observed=node[field]))
+    if kind == "TEST":
+        test_source = node.get("test_source")
+        if not isinstance(test_source, dict) or not test_source.get("path") or not test_source.get("sha256"):
+            gaps.append("missing test_source binding (path+sha256)")
     if kind == "PROBE":
         executed = stamp(node.get("executed_at"))
         expires = stamp(node.get("expires_at"))
