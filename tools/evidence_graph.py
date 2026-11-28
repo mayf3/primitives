@@ -188,11 +188,13 @@ def find_symbol(text, name, suffix):
                      r"suspend|static|final|abstract)\s+)*fun\s+" + token + r"(?![\w$])",
                      text):
             return True
-        # Dart: 顶层函数/方法（返回类型可小写），排除语句关键字
-        dart_decl = (r"(?m)^\s*(?!(?:return|await|throw|new|else|case)\b)"
-                     r"[A-Za-z_][\w<>,\s?]*?\s+" + token + r"\s*\(")
-        if re.search(dart_decl, text):
-            return True
+        # Dart: 顶层函数/方法（返回类型可小写）。此回退只适用于 Dart；
+        # Kotlin 由 fun 声明识别。排除调用语句，避免 return missing() 被当成声明。
+        if suffix == ".dart":
+            dart_decl = (r"(?m)^[\t ]*(?!(?:return|await|throw|new|else|case|yield)\b)"
+                         r"[A-Za-z_][\w<>,\t ?]*?[\t ]+" + token + r"[\t ]*\(")
+            if re.search(dart_decl, text):
+                return True
     return False
 
 
@@ -509,7 +511,9 @@ def verify_evidence(node, neighbors, coords, now, issues):
         # test can record the raw trace as well as its required code/model pair.
         relevant = semantic if kind == "LEAN" else {i: neighbors[i]
                    for i in semantic.keys() | bindings.keys() if i in neighbors}
-        problem = receipt_result(node, list(relevant.values()), coords)
+        # set-derived target membership must have canonical order before it can
+        # influence unverified_reasons and the content-addressed build_id.
+        problem = receipt_result(node, [relevant[i] for i in sorted(relevant)], coords)
         if problem:
             gaps.append(problem)
             if problem.startswith("receipt input binding mismatch"):
