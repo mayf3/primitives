@@ -453,8 +453,8 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
         self.probe_fixture(scope_change=True)
         result = self.run_cli("validate")
         self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
-        report = json.loads((self.root / ".evidence-graph/coverage-report.json").read_text())
-        self.assertIn("PROBE_STALE", report["failure_codes"]["stale"])
+        output = json.loads(result.stdout)
+        self.assertIn("PROBE_STALE", output["failure_codes"]["stale"])
 
 
     def test_compiler_revision_is_recorded_and_build_id_tracks_input(self):
