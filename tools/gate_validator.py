@@ -20,6 +20,7 @@ Non-bypass rules enforced here:
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
 import hashlib
 import json
 import re
@@ -143,9 +144,14 @@ def validate_profile(profile) -> None:
         if minimum is not None and (not isinstance(minimum, int) or isinstance(minimum, bool)
                                     or minimum < 1):
             raise ProfileError(f"Check {check['id']} min_substantive_chars must be a positive integer")
-        expectation = check.get("expect")
-        if expectation is not None and expectation not in ("detected", "passed"):
-            raise ProfileError(f"Check {check['id']} expect must be 'detected' or 'passed'")
+        if kind == "control_receipt":
+            # JSON null, empty strings and non-strings must all be rejected
+            # here: a None expectation would otherwise equal a missing receipt
+            # outcome inside verify_control_receipt and fail open.
+            expectation = check.get("expect")
+            if not isinstance(expectation, str) or expectation not in ("detected", "passed"):
+                raise ProfileError(f"Check {check['id']} expect must be the string "
+                                   "'detected' or 'passed'")
         unexpected = set(check) - {"id", "type", "description", *REQUIRED_FIELDS[kind],
                                    *OPTIONAL_FIELDS.get(kind, set())}
         if unexpected:
@@ -173,16 +179,22 @@ def is_placeholder(text: str, tokens: list[str], min_substantive: int) -> bool:
     body = []
     for line in text.splitlines():
         stripped = line.strip()
-        if not stripped or stripped.startswith(("#", ">", "-", "*", "+")):
-            continue
-        body.append(stripped)
+        if not stripped or stripped.startswith("#"):
+            continue  # headings carry structure, not evidence prose
+        # Strip Markdown structure but keep the words it wraps: list-formatted
+        # or quoted evidence is still evidence.
+        content = re.sub(r"^(?:>\s*)+", "", stripped)          # blockquotes
+        content = re.sub(r"^[-*+]\s+", "", content)            # unordered bullets
+        content = re.sub(r"^\d{1,3}[.)]\s+", "", content)      # ordered lists
+        content = content.replace("**", "").replace("__", "")  # bold markers
+        if content:
+            body.append(content)
     normalized = "\n".join(body).casefold()
     for token in tokens:
         normalized = normalized.replace(token.casefold(), "")
-    # \w counts letters and digits across scripts, so padding in a script the
-    # default tokens ignore cannot fake substance, and non-ASCII evidence is
-    # not misjudged as placeholder.
-    substantive = len(re.findall(r"\w", normalized, re.UNICODE))
+    # [^\W_] counts letters and digits across every script, excluding the
+    # underscore (so emphasis markers and ____ padding cannot fake substance).
+    substantive = len(re.findall(r"[^\W_]", normalized, re.UNICODE))
     return substantive < min_substantive
 
 
@@ -334,17 +346,7 @@ def run_check(check: dict, root: Path) -> dict:
             return passed(f"declared {declared} == counted {actual}")
 
         if kind == "control_receipt":
-            path = project_file(root, check["path"], must_exist=False)
-            if not path.is_file():
-                return fail("CONTROL_NOT_EXECUTED", f"{check['path']} is absent; "
-                            "an unexecuted control can never support a pass")
-            receipt = load_json(path)
-            outcome = receipt.get("outcome")
-            if outcome != check["expect"]:
-                return fail("CONTROL_OUTCOME_WRONG",
-                            f"{check['path']} records outcome {outcome!r}, profile demands "
-                            f"{check['expect']!r}")
-            return passed(f"control executed with outcome {outcome!r}")
+            return verify_control_receipt(check, root)
 
         return unknown("CHECK_TYPE_UNHANDLED", kind)  # pragma: no cover
     except ProfileError:
@@ -356,6 +358,110 @@ def run_check(check: dict, root: Path) -> dict:
         return unknown("CHECK_INPUT_UNREADABLE", f"{type(error).__name__}: {error}")
 
 
+CONTROL_SCHEMA = "control-receipt/v1"
+CONTROL_REQUIRED_FIELDS = ("schema", "control_id", "control_type", "expected_outcome",
+                           "actual_outcome", "command", "exit_code", "input_sha256",
+                           "code_revision", "verifier_revision", "execution_identity",
+                           "executed_at")
+
+
+def self_revision() -> str:
+    """The digest of this validator: control receipts must pin the exact code
+    that produced them, so verifier changes invalidate old controls."""
+    return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+
+
+def verify_control_receipt(check: dict, root: Path) -> dict:
+    """Judge a control receipt against its bindings. Every binding is checked
+    against the live tree and the running validator; the one thing offline
+    checking cannot establish - that the recorded command truly ran - stays
+    NOT_PROVEN and fail-closed (see docs/GATE_CONTRACT_V1.md)."""
+    result = {"id": check["id"], "type": "control_receipt", "status": "FAIL",
+              "code": "", "detail": ""}
+
+    def fail(code: str, detail: str) -> dict:
+        result.update(code=code, detail=detail)
+        return result
+
+    def passed(detail: str) -> dict:
+        result.update(status="PASS", detail=detail)
+        return result
+
+    path = project_file(root, check["path"], must_exist=False)
+    if not path.is_file():
+        return fail("CONTROL_NOT_EXECUTED", f"{check['path']} is absent; "
+                    "an unexecuted control can never support a pass")
+    try:
+        receipt = load_json(path)
+    except ValueError as error:
+        return fail("CONTROL_MALFORMED", f"{check['path']} is not readable JSON: {error}")
+    if not isinstance(receipt, dict) or receipt.get("schema") != CONTROL_SCHEMA:
+        return fail("CONTROL_MALFORMED",
+                    f"{check['path']} must be a {CONTROL_SCHEMA} document with execution bindings; "
+                    "a bare outcome field proves nothing")
+    missing = [field for field in CONTROL_REQUIRED_FIELDS if field not in receipt]
+    if missing:
+        return fail("CONTROL_BINDING_INCOMPLETE", f"{check['path']} misses bindings: {missing}")
+
+    role = check.get("role")  # asserted only in the controls section; the gate
+    expected = check["expect"]  # check itself verifies bindings and outcomes
+    if receipt["control_id"] != check["id"]:
+        return fail("CONTROL_ID_MISMATCH",
+                    f"receipt control_id {receipt['control_id']!r} != profile id {check['id']!r}")
+    if role is not None and receipt["control_type"] != role:
+        return fail("CONTROL_TYPE_MISMATCH",
+                    f"receipt control_type {receipt['control_type']!r} != profile role {role!r}")
+    if receipt["expected_outcome"] != expected or receipt["actual_outcome"] != expected:
+        return fail("CONTROL_OUTCOME_WRONG",
+                    f"expected_outcome={receipt['expected_outcome']!r}, "
+                    f"actual_outcome={receipt['actual_outcome']!r}, profile demands {expected!r}")
+
+    command, exit_code = receipt["command"], receipt["exit_code"]
+    if not isinstance(command, list) or not command or any(not isinstance(part, str) for part in command):
+        return fail("CONTROL_BINDING_INCOMPLETE", "command must be a non-empty array of strings")
+    if isinstance(exit_code, bool) or not isinstance(exit_code, int):
+        return fail("CONTROL_BINDING_INCOMPLETE", "exit_code must be an integer")
+
+    inputs = receipt["input_sha256"]
+    if not isinstance(inputs, dict) or not inputs:
+        return fail("CONTROL_BINDING_INCOMPLETE",
+                    "input_sha256 must bind at least one exercised input file to its digest")
+    for relative, digest in sorted(inputs.items()):
+        try:
+            input_path = project_file(root, relative, must_exist=False)
+        except ProfileError as error:
+            return fail("CONTROL_INPUT_MISSING", str(error))
+        if not input_path.is_file():
+            return fail("CONTROL_INPUT_MISSING", f"bound input {relative!r} does not exist")
+        actual = sha256_file(input_path)
+        if actual != digest:
+            return fail("CONTROL_INPUT_DRIFT",
+                        f"bound input {relative!r} is now {actual[:16]}…, receipt pins {digest[:16]}…")
+
+    if not isinstance(receipt["verifier_revision"], str) or \
+            receipt["verifier_revision"] != self_revision():
+        return fail("CONTROL_STALE",
+                    "verifier_revision does not match the running validator; "
+                    "re-execute the control against current code")
+    if root_is_repo_root(root):
+        head = git_head(root)
+        if head and receipt["code_revision"] != head:
+            return fail("CONTROL_STALE",
+                        f"code_revision {receipt['code_revision'][:12]}… != current HEAD "
+                        f"{head[:12]}…; controls do not survive code changes")
+    for field in ("code_revision", "execution_identity"):
+        if not isinstance(receipt[field], str) or not receipt[field]:
+            return fail("CONTROL_BINDING_INCOMPLETE", f"{field} must be a non-empty string")
+    try:
+        datetime.fromisoformat(str(receipt["executed_at"]).replace("Z", "+00:00"))
+    except ValueError:
+        return fail("CONTROL_MALFORMED", f"executed_at {receipt['executed_at']!r} is not ISO-8601")
+
+    return passed(f"control {check['id']} recorded {expected!r} with all bindings "
+                  f"current; command {command[0]}… exit_code={exit_code}. Execution identity is "
+                  "recorded, not cryptographically attested (NOT_PROVEN)")
+
+
 def git_head(root: Path) -> str | None:
     try:
         result = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True,
@@ -363,6 +469,18 @@ def git_head(root: Path) -> str | None:
         return result.stdout.strip() or None if result.returncode == 0 else None
     except (OSError, subprocess.TimeoutExpired):
         return None
+
+
+def root_is_repo_root(root: Path) -> bool:
+    """True when the project root is itself a repository root. A project that
+    is merely a subdirectory of someone else's repository has its bytes pinned
+    by input digests instead; binding it to the outer HEAD would only churn."""
+    try:
+        result = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=root,
+                                capture_output=True, text=True, timeout=10)
+        return result.returncode == 0 and Path(result.stdout.strip()).resolve() == root.resolve()
+    except (OSError, subprocess.TimeoutExpired):
+        return False
 
 
 def evaluate(profile_path: Path, root: Path) -> dict:
@@ -377,10 +495,12 @@ def evaluate(profile_path: Path, root: Path) -> dict:
         gates.append({"id": gate["id"], "status": gate_status,
                       "checks": [results[check_id] for check_id in gate["checks"]]})
     controls = []
-    for kind, expect in (("negative_controls", "detected"), ("positive_controls", "passed")):
+    for kind, role, expect in (("negative_controls", "negative", "detected"),
+                               ("positive_controls", "positive", "passed")):
         for control in profile.get(kind) or []:
             outcome = run_check({"id": control["id"], "type": "control_receipt",
-                                 "path": control["receipt"], "expect": expect}, root)
+                                 "path": control["receipt"], "expect": expect,
+                                 "role": role}, root)
             controls.append({"role": kind, **outcome})
     overall = "PASS" if all(gate["status"] == "PASS" for gate in gates) \
         and all(control["status"] == "PASS" for control in controls) else "FAIL"

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mayf3.github.io/primitives/schemas/control-receipt-v1.schema.json",
+  "title": "Control receipt | control-receipt/v1",
+  "description": "Execution binding for a profile control (negative or positive). The validator checks every binding against the live tree and its own source digest. What it cannot establish offline - that the recorded command truly ran under the recorded identity - stays NOT_PROVEN; all bindings failing closed preserves the boundary.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "control_id", "control_type", "expected_outcome", "actual_outcome",
+               "command", "exit_code", "input_sha256", "code_revision", "verifier_revision",
+               "execution_identity", "executed_at"],
+  "properties": {
+    "schema": { "const": "control-receipt/v1" },
+    "control_id": { "type": "string", "minLength": 1, "description": "Must equal the id declared in the consuming profile." },
+    "control_type": { "enum": ["negative", "positive"] },
+    "expected_outcome": { "enum": ["detected", "passed"] },
+    "actual_outcome": { "enum": ["detected", "passed"], "description": "Must equal expected_outcome; a control that 'passed' when it should have detected is a wrong outcome." },
+    "command": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "exit_code": { "type": "integer" },
+    "input_sha256": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+      "description": "Repository-relative path -> sha256 of each file the control exercised. Validator recomputes the digests; any drift invalidates the control."
+    },
+    "code_revision": { "type": "string", "minLength": 1, "description": "When the project root is a repository root this must equal the current HEAD; subdirectory projects pin their bytes via input_sha256 instead." },
+    "verifier_revision": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "sha256 of tools/gate_validator.py that produced this receipt; must equal the running validator's self digest." },
+    "execution_identity": { "type": "string", "minLength": 1, "description": "Who/what executed the command. Recorded, not attested (NOT_PROVEN)." },
+    "executed_at": { "type": "string", "description": "ISO-8601 timestamp." }
+  }
+}

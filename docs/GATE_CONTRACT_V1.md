@@ -41,9 +41,24 @@ Check/Gate 级：`PASS` / `FAIL`（有证据证明不满足）/ `UNKNOWN`（输�
 | `count_equals` | `declared_path`/`declared_pointer`、`actual_path`/`actual_pointer` | 声明计数 == 实际可数条目 |
 | `unique_key_hash` | `ledger_path`、`key_pointer`、`hash_pointer` | 同一身份只允许绑定一个内容摘要（JSONL 或 JSON 数组）；**空账本（0 条记录）是零覆盖证据 → `LEDGER_EMPTY`（UNKNOWN），不得通过** |
 | `doc_count_matches` | `doc_path`、`pattern`、`tests_glob`、`count_pattern` | 文档声明计数（正则第一捕获组）== 按模式重放的计数 |
-| `control_receipt` | `path`、`expect`（`detected`/`passed`） | 控制回执存在且记录了要求的结局 |
+| `control_receipt` | `path`、`expect`（`detected`/`passed`） | `control-receipt/v1` 回执存在且**全部执行绑定**与当前状态一致（见下节） |
 
-其他失败码：`DOCUMENT_MISSING`（profile 引用的文档不存在 → check FAIL，不是整体输入错误）、`REF_ESCAPES_ROOT`（含符号链接逃逸）、`LEDGER_NOT_A_LIST`、`RECEIPT_COUNT_MISMATCH`、`CONTROL_NOT_EXECUTED`、`CONTROL_OUTCOME_WRONG`、`CHECK_INPUT_UNREADABLE`（畸形 profile 字段导致的 check 级异常，保持类型化且绝不 PASS）。
+### 控制回执绑定（control-receipt/v1）
+
+静态 JSON 里的一行 `{"outcome": "detected"}` 证明不了任何控制被执行过。控制回执必须携带绑定，且每一条都由验证器**对照当前实况重算**：
+
+| 绑定字段 | 验证方式 |
+| --- | --- |
+| `control_id` / `control_type` / `expected_outcome` / `actual_outcome` | 与 profile 声明的 id、角色、要求结局逐一比对；`actual ≠ expected` 即 `CONTROL_OUTCOME_WRONG` |
+| `command` / `exit_code` | 非空字符串数组 / 整数 |
+| `input_sha256` | 验证器对被控输入文件**重新计算 sha256**；漂移即 `CONTROL_INPUT_DRIFT`（证据字节变了，控制作废） |
+| `verifier_revision` | 必须等于**运行中的验证器自身源码哈希**（`self_revision()`）；验证器任何改动都会使旧控制失效 |
+| `code_revision` | 项目根本身是仓库根时必须等于当前 HEAD（`CONTROL_STALE`）；子目录项目以 `input_sha256` 钉字节，不绑外层 HEAD |
+| `executed_at` / `execution_identity` | 必须存在且格式合法 / 非空 |
+
+**NOT_PROVEN（诚实边界）**：离线检查无法证明「记录的命令真的以记录的身份运行过」。`execution_identity` 是**记录**而非**证明**——能同时改写树、回执与 profile 的写入者仍可伪造控制。本工具保留的 fail-closed 边界是：任何绑定缺失、类型不符、输入漂移、验证器漂移、HEAD 漂移都使控制失效（FAIL），且 gate 汇总时任何非 PASS 控制使整体 FAIL。真实执行身份的密码学证明超出本批次范围，明确**不宣称已解决**。
+
+其他失败码：`DOCUMENT_MISSING`（profile 引用的文档不存在 → check FAIL，不是整体输入错误）、`REF_ESCAPES_ROOT`（含符号链接逃逸）、`LEDGER_NOT_A_LIST`、`LEDGER_EMPTY`、`RECEIPT_COUNT_MISMATCH`、`CONTROL_NOT_EXECUTED`、`CONTROL_MALFORMED`、`CONTROL_BINDING_INCOMPLETE`、`CONTROL_ID_MISMATCH`、`CONTROL_TYPE_MISMATCH`、`CONTROL_INPUT_MISSING`、`CHECK_INPUT_UNREADABLE`（畸形 profile 字段导致的 check 级异常，保持类型化且绝不 PASS）。
 
 信任边界：工具读取的是调用方提供的 profile 与项目树；它不验证 profile 是否忠实于项目真实意图，也不阻止能同时改写 profile、树与回执的写入者。**Lean 回执与真实 lake 运行之间没有密码学绑定**：`lean-verification.json` 的 `commands` 是记录而非签名，能够同时改写源码并重算哈希的提交者可以让 `--check-receipt` 通过——真正的锚点是 CI 的 `lean` job（钉扎工具链下完整重编译 + 内核公理审计）与人工审阅，两层缺一不可。与 Evidence Graph 相同，语义审查仍归 Owner/Reviewer；独立 CI 与审阅是真正的门禁（Wave 0 在 primitives 上以 required 步骤 + 单元测试落位；消费仓库的 CI 接线由各项目自行完成）。
 

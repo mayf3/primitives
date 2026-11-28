@@ -5,6 +5,7 @@ Fixtures encode the three real failure shapes found in the Phase A audit
 was edited without a rerun; one releaseId published twice with different
 bytes). They are test inputs only and imply nothing about those repositories.
 """
+import hashlib
 import json
 import subprocess
 import sys
@@ -176,7 +177,8 @@ class FixtureNonBypassTests(unittest.TestCase):
         control.write_text(json.dumps({"control": "n1", "outcome": "passed"}))
         result = run_cli("positive")
         self.assertEqual(1, result.returncode)
-        self.assertIn("CONTROL_OUTCOME_WRONG", codes(json.loads(result.stdout)))
+        # A bare outcome field proves nothing; it fails closed as malformed.
+        self.assertIn("CONTROL_MALFORMED", codes(json.loads(result.stdout)))
 
 
 class CommandLineAndInputErrors(unittest.TestCase):
@@ -310,6 +312,216 @@ class CommandLineAndInputErrors(unittest.TestCase):
                              {c["id"] for g in again["gates"] for c in g["checks"]})
             # The atomic tmp+replace write must not leave residue behind.
             self.assertEqual([], list(output.parent.glob("*.tmp")))
+
+
+class PlaceholderDetectionTests(unittest.TestCase):
+    """P0-B: Markdown structure must never swallow evidence words, and
+    placeholder lists must still fail."""
+
+    def evaluate_text(self, text: str) -> bool:
+        return gv.is_placeholder(text, ["todo", "tbd", "待定", "尚未", "未实测"], 20)
+
+    def test_bullet_list_of_real_evidence_is_substantive(self):
+        text = ("- 2026-11-28 隔离环境完成 SIGKILL 前后 WAL 完整性实测\n"
+                "- 丢 ACK 后重启未产生第二次投递\n")
+        self.assertFalse(self.evaluate_text(text))
+
+    def test_ordered_list_of_real_evidence_is_substantive(self):
+        text = ("1. 记录原始字节 digest 并复核\n"
+                "2. 用固定命令重放失败序列，exit code 保留\n")
+        self.assertFalse(self.evaluate_text(text))
+
+    def test_bold_paragraph_is_substantive(self):
+        text = "**实测结论**：三组对照全部通过，原始回执见 docs/receipts/run.json。\n"
+        self.assertFalse(self.evaluate_text(text))
+
+    def test_chinese_list_is_substantive(self):
+        text = ("- 中文证据同样按字计数：镜头位置、收音高度与续航数据都已实测。\n"
+                "- 第二条：试录场景清单已由发起人确认。\n")
+        self.assertFalse(self.evaluate_text(text))
+
+    def test_todo_list_is_placeholder(self):
+        self.assertTrue(self.evaluate_text("- TODO: 补充实测\n- TODO: 补充回执\n"))
+
+    def test_empty_list_items_are_placeholder(self):
+        self.assertTrue(self.evaluate_text("-\n-\n-\n"))
+
+    def test_mixed_real_and_placeholder_content_is_substantive(self):
+        text = ("- 已完成：WAL 完整性实测，回执见 docs/receipts/run.json\n"
+                "- TODO: 复测掉电窗口\n")
+        self.assertFalse(self.evaluate_text(text))
+
+    def test_underscore_padding_cannot_fake_substance(self):
+        self.assertTrue(self.evaluate_text("____\n____\n____\n"))
+
+
+class ControlReceiptBindingTests(unittest.TestCase):
+    """P0-A/P0-C: expectations are typed, and controls carry real bindings.
+
+    Every helper receipt binds the *evaluated* project's own bytes, so the
+    only failure a test triggers is the one its mutation names.
+    """
+
+    @staticmethod
+    def sha(path: Path) -> str:
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+
+    def make_receipt(self, root: Path, **overrides) -> dict:
+        receipt = {
+            "schema": gv.CONTROL_SCHEMA, "control_id": "c1",
+            "control_type": "negative", "expected_outcome": "detected",
+            "actual_outcome": "detected",
+            "command": ["python3", "tools/gate_validator.py", "check",
+                        "--profile", "profile.json", "--root", "."],
+            "exit_code": 1,
+            "input_sha256": {"profile.json": self.sha(root / "profile.json"),
+                             "docs/evidence.md": self.sha(root / "docs/evidence.md")},
+            "code_revision": "unavailable-non-git-root",
+            "verifier_revision": gv.self_revision(),
+            "execution_identity": "test-runner",
+            "executed_at": "2026-11-29T00:00:00+08:00",
+        }
+        receipt.update(overrides)
+        return receipt
+
+    def temp_control_project(self, expect_value="detected", mutate=None,
+                             control_type="negative"):
+        root = Path(tempfile.mkdtemp())
+        # Validation runs inside evaluate(); callers that expect ProfileError
+        # wrap this call in assertRaises.
+        self.addCleanup(lambda: subprocess.run(["rm", "-rf", str(root)]))
+        (root / "controls").mkdir()
+        (root / "docs").mkdir()
+        (root / "docs/evidence.md").write_text(
+            "真实证据，内容充分，不是占位文本，共三十个字以上。" * 2, encoding="utf-8")
+        profile = {"schema": gv.PROFILE_SCHEMA, "project": "control-fixture",
+                   "checks": [{"id": "c1", "type": "control_receipt",
+                               "path": "controls/ctl.json", "expect": expect_value}],
+                   "gates": [{"id": "g", "checks": ["c1"]}],
+                   "negative_controls": [{"id": "c1", "receipt": "controls/ctl.json"}]}
+        (root / "profile.json").write_text(json.dumps(profile), encoding="utf-8")
+        overrides = dict(mutate or {})
+        if control_type != "negative":
+            overrides.setdefault("control_type", control_type)
+            overrides.setdefault("expected_outcome", "passed")
+            overrides.setdefault("actual_outcome", "passed")
+            overrides.setdefault("exit_code", 0)
+        profile = {"schema": gv.PROFILE_SCHEMA, "project": "control-fixture",
+                   "checks": [{"id": "c1", "type": "control_receipt",
+                               "path": "controls/ctl.json", "expect": expect_value}],
+                   "gates": [{"id": "g", "checks": ["c1"]}],
+                   "negative_controls" if control_type == "negative" else "positive_controls":
+                       [{"id": "c1", "receipt": "controls/ctl.json"}]}
+        (root / "profile.json").write_text(json.dumps(profile), encoding="utf-8")
+        receipt = self.make_receipt(root, **overrides)
+        (root / "controls/ctl.json").write_text(json.dumps(receipt), encoding="utf-8")
+        return root, root / "profile.json"
+
+    # -- P0-A: null / malformed expectations fail closed ----------------------
+    def test_expect_json_null_is_rejected_even_with_null_outcome_receipt(self):
+        root, profile_path = self.temp_control_project(
+            expect_value=None, mutate={"expected_outcome": None, "actual_outcome": None})
+        with self.assertRaisesRegex(gv.ProfileError, "must be the string"):
+            gv.evaluate(profile_path, root)
+
+    def test_expect_null_with_empty_receipt_is_rejected(self):
+        root, profile_path = self.temp_control_project(expect_value=None,
+                                                       mutate={"actual_outcome": None})
+        with self.assertRaisesRegex(gv.ProfileError, "must be the string"):
+            gv.evaluate(profile_path, root)
+
+    def test_expect_empty_string_is_rejected(self):
+        root, profile_path = self.temp_control_project(expect_value="")
+        with self.assertRaisesRegex(gv.ProfileError, "must be the string"):
+            gv.evaluate(profile_path, root)
+
+    def test_expect_non_string_is_rejected(self):
+        root, profile_path = self.temp_control_project(expect_value=True)
+        with self.assertRaisesRegex(gv.ProfileError, "must be the string"):
+            gv.evaluate(profile_path, root)
+
+    def test_legacy_bare_outcome_receipt_is_no_longer_sufficient(self):
+        root, profile_path = self.temp_control_project()
+        (root / "controls/ctl.json").write_text(json.dumps({"outcome": "detected"}))
+        receipt = gv.evaluate(profile_path, root)
+        self.assertEqual("FAIL", receipt["overall"])
+        self.assertIn("CONTROL_MALFORMED", codes(receipt))
+
+    def test_valid_detected_control_passes(self):
+        root, profile_path = self.temp_control_project()
+        receipt = gv.evaluate(profile_path, root)
+        self.assertEqual("PASS", receipt["overall"], msg=receipt["controls"])
+
+    def test_valid_positive_control_passes(self):
+        root, profile_path = self.temp_control_project(expect_value="passed",
+                                                       control_type="positive")
+        receipt = gv.evaluate(profile_path, root)
+        self.assertEqual("PASS", receipt["overall"], msg=receipt["controls"])
+
+    def test_outcome_mismatch_is_rejected(self):
+        root, profile_path = self.temp_control_project(mutate={"actual_outcome": "passed"})
+        receipt = gv.evaluate(profile_path, root)
+        self.assertIn("CONTROL_OUTCOME_WRONG", codes(receipt))
+
+    # -- P0-C: forged or stale bindings fail ----------------------------------
+    def test_forged_verifier_revision_is_stale(self):
+        root, profile_path = self.temp_control_project(
+            mutate={"verifier_revision": "f" * 64})
+        receipt = gv.evaluate(profile_path, root)
+        self.assertIn("CONTROL_STALE", codes(receipt))
+
+    def test_drifted_control_input_is_detected(self):
+        root, profile_path = self.temp_control_project()
+        evidence = root / "docs/evidence.md"
+        evidence.write_text(evidence.read_text(encoding="utf-8") + "追记。",
+                            encoding="utf-8")
+        receipt = gv.evaluate(profile_path, root)
+        self.assertIn("CONTROL_INPUT_DRIFT", codes(receipt))
+
+    def test_control_id_mismatch_is_rejected(self):
+        root, profile_path = self.temp_control_project(mutate={"control_id": "someone-else"})
+        receipt = gv.evaluate(profile_path, root)
+        self.assertIn("CONTROL_ID_MISMATCH", codes(receipt))
+
+    def test_control_type_mismatch_is_rejected(self):
+        root, profile_path = self.temp_control_project(
+            mutate={"control_type": "positive", "expected_outcome": "passed",
+                    "actual_outcome": "passed"})
+        receipt = gv.evaluate(profile_path, root)
+        self.assertIn("CONTROL_TYPE_MISMATCH", codes(receipt))
+
+    def test_missing_execution_binding_is_incomplete(self):
+        root, profile_path = self.temp_control_project(mutate={"execution_identity": ""})
+        receipt = gv.evaluate(profile_path, root)
+        self.assertIn("CONTROL_BINDING_INCOMPLETE", codes(receipt))
+
+    def test_repo_root_control_survives_only_its_own_head(self):
+        repo = Path(tempfile.mkdtemp()) / "proj"
+        repo.mkdir(parents=True)
+        self.addCleanup(lambda: subprocess.run(["rm", "-rf", str(repo.parent)]))
+        subprocess.run(["git", "init", "-q", str(repo)], check=True)
+        subprocess.run(["git", "-C", str(repo), "-c", "user.email=t@t", "-c", "user.name=t",
+                        "commit", "--allow-empty", "-q", "-m", "init"], check=True)
+        head = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"],
+                              capture_output=True, text=True, check=True).stdout.strip()
+        (repo / "controls").mkdir()
+        (repo / "docs").mkdir()
+        (repo / "docs/evidence.md").write_text("真实证据，内容充分，不是占位文本，共三十个字以上。" * 2,
+                                               encoding="utf-8")
+        profile = {"schema": gv.PROFILE_SCHEMA, "project": "repo-root",
+                   "checks": [{"id": "c1", "type": "control_receipt",
+                               "path": "controls/ctl.json", "expect": "detected"}],
+                   "gates": [{"id": "g", "checks": ["c1"]}],
+                   "negative_controls": [{"id": "c1", "receipt": "controls/ctl.json"}]}
+        (repo / "profile.json").write_text(json.dumps(profile))
+        for revision, expected in ((head, "PASS"), ("0" * 40, "FAIL")):
+            with self.subTest(bound=revision[:8]):
+                receipt = self.make_receipt(repo, code_revision=revision)
+                (repo / "controls/ctl.json").write_text(json.dumps(receipt))
+                result = gv.evaluate(repo / "profile.json", repo)
+                self.assertEqual(expected, result["overall"], msg=result["controls"])
+                if expected == "FAIL":
+                    self.assertIn("CONTROL_STALE", codes(result))
 
 
 if __name__ == "__main__":
