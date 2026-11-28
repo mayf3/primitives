@@ -473,6 +473,17 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
         receipt = json.loads(receipt_path.read_text())
         receipt.pop("toolchain")
         receipt_path.write_text(json.dumps(receipt), encoding="utf-8")
+        receipt_hash = hashlib.sha256(receipt_path.read_bytes()).hexdigest()
+        authority = self.root / "spec/requirements.md"
+        rows = authority.read_text().splitlines()
+        for index, row in enumerate(rows):
+            if row.startswith("@evidence-node "):
+                item = json.loads(row[len("@evidence-node "):])
+                if item["id"] == "TEST-001":
+                    item["coordinate"]["sha256"] = receipt_hash
+                    rows[index] = node(**item)
+                    break
+        authority.write_text("\\n".join(rows), encoding="utf-8")
         result = self.run_cli("validate")
         self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(self.graph_nodes()["TEST-001"]["evidence_status"], "UNKNOWN")
