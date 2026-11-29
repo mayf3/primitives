@@ -596,6 +596,11 @@ class ControlReceiptBindingTests(unittest.TestCase):
         contradictory = gv.run_check({**base, "expect": "passed", "role": "negative"}, root)
         self.assertEqual("FAIL", contradictory["status"])
         self.assertEqual("CONTROL_BINDING_INCOMPLETE", contradictory["code"])
+        # The roleless guard must be pinned uniquely: with expect="passed" the
+        # expect guard alone would let a null control_type through.
+        roleless_passed = gv.run_check({**base, "expect": "passed"}, root)
+        self.assertEqual("CONTROL_BINDING_INCOMPLETE", roleless_passed["code"])
+        self.assertNotEqual("PASS", roleless_passed["status"])
         valid = gv.run_check({**base, "expect": "detected", "role": "negative"}, root)
         self.assertEqual("PASS", valid["status"], msg=valid)
 
