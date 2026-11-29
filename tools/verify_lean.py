@@ -404,13 +404,200 @@ def report_path(domain: str | None, requested: Path | None, root: Path = ROOT) -
     return output
 
 
+PASS_STATUSES = {"PASS_CONDITIONAL_MODEL_PROOFS"}
+RECEIPT_SCHEMA = "primitives-lean-verification/v1"
+# Receipt findings that mean the receipt describes different bytes or scope than
+# the current tree (historical evidence, never a current PASS).
+STALE_CODES = {"HASH_MISMATCH", "MISSING_PINNED_SOURCE", "UNCOVERED_VERIFICATION_INPUT",
+               "TOOLCHAIN_MISMATCH", "REGISTRY_DRIFT", "UNBUILT_LIBRARY",
+               "THEOREM_BINDING_ABSENT", "THEOREM_MODULE_MISMATCH",
+               "THEOREM_MODULE_FOREIGN", "INPUT_STABILITY_UNVERIFIED", "UNKNOWN_STATUS"}
+# Receipt findings that mean the receipt itself cannot support any claim.
+INVALID_CODES = {"LAYOUT_INVALID", "RECEIPT_SCHEMA_UNSUPPORTED", "RECEIPT_MALFORMED",
+                 "FAILED_COMMAND_MARKED_PASS", "PARTIAL_ROOT_RECEIPT", "NO_RECORDED_COMMANDS"}
+KNOWN_CODES = STALE_CODES | INVALID_CODES | {"RECEIPT_MISSING", "RECEIPT_CURRENT"}
+
+
+def module_theorems(spec: dict, root: Path = ROOT) -> dict[str, list[str]]:
+    """Map each registered module to the theorems its source file declares.
+
+    read_layout validates declaration style but reports names per domain; the
+    receipt freshness check needs the owning module for exact bindings.
+    """
+    mapping: dict[str, list[str]] = {}
+    for project in spec["projects"]:
+        directory = project["directory"]
+        for module in project["modules"]:
+            relative = directory + "/" + module.replace(".", "/") + ".lean"
+            code = code_only(local_path(root, relative).read_text())
+            names = re.findall(rf"^theorem\s+({IDENTIFIER})(?=\s|\{{|\(|:)", code, re.MULTILINE)
+            if names:
+                namespaces = re.findall(rf"^namespace\s+({IDENTIFIER})\s*$", code, re.MULTILINE)
+                mapping[module] = [f"{namespaces[0]}.{name}" for name in names]
+    return mapping
+
+
+def check_receipt(root: Path = ROOT, receipt_path: Path | None = None) -> dict:
+    """Judge a committed verification receipt against the current tree.
+
+    Executes no Lean. A historical receipt is evidence only for the exact bytes
+    it pins: drifted inputs are STALE, a receipt that cannot support any claim
+    is INVALID, absence of a receipt is UNKNOWN. None of these may pass.
+    """
+    receipt_file = receipt_path or (root / "lean-verification.json")
+    findings: list[dict] = []
+
+    def finding(code: str, detail: str = "") -> None:
+        findings.append({"code": code, "detail": detail})
+
+    def classify(status: str, extra: dict | None = None) -> dict:
+        codes = {entry["code"] for entry in findings}
+        verdict_status = status
+        if status != "UNKNOWN":
+            if codes & INVALID_CODES:
+                verdict_status = "RECEIPT_INVALID"
+            elif codes & STALE_CODES:
+                verdict_status = "RECEIPT_STALE"
+            elif codes <= {"RECEIPT_CURRENT"}:
+                verdict_status = "RECEIPT_CURRENT"
+        verdict = {"status": verdict_status, "reasons": findings, "receipt": str(receipt_file)}
+        if extra:
+            verdict["details"] = extra
+        unknown = {entry["code"] for entry in findings} - KNOWN_CODES
+        if unknown:
+            raise ValueError(f"Unregistered receipt finding codes: {sorted(unknown)}")
+        return verdict
+
+    try:
+        spec, inventory, paths = read_layout(root)
+    except (ValueError, OSError, KeyError) as error:
+        finding("LAYOUT_INVALID", str(error))
+        return classify("INVALID")
+    current = source_hashes(paths, root)
+    if not receipt_file.is_file():
+        finding("RECEIPT_MISSING", "No committed verification receipt exists; "
+                "absence of evidence is UNKNOWN and cannot pass")
+        return classify("UNKNOWN")
+    try:
+        receipt = json.loads(receipt_file.read_text())
+    except (ValueError, UnicodeDecodeError) as error:
+        finding("RECEIPT_MALFORMED", f"Receipt is not readable JSON: {error}")
+        return classify("INVALID")
+    if not isinstance(receipt, dict) or receipt.get("schema") != RECEIPT_SCHEMA:
+        finding("RECEIPT_SCHEMA_UNSUPPORTED", f"Expected schema {RECEIPT_SCHEMA}")
+        return classify("INVALID")
+    declared = receipt.get("source_sha256")
+    if not isinstance(declared, dict) or not all(isinstance(key, str) and isinstance(value, str)
+                                                 for key, value in declared.items()):
+        finding("RECEIPT_MALFORMED", "source_sha256 must be a non-empty path-to-digest object")
+        return classify("INVALID")
+
+    missing = sorted(set(declared) - set(current))
+    uncovered = sorted(set(current) - set(declared))
+    mismatched = sorted(key for key in set(declared) & set(current) if declared[key] != current[key])
+    for key in missing:
+        finding("MISSING_PINNED_SOURCE", key)
+    for key in uncovered:
+        finding("UNCOVERED_VERIFICATION_INPUT", key)
+    for key in mismatched:
+        code = "REGISTRY_DRIFT" if key in ("lean-projects.json", "lean-toolchain", "registry.json") \
+            else "HASH_MISMATCH"
+        finding(code, key)
+    drift = {"missing_pinned_sources": missing, "uncovered_verification_inputs": uncovered,
+             "hash_mismatches": mismatched}
+
+    version = receipt.get("lean_version")
+    match = re.search(r"version (\S+?),", version if isinstance(version, str) else "")
+    if not match or match.group(1) != VERSION:
+        finding("TOOLCHAIN_MISMATCH", f"receipt toolchain {version!r} differs from pinned {VERSION}")
+
+    commands = receipt.get("commands")
+    if not isinstance(commands, list) or not commands:
+        finding("NO_RECORDED_COMMANDS", "Receipt records no executed verification commands")
+    else:
+        for entry in commands:
+            if not isinstance(entry, dict) or not isinstance(entry.get("command"), list) \
+                    or not isinstance(entry.get("exit_code"), int):
+                finding("RECEIPT_MALFORMED", f"Malformed command record: {entry!r}")
+        status = receipt.get("status")
+        if any(isinstance(entry, dict) and entry.get("exit_code") not in (0, None)
+               for entry in commands) and isinstance(status, str) and status.startswith("PASS"):
+            finding("FAILED_COMMAND_MARKED_PASS",
+                    "A recorded command failed while the receipt claims a PASS status")
+        built: set[str] = set()
+        bare_build = False
+        for entry in commands:
+            command = entry.get("command") if isinstance(entry, dict) else None
+            if isinstance(command, list) and command[:2] == ["lake", "build"]:
+                if len(command) == 2:
+                    bare_build = True
+                built.update(name for name in command[2:] if isinstance(name, str))
+        expected_libraries = {project["library"] for project in spec["projects"]}
+        if receipt.get("selection") == "all" and not bare_build \
+                and expected_libraries - built:
+            finding("UNBUILT_LIBRARY",
+                    f"libraries never built by any recorded command: {sorted(expected_libraries - built)}")
+
+    compiled = receipt.get("compiled_declarations")
+    declared_modules = {module for project in spec["projects"] for module in project["modules"]}
+    if not isinstance(compiled, dict):
+        finding("THEOREM_BINDING_ABSENT",
+                "Receipt has no compiled_declarations; theorem-to-module bindings are unverifiable")
+    else:
+        owners = module_theorems(spec, root)
+        owner_of = {name: module for module, names in owners.items() for name in names}
+        bound = {name: record for name, record in compiled.items()
+                 if isinstance(record, dict) and record.get("kind") == "theorem"}
+        misplaced = sorted(name for name, record in bound.items()
+                           if name in owner_of and record.get("module") != owner_of[name])
+        for name in misplaced:
+            finding("THEOREM_MODULE_MISMATCH",
+                    f"{name} bound to {compiled[name].get('module')!r} but declared in "
+                    f"{owner_of[name]!r}")
+        unbound = sorted(set(owner_of) - set(bound))
+        for name in unbound:
+            finding("THEOREM_MODULE_MISMATCH", f"{name} declared in source but absent from the "
+                    "compiled theorem bindings")
+        foreign = sorted({record.get("module") for record in compiled.values()
+                          if isinstance(record, dict) and record.get("module") not in declared_modules})
+        for module in foreign:
+            finding("THEOREM_MODULE_FOREIGN", f"compiled declaration bound to unregistered module {module!r}")
+        drift["theorems_without_exact_module_binding"] = sorted(set(misplaced) | set(unbound))
+
+    if receipt.get("input_hashes_match_before_after") is not True:
+        finding("INPUT_STABILITY_UNVERIFIED", "Receipt does not attest stable inputs across the run")
+    status = receipt.get("status")
+    if status not in PASS_STATUSES:
+        finding("UNKNOWN_STATUS", f"Receipt status {status!r} is not a recognized PASS vocabulary entry")
+
+    if receipt_file.resolve() == (root / "lean-verification.json").resolve() \
+            and receipt.get("selection") != "all":
+        finding("PARTIAL_ROOT_RECEIPT",
+                "The root receipt must cover the full selection; partial runs write elsewhere")
+
+    clean = not findings
+    return classify("PASS" if clean else "STALE", {"verification_inputs_checked": len(current),
+                     "theorems_expected": sum(len(names) for names in inventory.values()),
+                     **drift})
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bin-dir", type=Path, help="Directory containing pinned lean and lake")
     parser.add_argument("--domain", help="Verify one domain (including meta), plus its generic core")
     parser.add_argument("--output", type=Path, help="Optional report path; cannot overwrite source inputs")
     parser.add_argument("--check-layout", action="store_true", help="Validate inventory without claiming proofs checked")
+    parser.add_argument("--check-receipt", action="store_true",
+                        help="Judge the committed verification receipt against current sources; executes no Lean")
+    parser.add_argument("--receipt", type=Path,
+                        help="Receipt path for --check-receipt (default: lean-verification.json)")
     args = parser.parse_args()
+    if args.check_receipt:
+        if args.domain or args.output:
+            raise ValueError("--check-receipt cannot be combined with --domain or --output")
+        verdict = check_receipt(ROOT, args.receipt)
+        print(json.dumps(verdict, ensure_ascii=False))
+        return 0 if verdict["status"] == "RECEIPT_CURRENT" else 1
     spec, inventory, paths = read_layout()
     if args.domain and args.domain not in inventory:
         raise ValueError(f"Unknown domain: {args.domain}")

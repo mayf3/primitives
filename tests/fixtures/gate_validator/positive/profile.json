@@ -1,0 +1,52 @@
+{
+  "schema": "gate-profile/v1",
+  "project": "fixture-positive",
+  "checks": [
+    {
+      "id": "c1",
+      "type": "file_present",
+      "path": "docs/evidence.md"
+    },
+    {
+      "id": "c2",
+      "type": "not_placeholder",
+      "path": "docs/evidence.md"
+    },
+    {
+      "id": "c3",
+      "type": "ref_resolves",
+      "path": "records/status.json",
+      "pointer": "/evidence_ref",
+      "scope": "docs/"
+    },
+    {
+      "id": "c4",
+      "type": "sha256_matches",
+      "path": "docs/evidence.md",
+      "expected_sha256": "0b74190a3a06eb45612af8377c8c4282022fd421f2d47ee370a08231b6ca204e"
+    }
+  ],
+  "gates": [
+    {
+      "id": "G-VERIFIED",
+      "checks": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ]
+    }
+  ],
+  "negative_controls": [
+    {
+      "id": "n1",
+      "receipt": "controls/negative.json"
+    }
+  ],
+  "positive_controls": [
+    {
+      "id": "p1",
+      "receipt": "controls/positive.json"
+    }
+  ]
+}

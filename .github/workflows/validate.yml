@@ -13,6 +13,34 @@ jobs:
         run: python3 tools/primitives.py validate
       - name: Check complete Lean source and domain ownership inventory
         run: python3 tools/verify_lean.py --check-layout
+      - name: Check the committed Lean receipt matches current sources
+        run: python3 tools/verify_lean.py --check-receipt
+      - name: Reject gate fixtures that ship broken or absent evidence
+        run: |
+          # Negative fixtures are named explicitly: a replacement directory with
+          # a junk profile must not satisfy the check. Each must fail with
+          # verdict 1 (detected); exit 2 means the harness could not evaluate it
+          # and must not be mistaken for a detected defect.
+          for case_name in case-a-diy-style case-b-receipt-count case-c-release-integrity; do
+            case_dir="tests/fixtures/gate_validator/$case_name"
+            if [ ! -f "$case_dir/profile.json" ]; then
+              echo "missing negative fixture: $case_dir"
+              exit 1
+            fi
+            set +e
+            python3 tools/gate_validator.py check --profile "$case_dir/profile.json" \
+              --root "$case_dir" > /dev/null 2>&1
+            rc=$?
+            set -e
+            if [ "$rc" -ne 1 ]; then
+              echo "negative fixture must be detected with exit 1, got $rc: $case_dir"
+              exit 1
+            fi
+          done
+          python3 tools/gate_validator.py check \
+            --profile tests/fixtures/gate_validator/positive/profile.json \
+            --root tests/fixtures/gate_validator/positive \
+            --output "$RUNNER_TEMP/gate-positive.json"
       - name: Check validator regression scenarios
         run: python3 -m unittest discover -s tests -v
   lean:
@@ -46,6 +74,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '26.7.0'
+      - name: Install the pinned toolchain for the independent execution oracle
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-github-cache: "false"
+          use-mathlib-cache: "false"
       - name: Fetch read-only consumer source at the fixture pins
         run: |
           python3 - <<'PY'
@@ -72,9 +109,12 @@ jobs:
               local = root / repo
               local.mkdir(parents=True)
               subprocess.run(["git", "init", "--bare", "-q", str(local)], check=True)
-              for revision in sorted(revisions):
-                  subprocess.run(["git", "-C", str(local), "fetch", "--no-tags", "--depth=1", "--quiet",
-                                  f"https://github.com/mayf3/{repo}.git", revision], check=True, timeout=120)
+              # Fetch all exact fixture SHAs in one transaction. Repeated shallow
+              # fetches mutate the shared shallow file and can race Git's pack
+              # negotiation even in this sequential loop.
+              subprocess.run(["git", "-C", str(local), "fetch", "--no-tags", "--depth=1", "--quiet",
+                              f"https://github.com/mayf3/{repo}.git", *sorted(revisions)],
+                             check=True, timeout=240)
           PY
       - name: Compile three real Workflow fixtures and detect deliberate evidence drift
         run: |
@@ -98,6 +138,27 @@ jobs:
             --repositories "$RUNNER_TEMP/fixture-repositories" \
             --core-repo "$RUNNER_TEMP/fixture-repositories/dsh-agent-core" \
             --output "$RUNNER_TEMP/core-assumption-freshness"
+      - name: Compare the real Core adapter and Lean oracle, then reject and restore three source mutations
+        run: |
+          python3 tools/check_core_project_adapter.py \
+            --repositories "$RUNNER_TEMP/fixture-repositories" \
+            --core-repo "$RUNNER_TEMP/fixture-repositories/dsh-agent-core" \
+            --graph "$RUNNER_TEMP/evidence-graph-results/core/evidence-graph.json" \
+            --capture "$RUNNER_TEMP/core-recovery-capture/core-recovery-capture.json" \
+            --probes "$RUNNER_TEMP/core-assumption-freshness" \
+            --output "$RUNNER_TEMP/core-project-adapter"
+      - name: Independently replay the saved semantic and evidence failures
+        run: |
+          for case in mutant-post-wal-router mutant-stale-generation mutant-dropped-wal expired-probe missing-trace; do
+            python3 tools/check_core_project_adapter.py \
+              --repositories "$RUNNER_TEMP/fixture-repositories" \
+              --core-repo "$RUNNER_TEMP/fixture-repositories/dsh-agent-core" \
+              --graph "$RUNNER_TEMP/evidence-graph-results/core/evidence-graph.json" \
+              --capture "$RUNNER_TEMP/core-recovery-capture/core-recovery-capture.json" \
+              --probes "$RUNNER_TEMP/core-assumption-freshness" \
+              --output "$RUNNER_TEMP/core-project-adapter/replay-$case" \
+              --replay "$RUNNER_TEMP/core-project-adapter/$case.json"
+          done
       - name: Upload graphs, trace captures and validation receipts
         if: always()
         uses: actions/upload-artifact@v4
@@ -109,5 +170,6 @@ jobs:
             ${{ runner.temp }}/core-recovery-validation.json
             ${{ runner.temp }}/core-recovery-validation.segments
             ${{ runner.temp }}/core-assumption-freshness
+            ${{ runner.temp }}/core-project-adapter
           include-hidden-files: true
           if-no-files-found: error

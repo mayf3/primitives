@@ -1,6 +1,7 @@
 from __future__ import annotations
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -11,7 +12,7 @@ from pathlib import Path
 SCRIPT = Path(__file__).resolve().parents[1] / "tools" / "evidence_graph.py"
 sys.path.insert(0, str(SCRIPT.parent))
 import assumption_freshness as freshness
-from evidence_graph import assess
+from evidence_graph import adapted_field, assess, find_symbol
 
 
 def node(**value):
@@ -55,13 +56,21 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
         code = self.coordinate("src/service.py", "def apply_transition(state, event):\n    return state\n",
                                "code-r1")
         audit = {"schema": "primitives-lean-verification/v1", "status": "PASS_CONDITIONAL_MODEL_PROOFS",
+                 "lean_version": "Lean 4.19.0",
                  "commands": [{"exit_code": 0}], "theorem_axioms": {"Model.t": []},
                  "compiled_declarations": {"Model.t": {"kind": "theorem", "axioms": []}},
                  "source_sha256": {"Model.lean": model["sha256"]}}
         lean = self.coordinate("lean-receipt.json", json.dumps(audit), "model-r1")
         inputs = {"MODEL-001": self.binding(model), "CODE-001": self.binding(code)}
-        executed = {"status": "PASS", "exit_code": 0, "summary": {"tests": 1, "pass": 1, "fail": 0},
+        executed = {"status": "PASS", "exit_code": 0,
+                    "toolchain": "pytest-8",
+                    "executed_at": "2026-11-28T00:00:00Z",
+                    "summary": {"tests": 1, "pass": 1, "fail": 0},
                     "evidence_bindings": inputs}
+        test_src = self.coordinate(
+            "test/test_service.py",
+            'def test_apply_transition():\n    assert True\n',
+            "code-r1")
         tested = self.coordinate("test-run.json", json.dumps(executed), "code-r1")
         acceptance = {"status": "PASS", "exit_code": 0, "requirement_ids": ["REQ-001"],
                       "evidence_bindings": {"REQ-001": self.binding(req)}}
@@ -77,7 +86,9 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
             node(id="CODE-001", kind="CODE", coordinate=code),
             node(id="MAP-001", kind="MAP", coordinate={**code, "symbol": "apply_transition"}),
             node(id="TEST-001", kind="TEST", critical=True, coordinate=tested, evidence_state="PASS",
-                 bindings=inputs),
+                 bindings=inputs,
+                 test_source={"path": test_src["path"], "sha256": test_src["sha256"],
+                              "revision": test_src["revision"]}),
             node(id="ACC-001", kind="ACCEPTANCE", critical=True, coordinate=accepted,
                  requirement_ids=["REQ-001"], evidence_state="PASS",
                  bindings={"REQ-001": self.binding(req)}),
@@ -403,6 +414,107 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
         _, assumption, claim = self.probe_report(now)
         self.assertTrue(assumption["covered"])
         self.assertFalse(claim["covered"])
+
+
+    def test_dart_and_kotlin_call_sites_are_not_declarations(self):
+        self.assertFalse(find_symbol("void wrapper() {\n  return missing();\n}", "missing", ".dart"))
+        self.assertFalse(find_symbol("void wrapper() {\n  yield missing();\n}", "missing", ".dart"))
+        self.assertTrue(find_symbol("Future<void> present() async {\n}", "present", ".dart"))
+        self.assertFalse(find_symbol("fun wrapper() {\n  return missing();\n}", "missing", ".kt"))
+        self.assertTrue(find_symbol("fun present() {\n}", "present", ".kt"))
+
+    def test_native_core_receipt_schema_adapts_frozen_fields(self):
+        receipt = {"schema": "core-model-pilot-test-run/v1",
+                   "node_version": "v26.7.0", "started_at": "2026-11-27T23:34:13Z"}
+        self.assertEqual(adapted_field(receipt, "toolchain", (("core-model-pilot-test-run/v1", "node_version"),)),
+                         ("v26.7.0", "node_version"))
+        self.assertEqual(adapted_field(receipt, "executed_at", (("core-model-pilot-test-run/v1", "started_at"),)),
+                         ("2026-11-27T23:34:13Z", "started_at"))
+
+    def test_build_id_is_stable_when_multiple_receipt_bindings_are_missing(self):
+        self.valid_fixture()
+        receipt_path = self.root / "test-run.json"
+        receipt = json.loads(receipt_path.read_text())
+        receipt["evidence_bindings"].pop("CODE-001")
+        receipt_path.write_text(json.dumps(receipt), encoding="utf-8")
+        outcomes = []
+        for seed in ("1", "3", "7", "12", "82"):
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), "validate", "--project", str(self.root)],
+                env={**os.environ, "PYTHONHASHSEED": seed},
+                text=True, capture_output=True, timeout=10)
+            self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+            graph = json.loads((self.root / ".evidence-graph/evidence-graph.json").read_text())
+            test_node = next(n for n in graph["nodes"] if n["id"] == "TEST-001")
+            outcomes.append((graph["build_id"], test_node["unverified_reasons"]))
+        self.assertTrue(all(item == outcomes[0] for item in outcomes))
+
+    def test_stale_failure_codes_report_probe_scope_mismatch(self):
+        self.probe_fixture(scope_change=True)
+        result = self.run_cli("validate")
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        output = json.loads(result.stdout)
+        self.assertIn("PROBE_STALE", output["failure_codes"]["stale"])
+
+
+    def test_compiler_revision_is_recorded_and_build_id_tracks_input(self):
+        self.valid_fixture()
+        first = assess(self.root)["evidence-graph.json"]
+        self.assertTrue(first["compiler_revision"])
+        self.assertEqual(len(first["compiler_revision"]), 32)
+        code = self.root / "src/service.py"
+        code.write_text("def apply_transition(state, event):\n    return 'changed'\n", encoding="utf-8")
+        second = assess(self.root)["evidence-graph.json"]
+        self.assertNotEqual(first["build_id"], second["build_id"])
+
+    def test_missing_toolchain_keeps_passing_test_receipt_unknown(self):
+        self.valid_fixture()
+        receipt_path = self.root / "test-run.json"
+        receipt = json.loads(receipt_path.read_text())
+        receipt.pop("toolchain")
+        receipt_path.write_text(json.dumps(receipt), encoding="utf-8")
+        receipt_hash = hashlib.sha256(receipt_path.read_bytes()).hexdigest()
+        authority = self.root / "spec/requirements.md"
+        rows = authority.read_text().splitlines()
+        for index, row in enumerate(rows):
+            if row.startswith("@evidence-node "):
+                item = json.loads(row[len("@evidence-node "):])
+                if item["id"] == "TEST-001":
+                    item["coordinate"]["sha256"] = receipt_hash
+                    rows[index] = node(**item)
+                    break
+        authority.write_text("\n".join(rows), encoding="utf-8")
+        result = self.run_cli("validate")
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(self.graph_nodes()["TEST-001"]["evidence_status"], "UNKNOWN")
+
+    def test_missing_bound_test_source_withdraws_test_coverage(self):
+        self.valid_fixture()
+        source = self.root / "test/test_service.py"
+        source.unlink()
+        result = self.run_cli("validate")
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(self.graph_nodes()["TEST-001"]["evidence_status"], "STALE")
+        self.assertIn("TEST_SOURCE_MISSING", self.stale_codes())
+        report = json.loads((self.root / ".evidence-graph/coverage-report.json").read_text())
+        row = next(item for item in report["tests"] if item["id"] == "TEST-001")
+        self.assertFalse(row["covered"])
+
+    def test_missing_test_source_binding_keeps_passing_test_receipt_unknown(self):
+        self.valid_fixture()
+        authority = self.root / "spec/requirements.md"
+        rows = authority.read_text().splitlines()
+        for index, row in enumerate(rows):
+            if row.startswith("@evidence-node "):
+                item = json.loads(row[len("@evidence-node "):])
+                if item["id"] == "TEST-001":
+                    item.pop("test_source", None)
+                    rows[index] = node(**item)
+                    break
+        authority.write_text("\n".join(rows), encoding="utf-8")
+        result = self.run_cli("validate")
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(self.graph_nodes()["TEST-001"]["evidence_status"], "UNKNOWN")
 
 
 if __name__=="__main__":

@@ -1,0 +1,26 @@
+{
+  "control_id": "n1",
+  "control_type": "negative",
+  "expected_outcome": "detected",
+  "actual_outcome": "detected",
+  "exit_code": 1,
+  "detail": "deleting docs/evidence.md must make gate G-VERIFIED fail (exit 1)",
+  "schema": "control-receipt/v1",
+  "command": [
+    "python3",
+    "tools/gate_validator.py",
+    "check",
+    "--profile",
+    "tests/fixtures/gate_validator/positive/profile.json",
+    "--root",
+    "tests/fixtures/gate_validator/positive"
+  ],
+  "input_sha256": {
+    "profile.json": "d9bde0289745007941b5efeaea4cb818ee8e049f0d7b8aed33c5dd2fcaf59082",
+    "docs/evidence.md": "0b74190a3a06eb45612af8377c8c4282022fd421f2d47ee370a08231b6ca204e"
+  },
+  "code_revision": "fixture-tree (project bytes pinned via input_sha256; not a repo root)",
+  "verifier_revision": "01f36b642d5722b8b4382a7eba2a180b4b7722abeb445993aab008e9e093d091",
+  "execution_identity": "wave0-fixture-authoring (static example; NOT a live attested run)",
+  "executed_at": "2026-11-29T00:00:00+08:00"
+}
