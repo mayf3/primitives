@@ -1,6 +1,6 @@
 name = "primitives"
 version = "0.6.1"
-defaultTargets = ["PrimitiveCore", "AgentWorkflow", "Design", "Learning", "Video", "Life", "Writing"]
+defaultTargets = ["PrimitiveCore", "AgentWorkflow", "Design", "Learning", "Video", "Life", "Writing", "WorkbenchArtifact"]
 
 [leanOptions]
 warningAsError = true
@@ -32,3 +32,7 @@ srcDir = "domains/life/lean"
 [[lean_lib]]
 name = "Writing"
 srcDir = "domains/writing/lean"
+
+[[lean_lib]]
+name = "WorkbenchArtifact"
+srcDir = "domains/workbench/lean"

@@ -82,6 +82,14 @@
         "Writing",
         "Writing.Revision"
       ]
+    },
+    {
+      "domain": "workbench",
+      "library": "WorkbenchArtifact",
+      "directory": "domains/workbench/lean",
+      "modules": [
+        "WorkbenchArtifact"
+      ]
     }
   ]
 }
