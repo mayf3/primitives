@@ -158,6 +158,10 @@ def validate_profile(profile) -> None:
             if role not in ("negative", "positive"):
                 raise ProfileError(f"Check {check['id']} role must be 'negative' or 'positive'; "
                                    "an unbound control_type cannot be verified")
+            required_outcome = "detected" if role == "negative" else "passed"
+            if expectation != required_outcome:
+                raise ProfileError(f"Check {check['id']} role {role!r} requires expect "
+                                   f"{required_outcome!r}; a negative control must detect")
         unexpected = set(check) - {"id", "type", "description", *REQUIRED_FIELDS[kind],
                                    *OPTIONAL_FIELDS.get(kind, set())}
         if unexpected:

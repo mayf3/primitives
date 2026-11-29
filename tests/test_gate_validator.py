@@ -28,14 +28,15 @@ def run_cli(case: str) -> subprocess.CompletedProcess[str]:
                           capture_output=True, text=True)
 
 
-def copied_case(name: str) -> Path:
+def copied_case(test: unittest.TestCase, name: str) -> Path:
     """A disposable copy of a shipped fixture: mutation tests must never write
     into the tracked fixture tree (shared workspace; a killed run would leave
     a sha-pinned fixture mutated)."""
     import shutil
-    temp = Path(tempfile.mkdtemp()) / name
-    shutil.copytree(FIXTURES / name, temp)
-    return temp
+    holder = Path(tempfile.mkdtemp()) / name
+    shutil.copytree(FIXTURES / name, holder)
+    test.addCleanup(shutil.rmtree, holder.parent, True)
+    return holder
 
 
 def codes(receipt: dict) -> set[str]:
@@ -158,7 +159,7 @@ class FixtureNonBypassTests(unittest.TestCase):
         self.assertIn("has 57", mismatch["detail"])
 
     def test_evidence_that_degrades_into_a_placeholder_loses_the_pass(self):
-        case = copied_case("positive")
+        case = copied_case(self, "positive")
         (case / "docs/evidence.md").write_text("# 证据\n\nTODO。\n", encoding="utf-8")
         result = subprocess.run([sys.executable, str(ROOT / "tools/gate_validator.py"), "check",
                                  "--profile", str(case / "profile.json"), "--root", str(case)],
@@ -169,7 +170,7 @@ class FixtureNonBypassTests(unittest.TestCase):
         self.assertIn("PLACEHOLDER_ONLY", codes(receipt))
 
     def test_evidence_bytes_that_change_break_the_pinned_digest(self):
-        case = copied_case("positive")
+        case = copied_case(self, "positive")
         evidence = case / "docs/evidence.md"
         evidence.write_text(evidence.read_text() + "\n追记：复测通过。\n", encoding="utf-8")
         result = subprocess.run([sys.executable, str(ROOT / "tools/gate_validator.py"), "check",
@@ -179,7 +180,7 @@ class FixtureNonBypassTests(unittest.TestCase):
         self.assertIn("HASH_MISMATCH", codes(json.loads(result.stdout)))
 
     def test_missing_control_receipt_withdraws_the_pass(self):
-        case = copied_case("positive")
+        case = copied_case(self, "positive")
         (case / "controls/negative.json").unlink()
         result = subprocess.run([sys.executable, str(ROOT / "tools/gate_validator.py"), "check",
                                  "--profile", str(case / "profile.json"), "--root", str(case)],
@@ -190,7 +191,7 @@ class FixtureNonBypassTests(unittest.TestCase):
         self.assertIn("CONTROL_NOT_EXECUTED", codes(receipt))
 
     def test_negative_control_claiming_success_is_rejected(self):
-        case = copied_case("positive")
+        case = copied_case(self, "positive")
         (case / "controls/negative.json").write_text(
             json.dumps({"control": "n1", "outcome": "passed"}))
         result = subprocess.run([sys.executable, str(ROOT / "tools/gate_validator.py"), "check",
@@ -566,6 +567,33 @@ class ControlReceiptBindingTests(unittest.TestCase):
         root, profile_path = self.temp_control_project(mutate={"execution_identity": ""})
         receipt = gv.evaluate(profile_path, root)
         self.assertIn("CONTROL_BINDING_INCOMPLETE", codes(receipt))
+
+    def test_negative_role_with_passed_expectation_is_rejected(self):
+        profile = {"schema": gv.PROFILE_SCHEMA, "project": "role-expect",
+                   "checks": [{"id": "c1", "type": "control_receipt",
+                               "path": "c.json", "expect": "passed", "role": "negative"}],
+                   "gates": [{"id": "g", "checks": ["c1"]}]}
+        with self.assertRaisesRegex(gv.ProfileError, "requires expect 'detected'"):
+            gv.validate_profile(profile)
+
+    def test_positive_role_with_detected_expectation_is_rejected(self):
+        profile = {"schema": gv.PROFILE_SCHEMA, "project": "role-expect2",
+                   "checks": [{"id": "c1", "type": "control_receipt",
+                               "path": "c.json", "expect": "detected", "role": "positive"}],
+                   "gates": [{"id": "g", "checks": ["c1"]}]}
+        with self.assertRaisesRegex(gv.ProfileError, "requires expect 'passed'"):
+            gv.validate_profile(profile)
+
+    def test_check_level_role_guard_fails_closed_when_validation_is_bypassed(self):
+        # Defence in depth: run_check must refuse a roleless control check even
+        # if a caller reaches it without validate_profile.
+        with tempfile.TemporaryDirectory() as temp:
+            result = gv.run_check({"id": "c1", "type": "control_receipt",
+                                   "path": "absent.json", "expect": "detected"},
+                                  Path(temp))
+            self.assertIn(result["code"], {"CONTROL_NOT_EXECUTED",
+                                           "CONTROL_BINDING_INCOMPLETE"})
+            self.assertNotEqual("PASS", result["status"])
 
     def test_control_check_without_role_is_rejected(self):
         profile = {"schema": gv.PROFILE_SCHEMA, "project": "no-role",

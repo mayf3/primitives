@@ -194,7 +194,74 @@
           ],
           "description": "control_receipt only, required: binds control_type to the profile-declared role."
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "control_receipt"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "path",
+              "expect",
+              "role"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "control_receipt"
+              },
+              "role": {
+                "const": "negative"
+              }
+            },
+            "required": [
+              "type",
+              "role"
+            ]
+          },
+          "then": {
+            "properties": {
+              "expect": {
+                "const": "detected"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "control_receipt"
+              },
+              "role": {
+                "const": "positive"
+              }
+            },
+            "required": [
+              "type",
+              "role"
+            ]
+          },
+          "then": {
+            "properties": {
+              "expect": {
+                "const": "passed"
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }

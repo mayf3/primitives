@@ -41,7 +41,7 @@ Check/Gate 级：`PASS` / `FAIL`（有证据证明不满足）/ `UNKNOWN`（输�
 | `count_equals` | `declared_path`/`declared_pointer`、`actual_path`/`actual_pointer` | 声明计数 == 实际可数条目 |
 | `unique_key_hash` | `ledger_path`、`key_pointer`、`hash_pointer` | 同一身份只允许绑定一个内容摘要（JSONL 或 JSON 数组）；**空账本（0 条记录）是零覆盖证据 → `LEDGER_EMPTY`（UNKNOWN），不得通过** |
 | `doc_count_matches` | `doc_path`、`pattern`、`tests_glob`、`count_pattern` | 文档声明计数（正则第一捕获组）== 按模式重放的计数 |
-| `control_receipt` | `path`、`expect`（`detected`/`passed`） | `control-receipt/v1` 回执存在且**全部执行绑定**与当前状态一致（见下节） |
+| `control_receipt` | `path`、`expect`（`detected`/`passed`）、`role`（`negative`/`positive`，且与 expect 绑定：negative→detected、positive→passed） | `control-receipt/v1` 回执存在且**全部执行绑定**与当前状态一致（见下节） |
 
 ### 控制回执绑定（control-receipt/v1）
 
