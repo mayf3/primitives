@@ -29,7 +29,7 @@
     "domains/writing/lean/Writing/Revision.lean": "2a7c84edc9ce995bd48103804a754f7c897136fe36760f8587ee6a05cd014dcf",
     "domains/writing/lean/Writing.lean": "30daeb6c10ee864ac70cf9243ab5994ebe641be115adadf5d370ee4bb366f705",
     "lake-manifest.json": "00d6cf90b0de4a988e7c2ebc39e675fa69aa73c11553a343ef483cbe6a2edab8",
-    "lakefile.toml": "417d45e9c10e8b748dcd00746e287ae7dd7fc2856bc7055d6d665852624491db",
+    "lakefile.toml": "bda10cf08d3154224d8436382ca21ccfc89184075fb288af3b6d4a0c1b23c191",
     "lean-projects.json": "8e48850d20d90dffa2dbf31890a7647bd99d74bb787777bdb04d63af618b715e",
     "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "meta/lean/PrimitiveCore/Abstraction.lean": "e9dd5a196a2f7c1749aa1f5e251639ed9fa199cfd6fdbb5cfe1970fd7f02c12a",

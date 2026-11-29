@@ -10,7 +10,7 @@
 
 ## 2. 模块与条目
 
-`module.json` 必须提供：`id`、`title`、`version`、`description`、`entrypoint`、`guide`、`catalog`、`depends_on`。当前六个领域的 `depends_on` 均为空。
+`module.json` 必须提供：`id`、`title`、`version`、`description`、`entrypoint`、`guide`、`catalog`、`depends_on`。当前七个领域的 `depends_on` 均为空。
 
 `catalog.json` 包含 `domain` 和 `entries`。每个条目提供：`id`、`title`、`kind`、`summary`、`tags`、`path`。
 

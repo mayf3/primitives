@@ -40,5 +40,5 @@
 
 1. 只读适配器读取领域源，输出契约状态。
 2. 状态通过 `schemas/workbench-artifact-contract.schema.json` 校验。
-3. 消费方固定包版本（见 `sources/manifest.json` 与上层版本锁），不复制源码长期使用。
+3. 消费方固定包版本（见外部 `CONTRACT_LOCK.json` 的 `0.2.0` 版本与哈希；`sources/manifest.json` 仅记录 0.1.0 来源快照），不复制源码长期使用。
 4. 原生工作台只读展示；任何真实审批/授权/发布/交付写入都需要单独授权。

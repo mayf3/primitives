@@ -22,4 +22,4 @@
 
 - 模型没有存储、时间、并发或文件系统；不证明 Python 实现。
 - 六态门禁的运行时语义在 `reference/artifact_kernel.py` 与测试中定义，尚未进入 Lean；不得声称已机器证明。
-- 代码符合性是 R1 轨迹检查（`tools/trace_check.py`），不是 R3。
+- 代码符合性是 R1 轨迹检查（`reference/trace_kernel.py`），不是 R3。
