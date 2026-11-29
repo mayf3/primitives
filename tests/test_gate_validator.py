@@ -7,7 +7,9 @@ bytes). They are test inputs only and imply nothing about those repositories.
 """
 import hashlib
 import json
+import os
 import subprocess
+import unittest.mock
 import sys
 import tempfile
 import unittest
@@ -24,6 +26,16 @@ def run_cli(case: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run([sys.executable, str(ROOT / "tools/gate_validator.py"), "check",
                            "--profile", str(case_dir / "profile.json"), "--root", str(case_dir)],
                           capture_output=True, text=True)
+
+
+def copied_case(name: str) -> Path:
+    """A disposable copy of a shipped fixture: mutation tests must never write
+    into the tracked fixture tree (shared workspace; a killed run would leave
+    a sha-pinned fixture mutated)."""
+    import shutil
+    temp = Path(tempfile.mkdtemp()) / name
+    shutil.copytree(FIXTURES / name, temp)
+    return temp
 
 
 def codes(receipt: dict) -> set[str]:
@@ -53,7 +65,11 @@ class ProfileValidationTests(unittest.TestCase):
         tracked_set = set(tracked)
         for profile_path in sorted(FIXTURES.glob("*/profile.json")):
             profile = gv.load_json(profile_path)
-            for check in profile["checks"]:
+            referenced = list(profile["checks"])
+            for kind in ("negative_controls", "positive_controls"):
+                referenced.extend({"type": "control_receipt", **control}
+                                  for control in profile.get(kind) or [])
+            for check in referenced:
                 for field in ("path", "ledger_path", "declared_path", "actual_path",
                               "doc_path", "receipt"):
                     relative = check.get(field)
@@ -142,46 +158,44 @@ class FixtureNonBypassTests(unittest.TestCase):
         self.assertIn("has 57", mismatch["detail"])
 
     def test_evidence_that_degrades_into_a_placeholder_loses_the_pass(self):
-        case = FIXTURES / "positive"
-        evidence = case / "docs/evidence.md"
-        original = evidence.read_text()
-        self.addCleanup(evidence.write_text, original, encoding="utf-8")
-        evidence.write_text("# 证据\n\nTODO。\n", encoding="utf-8")
-        result = run_cli("positive")
+        case = copied_case("positive")
+        (case / "docs/evidence.md").write_text("# 证据\n\nTODO。\n", encoding="utf-8")
+        result = subprocess.run([sys.executable, str(ROOT / "tools/gate_validator.py"), "check",
+                                 "--profile", str(case / "profile.json"), "--root", str(case)],
+                                capture_output=True, text=True)
         self.assertEqual(1, result.returncode)
         receipt = json.loads(result.stdout)
         self.assertEqual("FAIL", receipt["overall"])
         self.assertIn("PLACEHOLDER_ONLY", codes(receipt))
 
     def test_evidence_bytes_that_change_break_the_pinned_digest(self):
-        case = FIXTURES / "positive"
+        case = copied_case("positive")
         evidence = case / "docs/evidence.md"
-        original = evidence.read_text()
-        self.addCleanup(evidence.write_text, original, encoding="utf-8")
-        evidence.write_text(original + "\n追记：复测通过。\n", encoding="utf-8")
-        result = run_cli("positive")
+        evidence.write_text(evidence.read_text() + "\n追记：复测通过。\n", encoding="utf-8")
+        result = subprocess.run([sys.executable, str(ROOT / "tools/gate_validator.py"), "check",
+                                 "--profile", str(case / "profile.json"), "--root", str(case)],
+                                capture_output=True, text=True)
         self.assertEqual(1, result.returncode)
         self.assertIn("HASH_MISMATCH", codes(json.loads(result.stdout)))
 
     def test_missing_control_receipt_withdraws_the_pass(self):
-        case = FIXTURES / "positive"
-        control = case / "controls/negative.json"
-        backup = control.read_text()
-        self.addCleanup(control.write_text, backup, encoding="utf-8")
-        control.unlink()
-        result = run_cli("positive")
+        case = copied_case("positive")
+        (case / "controls/negative.json").unlink()
+        result = subprocess.run([sys.executable, str(ROOT / "tools/gate_validator.py"), "check",
+                                 "--profile", str(case / "profile.json"), "--root", str(case)],
+                                capture_output=True, text=True)
         self.assertEqual(1, result.returncode)
         receipt = json.loads(result.stdout)
         self.assertEqual("FAIL", receipt["overall"])
         self.assertIn("CONTROL_NOT_EXECUTED", codes(receipt))
 
     def test_negative_control_claiming_success_is_rejected(self):
-        case = FIXTURES / "positive"
-        control = case / "controls/negative.json"
-        backup = control.read_text()
-        self.addCleanup(control.write_text, backup, encoding="utf-8")
-        control.write_text(json.dumps({"control": "n1", "outcome": "passed"}))
-        result = run_cli("positive")
+        case = copied_case("positive")
+        (case / "controls/negative.json").write_text(
+            json.dumps({"control": "n1", "outcome": "passed"}))
+        result = subprocess.run([sys.executable, str(ROOT / "tools/gate_validator.py"), "check",
+                                 "--profile", str(case / "profile.json"), "--root", str(case)],
+                                capture_output=True, text=True)
         self.assertEqual(1, result.returncode)
         # A bare outcome field proves nothing; it fails closed as malformed.
         self.assertIn("CONTROL_MALFORMED", codes(json.loads(result.stdout)))
@@ -201,6 +215,48 @@ class CommandLineAndInputErrors(unittest.TestCase):
                                  "--root", str(FIXTURES / "does-not-exist")],
                                 capture_output=True, text=True)
         self.assertEqual(2, result.returncode)
+
+    def test_external_reference_with_scope_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "data").mkdir()
+            (root / "data/status.json").write_text(
+                json.dumps({"evidence_ref": "https://example.com/missing"}))
+            profile = {"schema": gv.PROFILE_SCHEMA, "project": "ext-scope",
+                       "checks": [{"id": "r", "type": "ref_resolves", "path": "data/status.json",
+                                   "pointer": "/evidence_ref", "scope": "docs/"}],
+                       "gates": [{"id": "g", "checks": ["r"]}]}
+            (root / "profile.json").write_text(json.dumps(profile))
+            receipt = gv.evaluate(root / "profile.json", root)
+            self.assertEqual("FAIL", receipt["overall"])
+            self.assertIn("REF_OUT_OF_SCOPE", codes(receipt))
+
+    def test_external_reference_is_unknown_not_pass(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "data").mkdir()
+            (root / "data/status.json").write_text(
+                json.dumps({"evidence_ref": "https://example.com/evidence"}))
+            profile = {"schema": gv.PROFILE_SCHEMA, "project": "ext-unknown",
+                       "checks": [{"id": "r", "type": "ref_resolves", "path": "data/status.json",
+                                   "pointer": "/evidence_ref"}],
+                       "gates": [{"id": "g", "checks": ["r"]}]}
+            (root / "profile.json").write_text(json.dumps(profile))
+            receipt = gv.evaluate(root / "profile.json", root)
+            self.assertEqual("FAIL", receipt["overall"])
+            self.assertIn("EXTERNAL_REF_UNVERIFIED", codes(receipt))
+
+    def test_malformed_https_reference_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "data").mkdir()
+            (root / "data/status.json").write_text(json.dumps({"evidence_ref": "https://"}))
+            profile = {"schema": gv.PROFILE_SCHEMA, "project": "ext-malformed",
+                       "checks": [{"id": "r", "type": "ref_resolves", "path": "data/status.json",
+                                   "pointer": "/evidence_ref"}],
+                       "gates": [{"id": "g", "checks": ["r"]}]}
+            (root / "profile.json").write_text(json.dumps(profile))
+            self.assertIn("REF_UNRESOLVED", codes(gv.evaluate(root / "profile.json", root)))
 
     def test_reference_scope_mismatch_is_reported(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -360,6 +416,14 @@ class PlaceholderDetectionTests(unittest.TestCase):
     def test_underscore_padding_cannot_fake_substance(self):
         self.assertTrue(self.evaluate_text("____\n____\n____\n"))
 
+    def test_fullwidth_and_zero_width_placeholders_are_recognized(self):
+        for text in ("ＴＯＤＯ 补充实测与回执说明即可满足字数门槛\n", "TO\u200bDO 补充实测与回执说明即可\n"):
+            with self.subTest(text=text):
+                self.assertTrue(self.evaluate_text(text))
+
+    def test_placeholder_tokens_extend_defaults_not_replace_them(self):
+        self.assertTrue(gv.is_placeholder("- TODO 补充实测\n", ["x"], 20))
+
 
 class ControlReceiptBindingTests(unittest.TestCase):
     """P0-A/P0-C: expectations are typed, and controls carry real bindings.
@@ -402,7 +466,8 @@ class ControlReceiptBindingTests(unittest.TestCase):
             "真实证据，内容充分，不是占位文本，共三十个字以上。" * 2, encoding="utf-8")
         profile = {"schema": gv.PROFILE_SCHEMA, "project": "control-fixture",
                    "checks": [{"id": "c1", "type": "control_receipt",
-                               "path": "controls/ctl.json", "expect": expect_value}],
+                               "path": "controls/ctl.json", "expect": expect_value,
+                               "role": control_type}],
                    "gates": [{"id": "g", "checks": ["c1"]}],
                    "negative_controls": [{"id": "c1", "receipt": "controls/ctl.json"}]}
         (root / "profile.json").write_text(json.dumps(profile), encoding="utf-8")
@@ -414,7 +479,8 @@ class ControlReceiptBindingTests(unittest.TestCase):
             overrides.setdefault("exit_code", 0)
         profile = {"schema": gv.PROFILE_SCHEMA, "project": "control-fixture",
                    "checks": [{"id": "c1", "type": "control_receipt",
-                               "path": "controls/ctl.json", "expect": expect_value}],
+                               "path": "controls/ctl.json", "expect": expect_value,
+                               "role": control_type}],
                    "gates": [{"id": "g", "checks": ["c1"]}],
                    "negative_controls" if control_type == "negative" else "positive_controls":
                        [{"id": "c1", "receipt": "controls/ctl.json"}]}
@@ -501,6 +567,61 @@ class ControlReceiptBindingTests(unittest.TestCase):
         receipt = gv.evaluate(profile_path, root)
         self.assertIn("CONTROL_BINDING_INCOMPLETE", codes(receipt))
 
+    def test_control_check_without_role_is_rejected(self):
+        profile = {"schema": gv.PROFILE_SCHEMA, "project": "no-role",
+                   "checks": [{"id": "c1", "type": "control_receipt",
+                               "path": "c.json", "expect": "detected"}],
+                   "gates": [{"id": "g", "checks": ["c1"]}]}
+        with self.assertRaisesRegex(gv.ProfileError, "role"):
+            gv.validate_profile(profile)
+
+    def test_repository_without_commits_fails_closed(self):
+        repo = Path(tempfile.mkdtemp()) / "proj"
+        repo.mkdir(parents=True)
+        self.addCleanup(lambda: subprocess.run(["rm", "-rf", str(repo.parent)]))
+        subprocess.run(["git", "init", "-q", str(repo)], check=True)
+        (repo / "controls").mkdir()
+        (repo / "docs").mkdir()
+        (repo / "docs/evidence.md").write_text("真实证据，内容充分，不是占位文本，共三十个字以上。" * 2,
+                                               encoding="utf-8")
+        profile = {"schema": gv.PROFILE_SCHEMA, "project": "no-commits",
+                   "checks": [{"id": "c1", "type": "control_receipt",
+                               "path": "controls/ctl.json", "expect": "detected",
+                               "role": "negative"}],
+                   "gates": [{"id": "g", "checks": ["c1"]}],
+                   "negative_controls": [{"id": "c1", "receipt": "controls/ctl.json"}]}
+        (repo / "profile.json").write_text(json.dumps(profile))
+        (repo / "controls/ctl.json").write_text(
+            json.dumps(self.make_receipt(repo, code_revision="0" * 40)))
+        result = gv.evaluate(repo / "profile.json", repo)
+        self.assertEqual("FAIL", result["overall"])
+        self.assertIn("CONTROL_BINDING_INCOMPLETE", codes(result))
+
+    def test_git_unavailable_fails_closed_not_silently_disabled(self):
+        repo = Path(tempfile.mkdtemp()) / "proj"
+        repo.mkdir(parents=True)
+        self.addCleanup(lambda: subprocess.run(["rm", "-rf", str(repo.parent)]))
+        subprocess.run(["git", "init", "-q", str(repo)], check=True)
+        subprocess.run(["git", "-C", str(repo), "-c", "user.email=t@t", "-c", "user.name=t",
+                        "commit", "--allow-empty", "-q", "-m", "init"], check=True)
+        (repo / "controls").mkdir()
+        (repo / "docs").mkdir()
+        (repo / "docs/evidence.md").write_text("真实证据，内容充分，不是占位文本，共三十个字以上。" * 2,
+                                               encoding="utf-8")
+        profile = {"schema": gv.PROFILE_SCHEMA, "project": "git-missing",
+                   "checks": [{"id": "c1", "type": "control_receipt",
+                               "path": "controls/ctl.json", "expect": "detected",
+                               "role": "negative"}],
+                   "gates": [{"id": "g", "checks": ["c1"]}],
+                   "negative_controls": [{"id": "c1", "receipt": "controls/ctl.json"}]}
+        (repo / "profile.json").write_text(json.dumps(profile))
+        (repo / "controls/ctl.json").write_text(
+            json.dumps(self.make_receipt(repo, code_revision="0" * 40)))
+        with unittest.mock.patch.dict(os.environ, {"PATH": "/nonexistent"}):
+            result = gv.evaluate(repo / "profile.json", repo)
+        self.assertEqual("FAIL", result["overall"])
+        self.assertIn("CONTROL_BINDING_INCOMPLETE", codes(result))
+
     def test_repo_root_control_survives_only_its_own_head(self):
         repo = Path(tempfile.mkdtemp()) / "proj"
         repo.mkdir(parents=True)
@@ -516,7 +637,8 @@ class ControlReceiptBindingTests(unittest.TestCase):
                                                encoding="utf-8")
         profile = {"schema": gv.PROFILE_SCHEMA, "project": "repo-root",
                    "checks": [{"id": "c1", "type": "control_receipt",
-                               "path": "controls/ctl.json", "expect": "detected"}],
+                               "path": "controls/ctl.json", "expect": "detected",
+                               "role": "negative"}],
                    "gates": [{"id": "g", "checks": ["c1"]}],
                    "negative_controls": [{"id": "c1", "receipt": "controls/ctl.json"}]}
         (repo / "profile.json").write_text(json.dumps(profile))

@@ -20,7 +20,7 @@
 2. **每条 check 必须恰好归属一个 gate。** 未归属或悬空引用是 profile 错误（exit 2），不会被静默跳过。
 3. **证据缺失/不可读/歧义 → FAIL 或 UNKNOWN，永远不是 PASS。** 例如 `file_present` 对不存在的文件报 `REQUIRED_FILE_MISSING`，不是跳过。
 4. **占位证据不是证据。** `not_placeholder` 剔除标题、列表符号与占位词后，实质字符数低于阈值即 `PLACEHOLDER_ONLY`。
-5. **引用必须可解析且在声明范围内。** `ref_resolves` 对空值、http://、逃逸根目录、不存在的路径、越出 `scope` 前缀分别给出不同失败码；外部 https 引用显式标注「未解引用」。
+5. **引用必须可解析且在声明范围内。** `ref_resolves` 对空值、http://、逃逸根目录、不存在的路径、越出 `scope` 前缀分别给出不同失败码。**外部 https 引用在声明了 `scope` 时直接拒绝**（外部 URL 不可能位于仓库路径范围内）；未声明 scope 时外部 https 只能得到 `EXTERNAL_REF_UNVERIFIED`（UNKNOWN）——离线无法解引用，因此它不能构成「已解析的证据」，gate 整体不通过。
 6. **同一身份不得绑定两个内容。** `unique_key_hash` 对 ledger 中同 key 不同 digest 报 `DUPLICATE_KEY_WITH_DIFFERENT_CONTENT`；同 key 同 digest 视为幂等，不报。
 7. **声明计数必须等于可重放的实际计数。** `count_equals`、`doc_count_matches` 都从原始字节重新计数，不信任声明。
 8. **负控没有执行就没有通过。** `control_receipt` 要求 receipt 存在且 `outcome` 与角色匹配（负控必须 `detected`，正控必须 `passed`）；receipt 缺失是 `CONTROL_NOT_EXECUTED`→FAIL，不是跳过。
@@ -49,14 +49,16 @@ Check/Gate 级：`PASS` / `FAIL`（有证据证明不满足）/ `UNKNOWN`（输�
 
 | 绑定字段 | 验证方式 |
 | --- | --- |
-| `control_id` / `control_type` / `expected_outcome` / `actual_outcome` | 与 profile 声明的 id、角色、要求结局逐一比对；`actual ≠ expected` 即 `CONTROL_OUTCOME_WRONG` |
+| `control_id` / `control_type` / `expected_outcome` / `actual_outcome` | `control_receipt` 检查**必须声明 `role`**（`negative`/`positive`），并据此逐一比对 id、角色与要求结局；`actual ≠ expected` 即 `CONTROL_OUTCOME_WRONG` |
 | `command` / `exit_code` | 非空字符串数组 / 整数 |
 | `input_sha256` | 验证器对被控输入文件**重新计算 sha256**；漂移即 `CONTROL_INPUT_DRIFT`（证据字节变了，控制作废） |
 | `verifier_revision` | 必须等于**运行中的验证器自身源码哈希**（`self_revision()`）；验证器任何改动都会使旧控制失效 |
-| `code_revision` | 项目根本身是仓库根时必须等于当前 HEAD（`CONTROL_STALE`）；子目录项目以 `input_sha256` 钉字节，不绑外层 HEAD |
+| `code_revision` | 项目根是仓库根时必须等于当前 HEAD（`CONTROL_STALE`）；**是仓库根但 HEAD 读不到（无提交 / git 不可用）→ `CONTROL_BINDING_INCOMPLETE`，不得静默跳过**；`.git` 存在但 git 不可用同样 fail-closed；非仓库根的子目录项目以 `input_sha256` 钉字节，不绑外层 HEAD |
 | `executed_at` / `execution_identity` | 必须存在且格式合法 / 非空 |
 
-**NOT_PROVEN（诚实边界）**：离线检查无法证明「记录的命令真的以记录的身份运行过」。`execution_identity` 是**记录**而非**证明**——能同时改写树、回执与 profile 的写入者仍可伪造控制。本工具保留的 fail-closed 边界是：任何绑定缺失、类型不符、输入漂移、验证器漂移、HEAD 漂移都使控制失效（FAIL），且 gate 汇总时任何非 PASS 控制使整体 FAIL。真实执行身份的密码学证明超出本批次范围，明确**不宣称已解决**。
+**本工具不生成控制回执。** 回执由项目自己的执行脚本产出，`gate_validator` 只校验绑定；`--output` 写出的是 `gate-validation/v1` **求值报告**，不是 `control-receipt/v1`。仓库内的 fixture 回执是**静态形态示例**（其 `execution_identity` 自述 `NOT a live attested run`），用于演示校验路径，**不作为执行证据**。
+
+**NOT_PROVEN（诚实边界）**：离线检查无法证明「记录的命令真的以记录的身份运行过」。`execution_identity` 是**记录**而非**证明**——能同时改写树、回执与 profile 的写入者仍可伪造控制。本工具保留的 fail-closed 边界是：任何绑定缺失、类型不符、输入漂移、验证器漂移、HEAD 漂移都使控制失效（FAIL），且 gate 汇总时任何非 PASS 控制使整体 FAIL。真实执行身份的密码学证明超出本批次范围，明确**不宣称已解决**。同样属于已知限制：`input_sha256` 只能证明「这些文件当前是这些字节」，不能证明控制当时确实以它们为输入；回执没有 TTL/时效断言；占位词匹配在 NFKC 归一化与零宽字符剥离之后进行，但**不同文字系统的同形字（如西里尔字母冒充拉丁字母）仍可能逃避匹配**——这些都以「人审 + 独立 CI」为最终防线，而不是靠工具单独保证。
 
 其他失败码：`DOCUMENT_MISSING`（profile 引用的文档不存在 → check FAIL，不是整体输入错误）、`REF_ESCAPES_ROOT`（含符号链接逃逸）、`LEDGER_NOT_A_LIST`、`LEDGER_EMPTY`、`RECEIPT_COUNT_MISMATCH`、`CONTROL_NOT_EXECUTED`、`CONTROL_MALFORMED`、`CONTROL_BINDING_INCOMPLETE`、`CONTROL_ID_MISMATCH`、`CONTROL_TYPE_MISMATCH`、`CONTROL_INPUT_MISSING`、`CHECK_INPUT_UNREADABLE`（畸形 profile 字段导致的 check 级异常，保持类型化且绝不 PASS）。
 

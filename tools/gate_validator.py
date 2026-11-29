@@ -26,12 +26,14 @@ import json
 import re
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 
 PROFILE_SCHEMA = "gate-profile/v1"
 RECEIPT_SCHEMA = "gate-validation/v1"
 CHECK_TYPES = ("file_present", "not_placeholder", "ref_resolves", "sha256_matches",
                "count_equals", "unique_key_hash", "doc_count_matches", "control_receipt")
+DEFAULT_PLACEHOLDER_TOKENS = ("todo", "tbd", "待定", "尚未", "未实测")
 REQUIRED_FIELDS = {
     "file_present": ("path",),
     "not_placeholder": ("path",),
@@ -40,7 +42,7 @@ REQUIRED_FIELDS = {
     "count_equals": ("declared_path", "declared_pointer", "actual_path", "actual_pointer"),
     "unique_key_hash": ("ledger_path", "key_pointer", "hash_pointer"),
     "doc_count_matches": ("doc_path", "pattern", "tests_glob", "count_pattern"),
-    "control_receipt": ("path", "expect"),
+    "control_receipt": ("path", "expect", "role"),
 }
 OPTIONAL_FIELDS = {
     "not_placeholder": {"placeholder_tokens", "min_substantive_chars"},
@@ -152,6 +154,10 @@ def validate_profile(profile) -> None:
             if not isinstance(expectation, str) or expectation not in ("detected", "passed"):
                 raise ProfileError(f"Check {check['id']} expect must be the string "
                                    "'detected' or 'passed'")
+            role = check.get("role")
+            if role not in ("negative", "positive"):
+                raise ProfileError(f"Check {check['id']} role must be 'negative' or 'positive'; "
+                                   "an unbound control_type cannot be verified")
         unexpected = set(check) - {"id", "type", "description", *REQUIRED_FIELDS[kind],
                                    *OPTIONAL_FIELDS.get(kind, set())}
         if unexpected:
@@ -189,9 +195,13 @@ def is_placeholder(text: str, tokens: list[str], min_substantive: int) -> bool:
         content = content.replace("**", "").replace("__", "")  # bold markers
         if content:
             body.append(content)
-    normalized = "\n".join(body).casefold()
-    for token in tokens:
-        normalized = normalized.replace(token.casefold(), "")
+    combined = unicodedata.normalize("NFKC", "\n".join(body))
+    combined = re.sub(r"[\u200b-\u200d\u2060\ufeff]", "", combined)
+    normalized = re.sub(r"\s+", "", combined.casefold())
+    # Profile tokens extend the defaults rather than replacing them; otherwise
+    # a profile could whitelist its own placeholders away.
+    for token in (*DEFAULT_PLACEHOLDER_TOKENS, *tokens):
+        normalized = normalized.replace(re.sub(r"\s+", "", token.casefold()), "")
     # [^\W_] counts letters and digits across every script, excluding the
     # underscore (so emphasis markers and ____ padding cannot fake substance).
     substantive = len(re.findall(r"[^\W_]", normalized, re.UNICODE))
@@ -246,7 +256,14 @@ def run_check(check: dict, root: Path) -> dict:
             if value.startswith("http://"):
                 return fail("INSECURE_URL", f"{check['pointer']} uses http://")
             if value.startswith("https://"):
-                return passed("external https reference recorded (not dereferenced)")
+                if check.get("scope"):
+                    return fail("REF_OUT_OF_SCOPE",
+                                "an external URL cannot be inside the declared repository scope")
+                if not re.fullmatch(r"https://[^\s/]+(?:/\S*)?", value):
+                    return fail("REF_UNRESOLVED", f"{value!r} is not a well-formed https reference")
+                return unknown("EXTERNAL_REF_UNVERIFIED",
+                               "https reference recorded but not dereferenced; it cannot "
+                               "constitute resolved evidence offline")
             if ".." in Path(value).parts or Path(value).is_absolute():
                 return fail("REF_ESCAPES_ROOT", f"{value!r} is not repository-relative")
             target = root / value
@@ -403,12 +420,15 @@ def verify_control_receipt(check: dict, root: Path) -> dict:
     if missing:
         return fail("CONTROL_BINDING_INCOMPLETE", f"{check['path']} misses bindings: {missing}")
 
-    role = check.get("role")  # asserted only in the controls section; the gate
-    expected = check["expect"]  # check itself verifies bindings and outcomes
+    role = check.get("role")
+    if role not in ("negative", "positive"):
+        return fail("CONTROL_BINDING_INCOMPLETE",
+                    "control check declares no role; control_type cannot be verified")
+    expected = check["expect"]
     if receipt["control_id"] != check["id"]:
         return fail("CONTROL_ID_MISMATCH",
                     f"receipt control_id {receipt['control_id']!r} != profile id {check['id']!r}")
-    if role is not None and receipt["control_type"] != role:
+    if receipt["control_type"] != role:
         return fail("CONTROL_TYPE_MISMATCH",
                     f"receipt control_type {receipt['control_type']!r} != profile role {role!r}")
     if receipt["expected_outcome"] != expected or receipt["actual_outcome"] != expected:
@@ -445,10 +465,17 @@ def verify_control_receipt(check: dict, root: Path) -> dict:
                     "re-execute the control against current code")
     if root_is_repo_root(root):
         head = git_head(root)
-        if head and receipt["code_revision"] != head:
+        if not head:
+            return fail("CONTROL_BINDING_INCOMPLETE",
+                        "project root is a repository but HEAD is unreadable; "
+                        "code_revision cannot be verified")
+        if receipt["code_revision"] != head:
             return fail("CONTROL_STALE",
                         f"code_revision {receipt['code_revision'][:12]}… != current HEAD "
                         f"{head[:12]}…; controls do not survive code changes")
+    elif (root / ".git").exists():
+        return fail("CONTROL_BINDING_INCOMPLETE",
+                    ".git is present but git is unusable; code_revision cannot be verified")
     for field in ("code_revision", "execution_identity"):
         if not isinstance(receipt[field], str) or not receipt[field]:
             return fail("CONTROL_BINDING_INCOMPLETE", f"{field} must be a non-empty string")

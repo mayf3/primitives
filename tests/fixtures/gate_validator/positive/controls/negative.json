@@ -20,7 +20,7 @@
     "docs/evidence.md": "0b74190a3a06eb45612af8377c8c4282022fd421f2d47ee370a08231b6ca204e"
   },
   "code_revision": "fixture-tree (project bytes pinned via input_sha256; not a repo root)",
-  "verifier_revision": "ceed97ba121b2030e072511315c2b1321da1a8692cd143b682c9af5e16d8b83a",
+  "verifier_revision": "6e333eb9623cd76ec8bf06c7ba23c0071e3f73e15df6389b8094eb9ee1ee9ed1",
   "execution_identity": "wave0-fixture-authoring (static example; NOT a live attested run)",
   "executed_at": "2026-11-29T00:00:00+08:00"
 }

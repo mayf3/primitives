@@ -17,24 +17,30 @@ jobs:
         run: python3 tools/verify_lean.py --check-receipt
       - name: Reject gate fixtures that ship broken or absent evidence
         run: |
-          shopt -s nullglob
-          fixtures=(tests/fixtures/gate_validator/*/profile.json)
-          if [ "${#fixtures[@]}" -lt 4 ]; then
-            echo "expected at least 4 gate fixtures (3 negative + 1 positive); found ${#fixtures[@]}"
-            exit 1
-          fi
-          for fixture in "${fixtures[@]}"; do
-            case_dir=$(dirname "$fixture")
-            if [ "$case_dir" = "tests/fixtures/gate_validator/positive" ]; then
-              python3 tools/gate_validator.py check --profile "$fixture" --root "$case_dir" \
-                --output "$RUNNER_TEMP/gate-positive.json"
-            else
-              if python3 tools/gate_validator.py check --profile "$fixture" --root "$case_dir" > /dev/null 2>&1; then
-                echo "non-bypass fixture unexpectedly passed: $case_dir"
-                exit 1
-              fi
+          # Negative fixtures are named explicitly: a replacement directory with
+          # a junk profile must not satisfy the check. Each must fail with
+          # verdict 1 (detected); exit 2 means the harness could not evaluate it
+          # and must not be mistaken for a detected defect.
+          for case_name in case-a-diy-style case-b-receipt-count case-c-release-integrity; do
+            case_dir="tests/fixtures/gate_validator/$case_name"
+            if [ ! -f "$case_dir/profile.json" ]; then
+              echo "missing negative fixture: $case_dir"
+              exit 1
+            fi
+            set +e
+            python3 tools/gate_validator.py check --profile "$case_dir/profile.json" \
+              --root "$case_dir" > /dev/null 2>&1
+            rc=$?
+            set -e
+            if [ "$rc" -ne 1 ]; then
+              echo "negative fixture must be detected with exit 1, got $rc: $case_dir"
+              exit 1
             fi
           done
+          python3 tools/gate_validator.py check \
+            --profile tests/fixtures/gate_validator/positive/profile.json \
+            --root tests/fixtures/gate_validator/positive \
+            --output "$RUNNER_TEMP/gate-positive.json"
       - name: Check validator regression scenarios
         run: python3 -m unittest discover -s tests -v
   lean:
