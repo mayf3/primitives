@@ -42,7 +42,7 @@
 
 **前提**：审核者身份可认证；Grant 由可信边界签发；Release 与 Delivery 是独立记录。
 
-**反例**：review 通过但无 Grant；技术校验通过但无人工审核；旧版本审核用于新版本；Release 未批准；证据只有 DOC 级；资产内容被篡改；审核者身份无法确认。七类反例均由 `reference/artifact_kernel.py::compute_gates` 与测试固定。
+**反例**：review 通过但无 Grant；技术校验通过但无人工审核；旧版本审核用于新版本；Release 未批准；证据只有 DOC 级；资产内容被篡改；审核者身份无法确认。七类反例由 `reference/artifact_kernel.py::compute_gates` 与外部回归测试回执固定；本域不包含测试文件。
 
 ## Trace Properties
 
