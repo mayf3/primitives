@@ -585,15 +585,19 @@ class ControlReceiptBindingTests(unittest.TestCase):
             gv.validate_profile(profile)
 
     def test_check_level_role_guard_fails_closed_when_validation_is_bypassed(self):
-        # Defence in depth: run_check must refuse a roleless control check even
-        # if a caller reaches it without validate_profile.
-        with tempfile.TemporaryDirectory() as temp:
-            result = gv.run_check({"id": "c1", "type": "control_receipt",
-                                   "path": "absent.json", "expect": "detected"},
-                                  Path(temp))
-            self.assertIn(result["code"], {"CONTROL_NOT_EXECUTED",
-                                           "CONTROL_BINDING_INCOMPLETE"})
-            self.assertNotEqual("PASS", result["status"])
+        # Defence in depth: run_check must refuse a roleless or contradictory
+        # control check even if a caller reaches it without validate_profile.
+        # The receipt exists, so the guard itself is the branch under assertion.
+        root, _ = self.temp_control_project()
+        base = {"id": "c1", "type": "control_receipt", "path": "controls/ctl.json"}
+        roleless = gv.run_check({**base, "expect": "detected"}, root)
+        self.assertEqual("FAIL", roleless["status"])
+        self.assertEqual("CONTROL_BINDING_INCOMPLETE", roleless["code"])
+        contradictory = gv.run_check({**base, "expect": "passed", "role": "negative"}, root)
+        self.assertEqual("FAIL", contradictory["status"])
+        self.assertEqual("CONTROL_BINDING_INCOMPLETE", contradictory["code"])
+        valid = gv.run_check({**base, "expect": "detected", "role": "negative"}, root)
+        self.assertEqual("PASS", valid["status"], msg=valid)
 
     def test_control_check_without_role_is_rejected(self):
         profile = {"schema": gv.PROFILE_SCHEMA, "project": "no-role",

@@ -429,6 +429,11 @@ def verify_control_receipt(check: dict, root: Path) -> dict:
         return fail("CONTROL_BINDING_INCOMPLETE",
                     "control check declares no role; control_type cannot be verified")
     expected = check["expect"]
+    required_outcome = "detected" if role == "negative" else "passed"
+    if expected != required_outcome:
+        return fail("CONTROL_BINDING_INCOMPLETE",
+                    f"check role {role!r} contradicts expect {expected!r}; "
+                    "a negative control must detect")
     if receipt["control_id"] != check["id"]:
         return fail("CONTROL_ID_MISMATCH",
                     f"receipt control_id {receipt['control_id']!r} != profile id {check['id']!r}")
