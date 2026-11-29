@@ -1,0 +1,12 @@
+{
+  "public_status": "verified",
+  "status_history": [
+    {
+      "date": "2026-11-28",
+      "from": "preparing",
+      "to": "verified",
+      "evidence_ref": "TODO",
+      "note": "negative control"
+    }
+  ]
+}

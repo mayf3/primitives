@@ -1,0 +1,11 @@
+{
+  "releaseId": "map-release-v1-1-5",
+  "files": {
+    "content.json": {
+      "sha256": "68ad8f183b93be7bd769921d5c9f51e07ccb4145ed961d3cc8c5d56cbe4c8a2b"
+    }
+  },
+  "meta": {
+    "episodeCount": 56
+  }
+}
