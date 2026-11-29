@@ -1,0 +1,73 @@
+{
+  "contract": "workbench-artifact-contract-v0.1",
+  "invariants": [
+    {
+      "id": "ART-ID-1",
+      "statement": "rename does not change ArtifactId",
+      "podcast": true,
+      "comfy": true
+    },
+    {
+      "id": "DIGEST-1",
+      "statement": "content digest mismatch blocks acceptance",
+      "podcast": true,
+      "comfy": true
+    },
+    {
+      "id": "DIGEST-2",
+      "statement": "same bytes can belong to different logical artifacts",
+      "podcast": false,
+      "comfy": true
+    },
+    {
+      "id": "VERSION-1",
+      "statement": "a created version is not overwritten",
+      "podcast": true,
+      "comfy": true
+    },
+    {
+      "id": "VERSION-2",
+      "statement": "input change creates a new version and invalidates old evidence applicability",
+      "podcast": true,
+      "comfy": true
+    },
+    {
+      "id": "REVIEW-1",
+      "statement": "old review does not apply to a new version",
+      "podcast": true,
+      "comfy": true
+    },
+    {
+      "id": "EVID-1",
+      "statement": "missing evidence rejects acceptance",
+      "podcast": true,
+      "comfy": true
+    },
+    {
+      "id": "EVID-2",
+      "statement": "wrong subject version rejects acceptance",
+      "podcast": true,
+      "comfy": true
+    },
+    {
+      "id": "RELEASE-1",
+      "statement": "release pins an exact version",
+      "podcast": true,
+      "comfy": true
+    }
+  ],
+  "expected": {
+    "podcast": {
+      "baselineAccepted": true,
+      "v2WithV1Evidence": false,
+      "sourceChangedEvidenceInvalid": false,
+      "renameStable": true
+    },
+    "comfy": {
+      "baselineAccepted": true,
+      "take2WithTake1Evidence": false,
+      "sameBytesDifferentArtifacts": true,
+      "inputChangedEvidenceInvalid": false
+    }
+  }
+}

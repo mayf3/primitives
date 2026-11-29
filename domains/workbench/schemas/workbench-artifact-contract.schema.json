@@ -1,0 +1,186 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://workbench-os.local/schemas/workbench-artifact-contract.schema.json",
+  "title": "Workbench Artifact Contract V0.2",
+  "type": "object",
+  "required": ["schema_version", "artifacts", "versions", "evidence", "decisions", "releases", "acceptances"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "0.2.0"},
+    "artifacts": {"type": "array", "items": {"$ref": "#/$defs/Artifact"}},
+    "versions": {"type": "array", "items": {"$ref": "#/$defs/ArtifactVersion"}},
+    "evidence": {"type": "array", "items": {"$ref": "#/$defs/EvidenceRef"}},
+    "decisions": {"type": "array", "items": {"$ref": "#/$defs/Decision"}},
+    "releases": {"type": "array", "items": {"$ref": "#/$defs/Release"}},
+    "acceptances": {"type": "array", "items": {"$ref": "#/$defs/Acceptance"}},
+    "grants": {"type": "array", "items": {"$ref": "#/$defs/Grant"}},
+    "deliveryReceipts": {"type": "array", "items": {"$ref": "#/$defs/DeliveryReceipt"}},
+    "unknowns": {"type": "array", "items": {"type": "string"}},
+    "real_data": {"type": "object"}
+  },
+  "$defs": {
+    "Digest": {
+      "type": "object",
+      "required": ["algorithm", "value", "bytes"],
+      "properties": {
+        "algorithm": {"type": "string", "const": "sha256"},
+        "value": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "bytes": {"type": "integer", "minimum": 0}
+      }
+    },
+    "ArtifactId": {"type": "string", "pattern": "^art_[a-z0-9][a-z0-9_-]*$"},
+    "VersionRef": {
+      "type": "object",
+      "required": ["artifactId", "version", "digest"],
+      "properties": {
+        "artifactId": {"$ref": "#/$defs/ArtifactId"},
+        "version": {"type": "integer", "minimum": 1},
+        "digest": {"$ref": "#/$defs/Digest"}
+      }
+    },
+    "Artifact": {
+      "type": "object",
+      "required": ["id", "kind", "logicalName", "locator", "createdBy", "createdAt"],
+      "properties": {
+        "id": {"$ref": "#/$defs/ArtifactId"},
+        "kind": {"type": "string", "enum": ["audio", "video", "image", "document", "dataset", "other"]},
+        "logicalName": {"type": "string"},
+        "locator": {"type": "string"},
+        "createdBy": {"type": "string"},
+        "createdAt": {"type": "string"},
+        "domain": {"type": "object"}
+      }
+    },
+    "ArtifactVersion": {
+      "type": "object",
+      "required": ["id", "artifactId", "version", "digest", "contentRef", "bytes", "mediaType", "parentVersionIds", "sourceRefs", "createdAt"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^ver_[a-z0-9][a-z0-9_-]*$"},
+        "artifactId": {"$ref": "#/$defs/ArtifactId"},
+        "version": {"type": "integer", "minimum": 1},
+        "digest": {"$ref": "#/$defs/Digest"},
+        "contentRef": {"type": "string"},
+        "bytes": {"type": "integer", "minimum": 0},
+        "mediaType": {"type": "string"},
+        "parentVersionIds": {"type": "array", "items": {"type": "string"}},
+        "sourceRefs": {"type": "array", "items": {"$ref": "#/$defs/VersionRef"}},
+        "producerExecutionRef": {"type": ["string", "null"]},
+        "producerAttemptRef": {"type": ["string", "null"]},
+        "createdAt": {"type": "string"},
+        "digestVerified": {"type": "boolean"},
+        "domain": {"type": "object"}
+      }
+    },
+    "EvidenceRef": {
+      "type": "object",
+      "required": ["id", "subject", "method", "result", "verifier", "evidenceDigest", "dependencies", "level", "validFrom"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^ev_[a-z0-9][a-z0-9_-]*$"},
+        "subject": {"$ref": "#/$defs/VersionRef"},
+        "method": {"type": "string"},
+        "result": {"type": "string", "enum": ["PASS", "FAIL", "UNKNOWN"]},
+        "verifier": {"type": "string"},
+        "evidenceDigest": {"$ref": "#/$defs/Digest"},
+        "dependencies": {"type": "array", "items": {"$ref": "#/$defs/VersionRef"}},
+        "level": {"type": "string", "enum": ["DOC", "SRC", "TEST", "RUNTIME", "ACCEPTANCE"]},
+        "validFrom": {"type": "string"},
+        "validUntil": {"type": ["string", "null"]},
+        "payload": {"type": "object"}
+      }
+    },
+    "Decision": {
+      "type": "object",
+      "required": ["id", "actor", "actorKind", "authority", "subject", "kind", "actionDigest", "scope", "rationale", "evidenceRefs", "decidedAt"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^dec_[a-z0-9][a-z0-9_-]*$"},
+        "actor": {"type": "string"},
+        "actorKind": {"type": "string", "enum": ["HUMAN", "AGENT", "SERVICE"]},
+        "authority": {"type": "string"},
+        "subject": {"$ref": "#/$defs/VersionRef"},
+        "kind": {"type": "string", "enum": ["APPROVE", "REJECT", "DEFER", "REQUEST_CHANGES"]},
+        "actionDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "scope": {"type": "string"},
+        "rationale": {"type": "string"},
+        "evidenceRefs": {"type": "array", "items": {"type": "string"}},
+        "decidedAt": {"type": "string"},
+        "actorSource": {"type": "string", "enum": ["AUTHENTICATED_IDENTITY", "SOURCE_LABEL", "UNVERIFIED"]},
+        "actionDigestSource": {"type": "string"},
+        "authorizationStatus": {"type": "string"}
+      }
+    },
+    "Release": {
+      "type": "object",
+      "required": ["id", "versionRef", "decisionRef", "channel", "status", "releasedAt"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^rel_[a-z0-9][a-z0-9_-]*$"},
+        "versionRef": {"$ref": "#/$defs/VersionRef"},
+        "decisionRef": {"type": "string"},
+        "channel": {"type": "string"},
+        "status": {"type": "string", "enum": ["DRAFT", "RELEASED", "WITHDRAWN"]},
+        "releasedAt": {"type": "string"}
+      }
+    },
+    "Grant": {
+      "type": "object",
+      "required": ["grantId", "subject", "actionDigest", "status", "issuedBy", "issuedAt"],
+      "properties": {
+        "grantId": {"type": "string", "pattern": "^grant_[a-z0-9][a-z0-9_-]*$"},
+        "subject": {"$ref": "#/$defs/VersionRef"},
+        "actionDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "capability": {"type": "string"},
+        "status": {"type": "string", "enum": ["ACTIVE", "CONSUMED", "REVOKED", "EXPIRED"]},
+        "issuedBy": {"type": "string"},
+        "issuedAt": {"type": "string"},
+        "actorSource": {"type": "string", "enum": ["AUTHENTICATED_IDENTITY", "SOURCE_LABEL", "UNVERIFIED"]}
+      }
+    },
+    "DeliveryReceipt": {
+      "type": "object",
+      "required": ["deliveryId", "releaseRef", "channel", "status", "deliveredAt"],
+      "properties": {
+        "deliveryId": {"type": "string", "pattern": "^dlv_[a-z0-9][a-z0-9_-]*$"},
+        "releaseRef": {"type": "string"},
+        "subject": {"$ref": "#/$defs/VersionRef"},
+        "channel": {"type": "string"},
+        "status": {"type": "string", "enum": ["DELIVERED", "FAILED", "UNKNOWN"]},
+        "deliveredAt": {"type": "string"},
+        "recipient": {"type": "string"}
+      }
+    },
+    "Gate": {
+      "type": "object",
+      "required": ["gate", "status", "reasons"],
+      "properties": {
+        "gate": {"type": "string", "enum": ["TECHNICAL_VERIFICATION", "CONTENT_REVIEW", "BUSINESS_ACCEPTANCE", "AUTHORIZATION", "RELEASE", "DELIVERY"]},
+        "status": {"type": "string", "enum": ["PASS", "FAIL", "UNKNOWN"]},
+        "reasons": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "Acceptance": {
+      "type": "object",
+      "required": ["id", "subject", "criteria", "evidenceRefs", "decisionRef", "dependencySnapshot", "accepted", "reason", "gates", "overallStatus", "blockedBy"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^acc_[a-z0-9][a-z0-9_-]*$"},
+        "subject": {"$ref": "#/$defs/VersionRef"},
+        "criteria": {"type": "string"},
+        "evidenceRefs": {"type": "array", "items": {"type": "string"}},
+        "decisionRef": {"type": "string"},
+        "dependencySnapshot": {"type": "array", "items": {"$ref": "#/$defs/VersionRef"}},
+        "accepted": {"type": "boolean", "description": "DEPRECATED legacy field: record-level review predicate only (v0.1 semantics). Authoritative status is gates + overallStatus."},
+        "acceptedBasis": {"type": "string", "description": "e.g. REVIEW_RECORD_ONLY"},
+        "reason": {"type": "string"},
+        "gates": {"type": "array", "items": {"$ref": "#/$defs/Gate"}, "minItems": 6, "maxItems": 6},
+        "overallStatus": {"type": "string", "enum": ["PASS", "BLOCKED"]},
+        "blockedBy": {"type": "array", "items": {"type": "string"}},
+        "nextRequiredAction": {
+          "type": ["object", "null"],
+          "required": ["gate", "code", "message"],
+          "properties": {
+            "gate": {"type": "string"},
+            "code": {"type": "string"},
+            "message": {"type": "string"}
+          }
+        }
+      }
+    }
+  }
+}

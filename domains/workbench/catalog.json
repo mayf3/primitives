@@ -1,0 +1,74 @@
+{
+  "domain": "workbench",
+  "entries": [
+    {
+      "id": "workbench.artifact-contract",
+      "title": "制品契约",
+      "kind": "contract",
+      "status": "candidate",
+      "summary": "制品身份与文件路径解耦；版本内容不可变；同一内容摘要可属于不同逻辑制品。",
+      "tags": [
+        "制品",
+        "版本",
+        "ArtifactId",
+        "VersionRef",
+        "不可变",
+        "rename",
+        "digest",
+        "工作台"
+      ],
+      "path": "PRIMITIVES.md#artifact-contract"
+    },
+    {
+      "id": "workbench.action-digest",
+      "title": "命令级动作摘要",
+      "kind": "contract",
+      "status": "candidate",
+      "summary": "Decision/Grant 绑定命令级 ActionDigest（含 CommandId）；审核记录本身不构成动作授权。",
+      "tags": [
+        "ActionDigest",
+        "CommandId",
+        "Grant",
+        "IdempotencyKey",
+        "授权",
+        "审核",
+        "命令"
+      ],
+      "path": "PRIMITIVES.md#action-digest"
+    },
+    {
+      "id": "workbench.acceptance-gates",
+      "title": "六态验收门禁",
+      "kind": "contract",
+      "status": "candidate",
+      "summary": "技术校验、内容审核、业务验收、授权、发布、交付六态独立；任一 PASS 不得提升其他状态。",
+      "tags": [
+        "验收",
+        "审核",
+        "授权",
+        "Release",
+        "Delivery",
+        "门禁",
+        "状态分离",
+        "REVIEW_RECORD_ONLY"
+      ],
+      "path": "PRIMITIVES.md#acceptance-gates"
+    },
+    {
+      "id": "workbench.trace-properties",
+      "title": "执行轨迹性质",
+      "kind": "verification",
+      "status": "candidate",
+      "summary": "在真实执行轨迹上核查版本不可变、摘要完整、精确绑定、证据适用性与门禁可复算。",
+      "tags": [
+        "trace",
+        "refinement",
+        "runtime",
+        "verification",
+        "体现",
+        "R1"
+      ],
+      "path": "PRIMITIVES.md#trace-properties"
+    }
+  ]
+}
