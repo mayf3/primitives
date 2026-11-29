@@ -1,0 +1,59 @@
+# workbench 原语
+
+## Artifact Contract
+
+**问题**：生产资产的身份如何不依赖文件位置，版本如何不可变？
+
+**定义**：
+
+- `ArtifactId`：逻辑生产物的稳定标识，域内唯一。
+- `ArtifactVersion`：`{artifactId, version, digest, contentRef, bytes, mediaType, parentVersionIds, sourceRefs}`；创建后内容与摘要不可被 API 覆盖。
+- `ContentDigest`：SHA-256；内容身份，不是逻辑身份。
+- 同一 digest 可以出现在不同 `ArtifactId` 下（同字节、不同逻辑制品）。
+
+**前提**：路径可变；内容可按字节重算摘要；版本号在制品内单调递增。
+
+**反例**：把 `ShotId` 当 `ArtifactId` 会把同一镜头的 image/video 混成一个制品；把文件路径当身份会在 rename 后制造假新版本；对完整文件算哈希却按 canonical 正文声明 digest 会让校验与声明不一致。
+
+## Action Digest
+
+**问题**：审核通过是否等于允许执行动作？
+
+**定义**：`ActionDigest = SHA256(canonical JSON{schema_version, commandId, capability, subject, commandKind, target, normalizedParameters, payloadDigest, scope})`。`CommandId`、`IdempotencyKey`、`AttemptId`、`GrantId` 语义分离。
+
+**前提**：授权来自可信身份边界；retry 复用同一 `CommandId`；未知结果先对账再重试。
+
+**反例**：把 review 记录摘要当命令摘要；同一幂等键配不同 digest 仍执行；用 `AttemptId` 当动作身份；把 `GrantId` 当动作摘要。以上都会让「审核」与「授权」混淆。
+
+## Acceptance Gates
+
+**问题**：一个「通过」到底通过了什么？
+
+**定义**：验收拆为六个独立门禁：
+
+1. `TECHNICAL_VERIFICATION`：内容摘要现在可复算；提供的技术证据 PASS 且级别 ≥ TEST。
+2. `CONTENT_REVIEW`：已认证人工对确切版本记录 APPROVE。
+3. `BUSINESS_ACCEPTANCE`：独立业务验收记录（`scope=business_acceptance`）。
+4. `AUTHORIZATION`：ACTIVE Grant 绑定到命令级 ActionDigest。
+5. `RELEASE`：独立 Release 记录存在且内容复验通过。
+6. `DELIVERY`：DeliveryReceipt 绑定到该 Release。
+
+**规则**：六门独立计算；任一 PASS 不提升其他门；`overallStatus=PASS` 仅当六门全 PASS；`nextRequiredAction` 指向第一个阻塞门。
+
+**前提**：审核者身份可认证；Grant 由可信边界签发；Release 与 Delivery 是独立记录。
+
+**反例**：review 通过但无 Grant；技术校验通过但无人工审核；旧版本审核用于新版本；Release 未批准；证据只有 DOC 级；资产内容被篡改；审核者身份无法确认。七类反例均由 `reference/artifact_kernel.py::compute_gates` 与测试固定。
+
+## Trace Properties
+
+**问题**：单元测试之外，真实执行是否仍满足模型性质？
+
+**定义**：在真实适配器执行轨迹（JSONL）上核查五项性质：
+
+1. 版本不可变：每个版本摘要只写一次，最终状态与轨迹写入一致。
+2. 摘要完整：`verify=True` 的注册全部成功；不匹配的注册被拒绝并记录。
+3. 精确绑定：每个证据/决策 subject 解析到唯一版本且 digest 相等。
+4. 证据适用：证据 subject 与依赖引用存在且未被静默重绑。
+5. 门禁可复算：从最终状态重算六门，结果与记录一致。
+
+**边界**：这是 R1 风格轨迹符合性，不是 R3 机器证明的精化；不覆盖并发、存储崩溃或真实用户效果。

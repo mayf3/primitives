@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://workbench-os.local/schemas/action-digest.schema.json",
+  "title": "Workbench Action Digest V0.1",
+  "type": "object",
+  "required": ["schema_version", "commandId", "capability", "subject", "commandKind", "target", "normalizedParameters", "payloadDigest", "scope", "digest"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "0.1.0"},
+    "commandId": {"type": "string", "pattern": "^cmd_[a-z0-9][a-z0-9_-]*$"},
+    "capability": {"type": "string"},
+    "subject": {"type": "object"},
+    "commandKind": {"type": "string"},
+    "target": {"type": "object"},
+    "normalizedParameters": {"type": "object"},
+    "payloadDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "scope": {"type": "string"},
+    "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "imports": [
+    {
+      "id": "workbench-artifact-contract-0.1.0",
+      "kind": "user-upload",
+      "uploaded_name": "workbench-artifact-contract@0.1.0 (Real Adoption Pilot V0.1, frozen)",
+      "original_date": "2026-11-29",
+      "imported_at": "2026-11-29",
+      "files": [
+        {
+          "path": "sources/contract-0.1.0/lean/WorkbenchArtifact.lean",
+          "upstream_path": "lean/WorkbenchArtifact.lean",
+          "sha256": "cf2ddda61131a52e7cc9b1fb54d288121dc49836c3aeb5235f5c08e9a31be253"
+        },
+        {
+          "path": "sources/contract-0.1.0/reference/artifact_kernel.py",
+          "upstream_path": "reference/artifact_kernel.py",
+          "sha256": "e53364361ea5c84db3c6d1e928926ebe70cb824daa0c5a6996eb07b73ff55c45"
+        },
+        {
+          "path": "sources/contract-0.1.0/reference/schema_validate.py",
+          "upstream_path": "reference/schema_validate.py",
+          "sha256": "6eebdc94359b4fe82ac896c32cbac1928664ad58ba36d7a9ec8613193c9198b6"
+        },
+        {
+          "path": "sources/contract-0.1.0/schemas/action-digest.schema.json",
+          "upstream_path": "schemas/action-digest.schema.json",
+          "sha256": "f853cf06c96f724abdc26be52ec811437de90c590834832cbe9ca46182151c0d"
+        },
+        {
+          "path": "sources/contract-0.1.0/schemas/workbench-artifact-contract.schema.json",
+          "upstream_path": "schemas/workbench-artifact-contract.schema.json",
+          "sha256": "882106ba5f91ddd975664d78393c9642da3ee4ca4d39911c936a7a39f6a305f1"
+        },
+        {
+          "path": "sources/contract-0.1.0/vectors/test_vectors.json",
+          "upstream_path": "vectors/test_vectors.json",
+          "sha256": "f8a847e6a4ee5e6115049082d6e23263995a79cb12f7b459c4d60fa3b2717c7c"
+        }
+      ]
+    }
+  ]
+}
