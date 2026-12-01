@@ -153,7 +153,9 @@ class UnifiedReceiptBindingTest(Base):
             "evidence_bindings": {"CODE-001": {"revision": "code-r1",
                                                "sha256": code["sha256"]},
                                   "MODEL-001": {"revision": "model-r1",
-                                                "sha256": model["sha256"]}},
+                                                "sha256": model["sha256"]},
+                                  "CODE.TEST-001": {"revision": test_src["revision"],
+                                                    "sha256": test_src["sha256"]}},
         }
         executed.update(receipt_overrides)
         tested = self.coordinate("test-run.json", json.dumps(executed), "code-r1")
@@ -164,18 +166,22 @@ class UnifiedReceiptBindingTest(Base):
                  "coordinate": model},
                 {"id": "CODE-001", "kind": "CODE", "source": "receipt",
                  "coordinate": code},
+                {"id": "CODE.TEST-001", "kind": "CODE", "source": "receipt",
+                 "coordinate": test_src},
                 {"id": "TEST-001", "kind": "TEST", "source": "receipt",
                  "coordinate": tested, "evidence_state": "PASS",
-                 "test_source": {"path": test_src["path"],
-                                 "sha256": test_src["sha256"]},
+                 "test_source": test_src,
                  "bindings": {"CODE-001": {"revision": "code-r1",
                                            "sha256": code["sha256"]},
                               "MODEL-001": {"revision": "model-r1",
-                                            "sha256": model["sha256"]}}},
+                                            "sha256": model["sha256"]},
+                              "CODE.TEST-001": {"revision": test_src["revision"],
+                                                "sha256": test_src["sha256"]}}},
             ],
             "links": [
                 {"from": "TEST-001", "to": "CODE-001", "relation": "verifies"},
                 {"from": "TEST-001", "to": "MODEL-001", "relation": "verifies"},
+                {"from": "TEST-001", "to": "CODE.TEST-001", "relation": "verifies"},
             ],
         }
         (self.root / "evidence").mkdir(exist_ok=True)

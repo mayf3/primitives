@@ -38,6 +38,16 @@ Use a line containing `@evidence-node {JSON}` or `@evidence-link {JSON}` in the 
 - A Probe must record `executed_at`, a valid `ttl_seconds` or `expires_at`, and the observed and expected environment scope. The runner's receipt must attest the same observation. An expired/mismatched probe withdraws its dependent coverage. This checks the scope provided by the project and does not measure the environment.
 - The four derived JSON reports keep source hashes, target and evidence revisions, declaration/verification distinctions and reasons. An invalid coordinate, mismatched version, or failed original binding cannot silently be inherited. A missing materialization map or pinned input invalidates its dependent evidence.
 
+## TEST source binding update · 2026-12-01
+
+A current `TEST` result must identify the test program that its historical execution actually bound. `test_source` requires a valid project-relative `path` and SHA-256; an explicit `revision`, when supplied, is checked under the existing source-coordinate rules. A missing revision can use the existing repository/materialization coordinate resolution; this does not add an observation to the historical execution receipt.
+
+The resolved test source must match one relevant, declared-bound `CODE` target by path, revision and digest. The execution receipt must already contain that target ID with the same observed revision and digest in `evidence_bindings`. A source declaration that matches today's file does not establish that an old receipt executed it. Matching bytes at a different path are not enough to select a different source.
+
+Missing or malformed test-source data, an absent or ambiguous matching target, or a missing execution-time binding cannot produce current `VERIFIED`. Established source or receipt-binding drift is stale under the existing rules. The compiler retains the historical receipt; it never fills its missing observations from the current tree.
+
+This tightens v1 evaluation without making historical records unreadable. Previously accepted records lacking execution-time test-source evidence become `UNKNOWN`; obtain new evidence instead of editing old receipts. The fixed Core fixture already records its test files as `CORE.CODE.TEST-*` bindings and can retain that authentic evidence. This check establishes source/execution correspondence within the declared evidence boundary, not test completeness, arbitrary process honesty or original business acceptance. See the [bounded delivery record](EVIDENCE_BINDING_CLOSURE_DELIVERY.md).
+
 ## Run
 
 ```sh

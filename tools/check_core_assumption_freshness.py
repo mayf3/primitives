@@ -28,6 +28,8 @@ SUPPORT = "packages/workflow-execution/test-support"
 PROBE = f"{SUPPORT}/recovery-assumption-probe.mjs"
 PROFILE = f"{SUPPORT}/recovery-assumption-probes.json"
 VERIFIER = "CORE.VERIFIER.ASSUMPTION-FRESHNESS"
+PROBE_SOURCE = "CORE.CODE.ASSUMPTION-PROBE"
+RUNTIME_SOURCE = "CORE.CODE.NODE-RUNTIME"
 ROUTER_STORE = "CORE.CODE.ROUTER-RECONCILIATION"
 CLAIM = "CORE.TEST.RECOVERY.WITH-PROBES"
 PINNED_SOURCES = {"ledger": ("CORE.CODE.LEDGER", "CORE.MAP.WAL-START"),
@@ -97,7 +99,7 @@ def coordinate(path, revision, data):
 
 
 class PilotGraph:
-    def __init__(self, project, profile_bytes, router_bytes):
+    def __init__(self, project, profile_bytes, router_bytes, probe_bytes, runtime_bytes):
         self.project = project
         self.overlay = project / "assumption-pilot.evidence.json"
         self.manifest_path = project / "fixture-sources.json"
@@ -109,6 +111,9 @@ class PilotGraph:
         self.verifier = self.store("freshness-verifier.py", verifier_revision(), verifier.read_bytes())
         self.profile = self.store("consumer-assumption-profile.json", PROBE_REVISION, profile_bytes)
         self.router = self.store("pinned-router-store.js", CORE, router_bytes)
+        self.probe = self.store("pinned-assumption-probe.mjs", PROBE_REVISION, probe_bytes)
+        # Keep one byte snapshot in the disposable graph project, not in each report.
+        self.runtime = self.store("pinned-node-runtime.bin", digest(runtime_bytes), runtime_bytes)
         self.spec = "CORE.REQ.EKRWAE-005"
         self.model = "CORE.MODEL.EXECUTION-RECOVERY"
 
@@ -119,20 +124,24 @@ class PilotGraph:
         self.manifest["files"][name] = {"revision": revision, "sha256": coord["sha256"]}
         return coord
 
-    def context(self, policy, scope, probe_hash):
+    def context(self, policy, scope):
         code, mapping = PINNED_SOURCES[policy["kind"]]
         ids = {self.spec, self.model, code, mapping}
         if policy["kind"] == "runtime":
             ids.update({"CORE.CODE.LEDGER", ROUTER_STORE})
         sources = {i: self.router if i == ROUTER_STORE else content_coordinate(self.baseline_nodes[i]) for i in sorted(ids)}
-        sources.update({VERIFIER: self.verifier, policy["assumption_id"]: self.profile})
+        sources.update({VERIFIER: self.verifier, policy["assumption_id"]: self.profile,
+                        PROBE_SOURCE: self.probe, RUNTIME_SOURCE: self.runtime})
         bindings = {i: {k: source[k] for k in ("revision", "sha256")} for i, source in sources.items()}
         fields = ("assumption_id", "proposition", "owner", "probe_id", "ttl_seconds", "failure_behavior", "blind_spots")
         return {**{key: policy[key] for key in fields}, "schema_version": CONTEXT,
                 "environment_scope_hash": scope_hash(scope), "evidence_bindings": bindings,
+                # These are the actual executable and entry arguments. The fixed
+                # Core CLI reads its profile/imports indirectly; they remain provenance.
+                "input_bindings": {PROBE_SOURCE: "probe", RUNTIME_SOURCE: "runtime"},
                 "versions": {"spec": sources[self.spec]["revision"], "model": sources[self.model]["revision"],
                              "code": sources[code]["revision"], "mapping": sources[mapping]["revision"],
-                             "verifier": self.verifier["revision"], "probe": probe_hash}}
+                             "verifier": self.verifier["revision"], "probe": self.probe["sha256"]}}
 
     def compile(self, contexts, active, history, now):
         watched = [ctx["assumption_id"] for ctx in contexts.values()]
@@ -141,6 +150,8 @@ class PilotGraph:
             "kind", "coordinate", "evidence_state", "bindings", "receipt_checks", "test_source"
         )}
         nodes = [{"id": VERIFIER, "kind": "VERIFIER", "coordinate": self.verifier},
+                 {"id": PROBE_SOURCE, "kind": "CODE", "coordinate": self.probe},
+                 {"id": RUNTIME_SOURCE, "kind": "CODE", "coordinate": self.runtime},
                  {"id": ROUTER_STORE, "kind": "CODE", "coordinate": self.router},
                  {**alias, "id": CLAIM, "required_assumption_ids": watched}]
         links = [{"from": CLAIM, "to": item, "relation": "requires"} for item in watched]
@@ -173,9 +184,9 @@ def pilot(args, core, project):
     profile_bytes = (core / PROFILE).read_bytes()
     profile = json.loads(profile_bytes)
     require(profile["core_revision"] == CORE, "Core probe profile targets a different implementation")
-    probe_sha = digest((core / PROBE).read_bytes())
     router_source = "packages/agent-router/src/reconciliation/store.js"
-    graph = PilotGraph(project, profile_bytes, (core / router_source).read_bytes())
+    graph = PilotGraph(project, profile_bytes, (core / router_source).read_bytes(),
+                       (core / PROBE).read_bytes(), Path(node).read_bytes())
     history = {kind: {} for kind in PINNED_SOURCES}
     active = {}
     snapshots = {}
@@ -183,10 +194,10 @@ def pilot(args, core, project):
 
     with router_fixture(node, core) as (process, port):
         scope = {"profile": profile["profile_id"], "platform": platform.system(), "machine": platform.machine(),
-                 "node_sha256": digest(Path(node).read_bytes()), "core_revision": CORE,
+                 "node_sha256": graph.runtime["sha256"], "core_revision": CORE,
                  "probe_commit": PROBE_REVISION, "profile_sha256": digest(profile_bytes), "loopback_port": port,
                  "scratch_device": core.stat().st_dev}
-        contexts = {p["kind"]: graph.context(p, scope, probe_sha) for p in profile["probes"]}
+        contexts = {p["kind"]: graph.context(p, scope) for p in profile["probes"]}
 
         def observe(kind, label, expected):
             ctx = contexts[kind]
@@ -239,6 +250,10 @@ def pilot(args, core, project):
         snapshot("scope-drift", {**all_pass, "router": "STALE"}, "STALE", current={**contexts, "router": changed_scope})
         changed_versions = {**contexts["router"], "versions": {**contexts["router"]["versions"], "model": "0" * 40}}
         snapshot("version-drift", {**all_pass, "router": "STALE"}, "STALE", current={**contexts, "router": changed_versions})
+        changed_inputs = {**contexts["runtime"], "input_bindings": {
+            **contexts["runtime"]["input_bindings"], RUNTIME_SOURCE: "other_runtime"}}
+        snapshot("input-binding-drift", {**all_pass, "runtime": "STALE"}, "STALE",
+                 current={**contexts, "runtime": changed_inputs})
         set_route(process, "unavailable", False)
         observe("router", "failed", "FAIL")
         require(receipts["failed"]["evidence"]["http_status"] == 503, "Expected real loopback HTTP 503")

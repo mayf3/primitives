@@ -298,31 +298,29 @@ def index_graph(root, excluded):
         node["resolved_coordinate"] = actual
         node["coordinate_valid"] = not issues and actual is not None
         errors.extend(issues)
-        # Task 3（收敛审查）：TEST 证据必须绑定测试源文件本身——
-        # 声明文件出处的 source 字段不参与失效判断，故用独立 test_source
-        # 坐标（path+sha256）并纳入失效体系。
+        # A current test-source coordinate alone cannot attest a historical run.
+        # Resolve it here; verify_evidence also requires its observed CODE binding.
         if node["kind"] == "TEST":
             test_source = node.get("test_source")
-            if isinstance(test_source, dict) and test_source.get("path"):
-                ts_actual, ts_issues = coords.inspect(
-                    {**node, "coordinate": test_source})
-                if ts_actual is None or ts_issues:
-                    errors.extend(
-                        {**i, "id": node["id"], "code": i.get(
-                            "code", "TEST_SOURCE_INVALID")}
-                        if i.get("code") != "COORDINATE_FILE_MISSING"
-                        else {"code": "TEST_SOURCE_MISSING", "id": node["id"],
-                              "path": test_source["path"]}
-                        for i in ts_issues)
-                elif ts_actual.get("sha256") != test_source.get("sha256"):
-                    errors.append(diagnostic(
-                        "TEST_SOURCE_HASH_MISMATCH", id=node["id"],
-                        path=test_source["path"],
-                        expected=test_source.get("sha256"),
-                        observed=ts_actual.get("sha256")))
-            # 缺失 test_source 不作为 coordinate error（不阻断 CI）——
-            # 进入 verify_evidence 作为 gap → evidence UNKNOWN
-            pass
+            node["resolved_test_source"] = None
+            node["test_source_valid"] = False
+            node["test_source_binding_id"] = None
+            valid = (isinstance(test_source, dict)
+                     and isinstance(test_source.get("path"), str) and bool(test_source["path"].strip())
+                     and isinstance(test_source.get("sha256"), str)
+                     and re.fullmatch(r"[a-f0-9]{64}", test_source["sha256"]) is not None
+                     and ("revision" not in test_source or (
+                         isinstance(test_source["revision"], str) and bool(test_source["revision"].strip()))))
+            if valid:
+                ts_actual, ts_issues = coords.inspect({**node, "coordinate": test_source})
+                node["resolved_test_source"] = ts_actual
+                node["test_source_valid"] = ts_actual is not None and not ts_issues
+                errors.extend(
+                    {**issue, "code": "TEST_SOURCE_MISSING"}
+                    if issue["code"] == "COORDINATE_FILE_MISSING" else issue
+                    for issue in ts_issues)
+            # Missing or malformed declarations are incomplete evidence (UNKNOWN),
+            # while an invalidated current file retains the existing stale rules.
     for edge in links:
         a, b = edge["from"], edge["to"]
         if a not in by_id or b not in by_id:
@@ -526,8 +524,23 @@ def verify_evidence(node, neighbors, coords, now, issues):
         if node.get(field) and expected and expected != [node[field]]:
             stale.append(diagnostic(field.upper() + "_MISMATCH", id=identifier,
                                     expected=expected, observed=node[field]))
-    if kind == "TEST" and not node.get("test_source"):
-        gaps.append("missing test_source binding (path+sha256)")
+    if kind == "TEST":
+        source = node.get("resolved_test_source")
+        if not node.get("test_source_valid"):
+            gaps.append("missing or invalid test_source binding (path+sha256)")
+        elif not isinstance(source.get("revision"), str) or not source["revision"].strip():
+            gaps.append("test_source revision is unresolved")
+        else:
+            matches = [i for i, target in neighbors.items()
+                       if target["kind"] == "CODE" and target["coordinate_valid"] and i in bindings
+                       and all(content_coordinate(target).get(field) == source[field]
+                               for field in ("path", "revision", "sha256"))]
+            if len(matches) != 1:
+                gaps.append("test_source must match exactly one bound CODE coordinate")
+            else:
+                # CODE is a required TEST target: receipt_result below checks
+                # this ID's historical evidence_bindings, never current-tree fill-in.
+                node["test_source_binding_id"] = matches[0]
     if kind == "PROBE":
         executed = stamp(node.get("executed_at"))
         expires = stamp(node.get("expires_at"))
