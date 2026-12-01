@@ -289,7 +289,7 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
 
     def probe_fixture(self, current="PROBE-NOW", include_current_context=True, latest="PASS",
                       execution_missing=False, graph_revision_change=False, scope_change=False,
-                      requires=True, pointer=True):
+                      requires=True, pointer=True, bound_input=None):
         self.valid_fixture()
         now = datetime(2025, 9, 2, 12, 0, tzinfo=timezone.utc)
         authority = self.root / "spec/requirements.md"
@@ -314,6 +314,8 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
             "blind_spots": ["power loss"], "evidence_bindings": {
                 key: self.binding(coord) for key, coord in sources.items()},
         }
+        if bound_input:
+            context["input_bindings"] = {"CODE-001": "artifact"}
         test_prefix = "@evidence-node "
         baseline = authority.read_text().splitlines()
         for i, row in enumerate(baseline):
@@ -335,6 +337,17 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
                 "input_hashes": {"probe": context["versions"]["probe"], "runner": runner_hash},
                 "environment_snapshot": scope,
             }
+            if bound_input:
+                receipt["input_paths"] = {"artifact": "/isolated/artifact"}
+                receipt["command"].append("/isolated/artifact")
+                receipt["input_hashes"]["artifact"] = sources["CODE-001"]["sha256"]
+                if identifier == "PROBE-NOW":
+                    if bound_input == "digest-missing":
+                        receipt["input_hashes"].pop("artifact")
+                    elif bound_input == "digest-mismatch":
+                        receipt["input_hashes"]["artifact"] = "f" * 64
+                    elif bound_input == "command-other":
+                        receipt["command"][-1] = "/isolated/other"
             if identifier != "PROBE-NOW" or not execution_missing:
                 probe["coordinate"] = self.coordinate(f"{identifier}.json", json.dumps(receipt), "probe-run")
             if identifier != "PROBE-NOW" or include_current_context:
@@ -382,6 +395,22 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
         self.assertEqual(graph["PROBE-NOW"]["probe_assessment"]["raw_status"], "PASS")
         self.assertEqual(graph["TEST-001"]["execution_evidence_status"], "VERIFIED")
         self.assertEqual(graph["LEAN-001"]["evidence_status"], "VERIFIED")
+
+    def test_bound_input_assessment_controls_required_assumption_coverage(self):
+        for mode, expected in (("valid", "VERIFIED"), ("digest-missing", "UNKNOWN"),
+                               ("digest-mismatch", "STALE"), ("command-other", "UNKNOWN")):
+            with self.subTest(mode=mode):
+                now = self.probe_fixture(bound_input=mode)
+                graph, assumption, claim = self.probe_report(now)
+                self.assertEqual(graph["PROBE-NOW"]["probe_context"]["input_bindings"],
+                                 {"CODE-001": "artifact"})
+                self.assertEqual(graph["PROBE-NOW"]["probe_assessment"]["raw_status"], "PASS")
+                self.assertEqual(assumption["status"], expected)
+                self.assertEqual(claim["status"], expected)
+                self.assertEqual(assumption["covered"], mode == "valid")
+                self.assertEqual(claim["covered"], mode == "valid")
+                self.assertEqual(graph["TEST-001"]["execution_evidence_status"], "VERIFIED")
+                self.assertEqual(graph["LEAN-001"]["evidence_status"], "VERIFIED")
 
     def test_current_fail_cannot_be_hidden_by_previous_unexpired_pass(self):
         now = self.probe_fixture(latest="FAIL")

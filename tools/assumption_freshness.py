@@ -67,7 +67,11 @@ def context_valid(value):
             and isinstance(blind, list) and bool(blind) and all(text(v) for v in blind)
             and isinstance(bindings, dict) and bool(bindings)
             and all(text(k) and isinstance(v, dict) and v.keys() == {"revision", "sha256"}
-                    and text(v["revision"]) and sha(v["sha256"]) for k, v in bindings.items()))
+                    and text(v["revision"]) and sha(v["sha256"]) for k, v in bindings.items())
+            and ("input_bindings" not in value or (
+                isinstance(value["input_bindings"], dict) and bool(value["input_bindings"])
+                and all(source in bindings and text(name)
+                        for source, name in value["input_bindings"].items()))))
 
 
 def safe_evidence(value):
@@ -85,6 +89,25 @@ def reported_status(kind, observed, exit_code, evidence, failure):
         if type(exit_code) is int and exit_code == RESULT_CODES[observed] and safe_evidence(evidence):
             return failure["condition_false"] if observed == "FAIL" else observed
     return "UNKNOWN"
+
+
+def bound_input_problem(context, hashes, paths, command):
+    """Check declared source digests against named command inputs, not probe honesty."""
+    declared = context.get("input_bindings")
+    if declared is None:
+        return None
+    if not isinstance(paths, dict) or paths.keys() != set(declared.values()):
+        return "UNKNOWN", "missing or invalid mapped input paths"
+    for source, name in declared.items():
+        path = paths[name]
+        if not text(path) or not Path(path).is_absolute() or path not in command:
+            return "UNKNOWN", "mapped input path is not a complete command argument: " + name
+        observed = hashes.get(name)
+        if not sha(observed):
+            return "UNKNOWN", "missing observed digest for mapped input: " + name
+        if observed != context["evidence_bindings"][source]["sha256"]:
+            return "STALE", "mapped input differs from pinned source: " + source
+    return None
 
 
 def assess_receipt(receipt, context, now):
@@ -105,6 +128,8 @@ def assess_receipt(receipt, context, now):
     fields = ("assumption_id", "probe_id", "proposition", "owner", "versions", "ttl_seconds",
               "environment_scope_hash", "failure_behavior", "blind_spots", "evidence_bindings")
     changed = [key for key in fields if receipt[key] != context[key]]
+    if receipt.get("input_bindings") != context.get("input_bindings"):
+        changed.append("input_bindings")
     if changed:
         return result("STALE", "changed binding: " + ", ".join(changed))
     if context["versions"]["verifier"] != verifier_revision():
@@ -122,6 +147,9 @@ def assess_receipt(receipt, context, now):
             or inputs.get("runner") != context["versions"]["verifier"]
             or not isinstance(scope, dict) or not scope):
         return result("UNKNOWN", "missing command, input digests, or environment snapshot")
+    problem = bound_input_problem(context, inputs, receipt.get("input_paths"), cmd)
+    if problem:
+        return result(*problem)
     try:
         if scope_hash(scope) != context["environment_scope_hash"]:
             return result("STALE", "recorded environment bytes do not match expected scope")
@@ -148,11 +176,18 @@ def run_probe(context, scope, inputs, argv, *, cwd, timeout=30):
     if str(probe) not in argv or not Path(argv[0]).is_absolute():
         raise ValueError("use the absolute executable and include the exact probe input path in the command")
     inputs = {**inputs, "runner": Path(__file__)}
+    bound_names = set(context.get("input_bindings", {}).values())
+    if not bound_names <= inputs.keys():
+        raise ValueError("missing declared command input")
+    input_paths = {name: str(Path(inputs[name]).resolve()) for name in bound_names}
     before = hash_inputs(inputs)
     if before["probe"] != context["versions"]["probe"]:
         raise ValueError("probe file differs from pinned version")
     if before["runner"] != context["versions"]["verifier"]:
         raise ValueError("probe runner differs from pinned version")
+    problem = bound_input_problem(context, before, input_paths, argv)
+    if problem:
+        raise ValueError(problem[1])
     kind, observed, exit_code, evidence = "unavailable", None, None, {}
     with tempfile.TemporaryDirectory(prefix="assumption-probe-env-") as home:
         env = {"HOME": home, "TMPDIR": home, "PATH": os.defpath, "TZ": "UTC", "LANG": "C"}
@@ -184,7 +219,8 @@ def run_probe(context, scope, inputs, argv, *, cwd, timeout=30):
         kind, observed, evidence = "inputs-changed", None, {}
     ran = datetime.now(timezone.utc)
     status = reported_status(kind, observed, exit_code, evidence, context["failure_behavior"])
-    return {**context, "schema_version": RECEIPT, "status": status, "execution_kind": kind,
+    bound_paths = {"input_paths": input_paths} if "input_bindings" in context else {}
+    return {**context, **bound_paths, "schema_version": RECEIPT, "status": status, "execution_kind": kind,
             "observed_result": observed, "exit_code": exit_code, "evidence": evidence,
             "executed_at": ran.isoformat(), "expires_at": (ran + timedelta(seconds=context["ttl_seconds"])).isoformat(),
             "command": list(argv), "input_hashes": before, "environment_snapshot": scope}
