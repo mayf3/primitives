@@ -49,7 +49,8 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
     def binding(coordinate):
         return {k: coordinate[k] for k in ("revision", "sha256")}
 
-    def valid_fixture(self):
+    def valid_fixture(self, *, bind_test_source=True,
+                      test_text="def test_apply_transition():\n    assert True\n"):
         req = self.coordinate("spec.md", "# REQ-001", "spec-r1")
         model = self.coordinate("Model.lean", "namespace Model\ntheorem t : True := trivial\nend Model",
                                 "model-r1")
@@ -61,16 +62,15 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
                  "compiled_declarations": {"Model.t": {"kind": "theorem", "axioms": []}},
                  "source_sha256": {"Model.lean": model["sha256"]}}
         lean = self.coordinate("lean-receipt.json", json.dumps(audit), "model-r1")
+        test_src = self.coordinate("test/test_service.py", test_text, "code-r1")
         inputs = {"MODEL-001": self.binding(model), "CODE-001": self.binding(code)}
+        if bind_test_source:
+            inputs["CODE.TEST-001"] = self.binding(test_src)
         executed = {"status": "PASS", "exit_code": 0,
                     "toolchain": "pytest-8",
                     "executed_at": "2026-11-28T00:00:00Z",
                     "summary": {"tests": 1, "pass": 1, "fail": 0},
                     "evidence_bindings": inputs}
-        test_src = self.coordinate(
-            "test/test_service.py",
-            'def test_apply_transition():\n    assert True\n',
-            "code-r1")
         tested = self.coordinate("test-run.json", json.dumps(executed), "code-r1")
         acceptance = {"status": "PASS", "exit_code": 0, "requirement_ids": ["REQ-001"],
                       "evidence_bindings": {"REQ-001": self.binding(req)}}
@@ -84,6 +84,7 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
                  bindings={"MODEL-001": self.binding(model), "THM-001": self.binding(model)}),
             node(id="TRANS-001", kind="TRANSITION", critical=True),
             node(id="CODE-001", kind="CODE", coordinate=code),
+            *([node(id="CODE.TEST-001", kind="CODE", coordinate=test_src)] if bind_test_source else []),
             node(id="MAP-001", kind="MAP", coordinate={**code, "symbol": "apply_transition"}),
             node(id="TEST-001", kind="TEST", critical=True, coordinate=tested, evidence_state="PASS",
                  bindings=inputs,
@@ -95,6 +96,7 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
             link("REQ-001", "MODEL-001"), link("REQ-001", "ACC-001"), link("PROP-001", "THM-001"),
             link("LEAN-001", "THM-001"), link("LEAN-001", "MODEL-001"), link("TRANS-001", "MAP-001"),
             link("TEST-001", "MODEL-001"), link("TEST-001", "CODE-001"),
+            *([link("TEST-001", "CODE.TEST-001")] if bind_test_source else []),
         ]))
 
     def graph_nodes(self):
@@ -114,7 +116,7 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
             self.assertTrue((out/name).is_file(), name)
         graph = json.loads((out/"evidence-graph.json").read_text())
         self.assertEqual(graph["schema_version"], "evidence-graph/v1")
-        self.assertEqual(len(graph["nodes"]), 10)
+        self.assertEqual(len(graph["nodes"]), 11)
         for identifier in ("LEAN-001", "TEST-001", "ACC-001"):
             self.assertEqual(self.graph_nodes()[identifier]["evidence_status"], "VERIFIED")
 
@@ -545,6 +547,148 @@ class EvidenceGraphCompilerTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(self.graph_nodes()["TEST-001"]["evidence_status"], "UNKNOWN")
 
+
+    def update_fixture_nodes(self, updates):
+        authority = self.root / "spec/requirements.md"
+        rows = authority.read_text().splitlines()
+        for index, row in enumerate(rows):
+            if row.startswith("@evidence-node "):
+                item = json.loads(row[len("@evidence-node "):])
+                if item["id"] in updates:
+                    item.update(updates[item["id"]])
+                    rows[index] = node(**item)
+        authority.write_text("\n".join(rows), encoding="utf-8")
+
+    def execute_fixture_test(self):
+        test = next(n for n in self.graph_fixture_nodes() if n["id"] == "TEST-001")
+        source = self.root / test["test_source"]["path"]
+        command = [sys.executable, "-B", str(source)]
+        before = source.read_bytes()
+        observed = subprocess.run(command, cwd=self.root, env={"PATH": os.defpath},
+                                  capture_output=True, timeout=5)
+        self.assertEqual(source.read_bytes(), before)
+        receipt_path = self.root / test["coordinate"]["path"]
+        receipt = json.loads(receipt_path.read_text())
+        receipt.update(status="PASS" if observed.returncode == 0 else "FAIL",
+                       exit_code=observed.returncode, command=command,
+                       toolchain="Python " + sys.version.split()[0],
+                       executed_at=datetime.now(timezone.utc).isoformat(),
+                       summary={"tests": 1, "pass": int(observed.returncode == 0),
+                                "fail": int(observed.returncode != 0)})
+        current = self.coordinate(test["coordinate"]["path"], json.dumps(receipt),
+                                  test["coordinate"]["revision"])
+        self.update_fixture_nodes({"TEST-001": {"coordinate": current}})
+        return observed
+
+    def test_changed_test_source_cannot_reuse_unbound_historical_pass(self):
+        # Audit regression: the real passing A receipt never recorded the test
+        # input, then only the descriptor is updated for a failing B source.
+        self.valid_fixture(bind_test_source=False, test_text="raise SystemExit(0)\n")
+        source = self.root / "test/test_service.py"
+        command = [sys.executable, "-B", str(source)]
+        self.assertEqual(self.execute_fixture_test().returncode, 0)
+        receipt_path = self.root / "test-run.json"
+        original_receipt = receipt_path.read_bytes()
+        changed = self.coordinate("test/test_service.py", "raise SystemExit(1)\n", "test-r2")
+        self.update_fixture_nodes({"TEST-001": {"test_source": changed}})
+        result = self.run_cli("validate")
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(self.graph_nodes()["TEST-001"]["evidence_status"], "UNKNOWN")
+        self.assertEqual(receipt_path.read_bytes(), original_receipt)
+        self.assertEqual(subprocess.run(command, cwd=self.root, env={"PATH": os.defpath},
+                                        capture_output=True, timeout=5).returncode, 1)
+
+    def test_bound_test_source_keeps_real_positive_and_retires_changed_source(self):
+        self.valid_fixture(test_text="raise SystemExit(0)\n")
+        self.assertEqual(self.execute_fixture_test().returncode, 0)
+        self.assertEqual(self.run_cli("validate").returncode, 0)
+        self.assertEqual(self.graph_nodes()["TEST-001"]["test_source_binding_id"], "CODE.TEST-001")
+        receipt_path = self.root / "test-run.json"
+        original_receipt = receipt_path.read_bytes()
+        changed = self.coordinate("test/test_service.py", "raise SystemExit(1)\n", "test-r2")
+        test = next(n for n in self.graph_fixture_nodes() if n["id"] == "TEST-001")
+        test["bindings"]["CODE.TEST-001"] = self.binding(changed)
+        self.update_fixture_nodes({"CODE.TEST-001": {"coordinate": changed},
+                                   "TEST-001": {"test_source": changed, "bindings": test["bindings"]}})
+        self.assertNotEqual(self.run_cli("validate").returncode, 0)
+        self.assertEqual(self.graph_nodes()["TEST-001"]["evidence_status"], "STALE")
+        self.assertIn("RECEIPT_BINDING_MISMATCH", self.stale_codes())
+        self.assertEqual(receipt_path.read_bytes(), original_receipt)
+
+    def test_invalid_test_source_fields_cannot_verify(self):
+        self.valid_fixture()
+        source = next(n for n in self.graph_fixture_nodes() if n["id"] == "TEST-001")["test_source"]
+        invalid = [None, False, [], "test.py", {},
+                   *[{k: v for k, v in source.items() if k != absent}
+                     for absent in ("path", "sha256")],
+                   *[{**source, field: value} for field, value in (
+                       ("path", []), ("path", 1), ("path", ""),
+                       ("revision", []), ("revision", 1), ("revision", ""),
+                       ("sha256", []), ("sha256", 1), ("sha256", "invalid"))]]
+        for value in invalid:
+            with self.subTest(test_source=value):
+                self.update_fixture_nodes({"TEST-001": {"test_source": value}})
+                reports = assess(self.root)
+                test = next(n for n in reports["evidence-graph.json"]["nodes"] if n["id"] == "TEST-001")
+                self.assertEqual(test["evidence_status"], "UNKNOWN")
+                self.assertTrue(any("test_source" in r for r in test["unverified_reasons"]))
+                self.assertFalse(reports["coverage-report.json"]["tests"][0]["covered"])
+
+    def test_test_source_revision_can_resolve_from_existing_source_manifest(self):
+        self.valid_fixture()
+        source = next(n for n in self.graph_fixture_nodes() if n["id"] == "TEST-001")["test_source"]
+        self.put("fixture-sources.json", json.dumps({
+            "schema_version": "evidence-sources/v1",
+            "files": {source["path"]: self.binding(source)}}))
+        self.update_fixture_nodes({"TEST-001": {"test_source": {
+            "path": source["path"], "sha256": source["sha256"]}}})
+        self.assertEqual(self.run_cli("validate").returncode, 0)
+        test = self.graph_nodes()["TEST-001"]
+        self.assertEqual(test["evidence_status"], "VERIFIED")
+        self.assertEqual(test["resolved_test_source"], source)
+        self.assertEqual(test["test_source_binding_id"], "CODE.TEST-001")
+
+    def test_missing_observed_test_source_binding_is_unknown(self):
+        self.valid_fixture()
+        receipt_path = self.root / "test-run.json"
+        receipt = json.loads(receipt_path.read_text())
+        receipt["evidence_bindings"].pop("CODE.TEST-001")
+        current = self.coordinate("test-run.json", json.dumps(receipt), "code-r1")
+        self.update_fixture_nodes({"TEST-001": {"coordinate": current}})
+        self.assertNotEqual(self.run_cli("validate").returncode, 0)
+        test = self.graph_nodes()["TEST-001"]
+        self.assertEqual(test["evidence_status"], "UNKNOWN")
+        self.assertIn("execution receipt omitted observed binding CODE.TEST-001", test["unverified_reasons"])
+
+    def test_test_source_match_includes_path_and_revision_not_just_digest(self):
+        for condition in ("different-path", "different-revision"):
+            with self.subTest(condition=condition):
+                self.valid_fixture()
+                source = next(n for n in self.graph_fixture_nodes() if n["id"] == "TEST-001")["test_source"]
+                if condition == "different-path":
+                    source = self.coordinate("test/other_test.py", (self.root / source["path"]).read_text(),
+                                             source["revision"])
+                else:
+                    source = {**source, "revision": "test-r2"}
+                self.update_fixture_nodes({"TEST-001": {"test_source": source}})
+                self.assertNotEqual(self.run_cli("validate").returncode, 0)
+                self.assertEqual(self.graph_nodes()["TEST-001"]["evidence_status"], "UNKNOWN")
+
+    def test_ambiguous_test_source_targets_are_unknown(self):
+        self.valid_fixture()
+        test = next(n for n in self.graph_fixture_nodes() if n["id"] == "TEST-001")
+        source = test["test_source"]
+        receipt = json.loads((self.root / "test-run.json").read_text())
+        receipt["evidence_bindings"]["CODE.TEST-ALIAS"] = self.binding(source)
+        current = self.coordinate("test-run.json", json.dumps(receipt), "code-r1")
+        test["bindings"]["CODE.TEST-ALIAS"] = self.binding(source)
+        self.update_fixture_nodes({"TEST-001": {"coordinate": current, "bindings": test["bindings"]}})
+        authority = self.root / "spec/requirements.md"
+        authority.write_text(authority.read_text() + "\n" + "\n".join([
+            node(id="CODE.TEST-ALIAS", kind="CODE", coordinate=source),
+            link("TEST-001", "CODE.TEST-ALIAS")]), encoding="utf-8")
+        self.assertNotEqual(self.run_cli("validate").returncode, 0)
+        self.assertEqual(self.graph_nodes()["TEST-001"]["evidence_status"], "UNKNOWN")
 
 if __name__=="__main__":
     unittest.main()

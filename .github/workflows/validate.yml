@@ -138,6 +138,12 @@ jobs:
             --repositories "$RUNNER_TEMP/fixture-repositories" \
             --core-repo "$RUNNER_TEMP/fixture-repositories/dsh-agent-core" \
             --output "$RUNNER_TEMP/core-assumption-freshness"
+      - name: Check actual Core probe input binding and dependent coverage
+        run: |
+          CORE_ASSUMPTION_REPOSITORIES="$RUNNER_TEMP/fixture-repositories" \
+          CORE_ASSUMPTION_CORE_REPO="$RUNNER_TEMP/fixture-repositories/dsh-agent-core" \
+          CORE_ASSUMPTION_OUTPUT="$RUNNER_TEMP/core-assumption-binding-tests" \
+            python3 -m unittest discover -s tests -p test_core_assumption_freshness.py -v
       - name: Compare the real Core adapter and Lean oracle, then reject and restore three source mutations
         run: |
           python3 tools/check_core_project_adapter.py \
@@ -170,6 +176,7 @@ jobs:
             ${{ runner.temp }}/core-recovery-validation.json
             ${{ runner.temp }}/core-recovery-validation.segments
             ${{ runner.temp }}/core-assumption-freshness
+            ${{ runner.temp }}/core-assumption-binding-tests
             ${{ runner.temp }}/core-project-adapter
           include-hidden-files: true
           if-no-files-found: error
