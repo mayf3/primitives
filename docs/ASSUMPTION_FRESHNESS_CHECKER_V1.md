@@ -12,7 +12,7 @@ The [ExecutionRecovery model](../domains/agent-workflow/lean/AgentWorkflow/Execu
 | `CORE.ASM.RECOVERY-RUNTIME` | A fresh child runs the expected Node version. A loader observation checks the exact loaded bytes and exports of three pinned modules. | Production install, all transitive imports, liveness and scheduler fairness. |
 | `CORE.ASM.ROUTER-READBACK` | The loopback route returns the original persisted correlation receipt. The test makes the same listener return HTTP 503, restores it, and observes the original receipt digest again. | The production in-process channel, external effects and original business acceptance. |
 
-The pilot freezes Batch 2's Core implementation and adds only the consumer probe entry and profile from the reviewed Core probe commit. Its lease is five minutes from the observation timestamp. A successful observation applies to the declared environment snapshot and exact artifact binding during that interval. Future samples are needed to observe changes within it.
+The pilot freezes Batch 2's Core implementation and adds only the consumer probe entry and profile from the reviewed Core probe commit. Its five-minute lease is a policy for reusing a past observation against an unchanged declared context. The observation describes the probe's execution at its recorded time; TTL and a scope hash do not establish that the physical environment stays unchanged. Future samples are needed to observe changes within the lease.
 
 ## Receipt and current context
 
@@ -23,6 +23,46 @@ The `assumption-probe-context/v1` document supplies the current assumption ID, p
 The graph requires an explicit `ASSUMPTION.current_probe_id` and a directed `PROBE → ASSUMPTION` `probes` link. Only the authorized current receipt can contribute coverage. A consumer publishes the current pointer from its authentic execution result, including failures, while retaining the earlier receipts for audit. An authorized writer with control of the graph context and pointer remains in the trust boundary. Evidence Graph cannot discover a receipt that the publishing authority omits.
 
 A runtime `TEST`, `TRACE` or `REFINEMENT` can declare `required_assumption_ids` with matching `requires` links. The current coverage is withdrawn when any required assumption is unavailable or stale. The graph still exposes the historical execution evidence and existing Lean audit. The pilot verifies a narrowly scoped dependent claim, `CORE.TEST.RECOVERY.WITH-PROBES`. The existing Batch 2 observations and their five conformant/one unknown classification are preserved.
+
+## Optional source-to-input binding
+
+The 2026-12-01 v1 extension adds optional `input_bindings`. Existing `evidence_bindings` records source coordinates; by itself it does not show that a named command input had those bytes. A context can explicitly connect a source to the file that the runner checks:
+
+```json
+{
+  "evidence_bindings": {
+    "CODE.ARTIFACT": {
+      "revision": "artifact-r1",
+      "sha256": "498376ccc4e5317c781b034fcc6fa0a7db443a22f4c7fa4ec94dd8570fd4d80b"
+    }
+  },
+  "input_bindings": {
+    "CODE.ARTIFACT": "artifact"
+  }
+}
+```
+
+This fragment pins a file whose bytes are `intended-artifact-A` without a trailing newline. Other required context fields still apply. Every mapped source must exist in `evidence_bindings`, and every mapped name must identify a supplied input. The mapping must be nonempty if present. Unmapped model, specification and other provenance sources need not be files passed to the probe.
+
+With `--input artifact=/absolute/artifact.txt`, the runner resolves the input pathname, hashes its actual bytes and compares that digest with the mapped source. The resolved absolute pathname must occur as one complete argv item, such as `/absolute/probe.py --artifact /absolute/artifact.txt`. Substrings, relative paths and `--artifact=/absolute/artifact.txt` do not satisfy this rule. Thus checking A in the input list while invoking a command with only B is rejected before execution. This is a command/input correspondence check; argument position, parser interpretation and whether the probe actually reads the file remain responsibilities of the trusted probe.
+
+The receipt preserves `input_bindings` and adds `input_paths`, mapping exactly those input names to their resolved absolute pathnames. Its existing `input_hashes` records the before-run digests of all named inputs. The runner checks the inputs again after invocation; a persistent modification or deletion yields `UNKNOWN`, even when the child reported `PASS`.
+
+Assessment rechecks the recorded map, digest, absolute pathname and complete argv item against the current context. It evaluates the recorded execution; it does not open historical input paths in the present filesystem. A caller needing the present state must execute a new probe with an independently obtained current context.
+
+| Condition | Result |
+| --- | --- |
+| A declared input is absent, its actual bytes differ from the pinned source, or its resolved path is absent as a complete argv item before execution | Invocation is rejected; the CLI exits 2 and produces no usable execution receipt. |
+| The receipt lacks a mapped input digest or path, or its path is absent as a complete argv item | `UNKNOWN`; no current coverage. |
+| A recorded mapped digest differs from its source, or the map was added, removed or changed between receipt and current context | `STALE`; no current coverage. |
+| A mapped input persistently changes during invocation | `UNKNOWN`; no current coverage. |
+| The map is well formed and matches, with all existing context, scope, time and result checks satisfied | The existing observation status applies. |
+
+Evidence Graph passes the complete current context and receipt to this assessment. A rejected current probe withdraws coverage from its assumption and every runtime claim that requires it. The historical raw result, original test execution and Lean audit remain separately available.
+
+A v1 context without `input_bindings` retains its earlier bounded semantics and receives no new source-to-command-input guarantee. The existing Core pilot is not silently migrated by this extension. A changed checker digest still invalidates older receipts under the existing verifier-version rule; new contexts must pin the checker actually used.
+
+The before/after hashes cannot exclude transient replacement followed by restoration (ABA), changes between a hash and a read (TOCTOU), or mutation of an unlisted dependency. A pathname in argv does not prove that the probe consumed the checked bytes, loaded the declared module, observed the intended process or reported truthfully. Recorded receipt fields are not an independent attestation of authenticity. Trusted runner/probe execution, scope discovery, source authority and the consumer's actual loader/process observations remain explicit boundaries. See [implementation conformance](../MODEL_IMPLEMENTATION_CONFORMANCE.md) for the shared assumption-handling method and [the bounded delivery record](ASSUMPTION_INPUT_BINDING_DELIVERY.md) for the reproduced counterexample and checks.
 
 ## Reproduce
 
@@ -36,6 +76,6 @@ python3 tools/check_core_assumption_freshness.py \
 
 To check a specific receipt, use `tools/assumption_freshness.py check --context current.json --receipt observed.json`. Omit `--receipt` for an unexecuted probe. `--at` sets a timezone-aware observation time for replay. Extract a probe's individual context from the pilot’s `contexts.json`. `PASS` exits 0, inapplicable or insufficient evidence exits 1, and unusable input exits 2.
 
-To run a trusted probe directly, use `tools/assumption_freshness.py run --context current.json --scope environment.json --input probe=/absolute/probe.mjs --output new-receipt.json -- /absolute/node /absolute/probe.mjs runtime`. Use extra `--input name=/path` entries for additional checked artifacts. The checker adds its own hash. The output path is exclusive and each invocation gets a new receipt. Out-of-band scope discovery and source authorization are caller responsibilities.
+To run a trusted probe directly, use `tools/assumption_freshness.py run --context current.json --scope environment.json --input probe=/absolute/probe.mjs --output new-receipt.json -- /absolute/node /absolute/probe.mjs runtime`. Extra `--input name=/path` entries are hashed before and after execution. Declare `input_bindings` when those bytes must also match a particular evidence source, and pass each mapped resolved absolute pathname as a complete command argument. The checker adds its own hash. The output path is exclusive and each invocation gets a new receipt. Out-of-band scope discovery and source authorization are caller responsibilities.
 
 The pilot includes a still-unexpired historical PASS at the moment a newer Router check fails. When the route is restored, coverage remains withdrawn until a fresh execution replaces the current failed receipt. Expiry uses a controlled evaluation clock. The scope and model-version drift checks change the independent current context and leave the recorded observation untouched.
