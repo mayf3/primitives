@@ -17,6 +17,7 @@
     "producer_id": {"type": "string", "pattern": "\\S"},
     "producer_epoch": {"type": "integer", "minimum": 0},
     "seq": {"type": "integer", "minimum": 1},
+    "watermark": {"type": "integer", "minimum": 0},
     "span_id": {"type": "string", "pattern": "\\S"},
     "sequence_source": {"type": "string", "pattern": "\\S"},
     "causal_parent_ids": {
