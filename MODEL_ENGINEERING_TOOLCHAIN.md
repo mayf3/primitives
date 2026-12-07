@@ -336,3 +336,7 @@ Compiler 只检查声明关系和确定性规则，不判断 Spec 是否符合�
 4. **Assumption Freshness Checker**：检查 probe receipt 的时间、TTL、scope hash 和失效行为。
 
 这些是我们要补齐的工程连接器，不应假称现成产品已经全部提供。首版优先 Python 标准库和项目现有 CI，不先造服务端、数据库或图形平台。
+
+## 可复用的反例搜索与命题绑定
+
+[运行说明与机器证据格式](assurance/README.md)覆盖冻结命题的 Lean 类型检查、公理审计、固定版本 Plausible 抽样和可达轨迹反例重放。治理仓按原语提交和回执摘要接收证据。

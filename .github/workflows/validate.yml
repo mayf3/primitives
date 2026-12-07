@@ -58,6 +58,14 @@ jobs:
           use-mathlib-cache: "false"
       - name: Clean build, audit every theorem and verify the video example
         run: python3 tools/verify_lean.py --output .lake/verification/ci-all.json
+      - name: Run source-bound verification evidence
+        run: python3 -B assurance/verify.py --receipt "$RUNNER_TEMP/primitives-assurance.json"
+      - name: Upload the reusable verification evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: primitives-assurance
+          path: ${{ runner.temp }}/primitives-assurance.json
+          if-no-files-found: error
       - name: Upload the source-bound verification receipt
         uses: actions/upload-artifact@v4
         with:
