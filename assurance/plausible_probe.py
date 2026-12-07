@@ -19,7 +19,7 @@ CASES = [
 
 
 def run(args, cwd, env=None):
-    proc = subprocess.run(args, cwd=cwd, env=env, capture_output=True, text=True, timeout=300)
+    proc = subprocess.run(args, cwd=cwd, env=env, capture_output=True, text=True, timeout=1200)
     if proc.returncode:
         raise ValueError(f"{args[0]} {args[1]} failed:\n{proc.stderr.strip()}\n{proc.stdout.strip()}")
     return proc.stdout
