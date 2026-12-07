@@ -1,0 +1,47 @@
+import Plausible
+import AgentWorkflow.DueFeedHandoff
+
+open Lean Plausible AgentWorkflow.DueFeedHandoff
+
+/- Each top-level attempt produces its own TestResult. A rejected guard
+   contributes no eligible case. Shrink trials are separate from this count. -/
+private def observe (p : Prop) [Testable p] : Json := Id.run do
+  let seed := 20261207
+  let mut tried := 0
+  let mut eligible := 0
+  let mut rejected := 0
+  let mut witness : Option (List String) := none
+  let mut shrinks := 0
+  for i in [:100] do
+    let draw := ReaderT.run (Testable.runProp p {} true) ⟨64⟩
+    let r := runRandWith (seed + i) draw
+    tried := tried + 1
+    match r with
+    | .success _ => eligible := eligible + 1
+    | .gaveUp _ => rejected := rejected + 1
+    | .failure _ bindings steps =>
+      eligible := eligible + 1
+      witness := some bindings
+      shrinks := steps
+      break
+  let outcome := if witness.isSome then "COUNTEREXAMPLE_FOUND"
+    else if eligible = 0 then "NO_PREMISE_HIT_IN_SAMPLES"
+    else "NO_COUNTEREXAMPLE_WITHIN_BOUND"
+  return Json.mkObj [
+    ("subjectOutcome", toJson outcome), ("premiseTried", toJson tried),
+    ("premiseSatisfied", toJson eligible), ("discarded", toJson rejected),
+    ("counterexample", toJson witness), ("shrinks", toJson shrinks),
+    ("seed", toJson seed), ("generatorSize", toJson 64)]
+
+private def target (visit owner : Nat) : KickTarget := kickTargetFor ⟨11, 3, visit, owner⟩
+
+-- The owner's identity is intentionally outside the kick projection. Varying
+-- a visit, however, must vary the kick destination.
+def main : IO Unit := do
+  let owner := observe (NamedBinder "first" (∀ a : Nat, NamedBinder "second" (∀ b : Nat,
+    NamedBinder "distinctOwners" (a ≠ b → target 5 a ≠ target 5 b))))
+  let visit := observe (NamedBinder "first" (∀ a : Nat, NamedBinder "second" (∀ b : Nat,
+    NamedBinder "distinctVisits" (a ≠ b → target a 5 ≠ target b 5))))
+  let empty := observe (NamedBinder "first" (∀ a : Nat,
+    NamedBinder "impossibleGuard" (a < a → target a 5 ≠ target a 5)))
+  IO.println (Json.mkObj [("owner", owner), ("visit", visit), ("empty", empty)]).compress

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Verification evidence, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "producer",
+    "checks"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "verification-evidence/v1"
+    },
+    "producer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repo",
+        "revision"
+      ],
+      "properties": {
+        "repo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/check"
+      }
+    }
+  },
+  "$defs": {
+    "outcome": {
+      "enum": [
+        "PROOF_ESTABLISHED",
+        "COUNTEREXAMPLE_FOUND",
+        "NO_COUNTEREXAMPLE_WITHIN_BOUND",
+        "NO_PREMISE_HIT_IN_SAMPLES",
+        "EXPECTED_REJECTION",
+        "WITNESS_CONFIRMED",
+        "DIFFERENTIAL_MISMATCH",
+        "TOOL_ERROR",
+        "NOT_RUN",
+        "TIMEOUT"
+      ]
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claimId",
+        "evidenceClass",
+        "subjectOutcome",
+        "expectedOutcome",
+        "gateVerdict",
+        "details"
+      ],
+      "properties": {
+        "claimId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidenceClass": {
+          "enum": [
+            "KERNEL_PROOF",
+            "NEGATIVE_CONTROL",
+            "BOUNDED_ENUMERATION",
+            "RANDOM_PROPERTY_TEST",
+            "DIFFERENTIAL_TEST"
+          ]
+        },
+        "subjectOutcome": {
+          "$ref": "#/$defs/outcome"
+        },
+        "expectedOutcome": {
+          "$ref": "#/$defs/outcome"
+        },
+        "gateVerdict": {
+          "enum": [
+            "PASS",
+            "FAIL"
+          ]
+        },
+        "details": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

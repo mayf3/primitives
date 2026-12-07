@@ -45,6 +45,8 @@ jobs:
         run: python3 -m unittest discover -s tests -v
   lean:
     runs-on: ubuntu-latest
+    outputs:
+      assurance_sha256: ${{ steps.assurance.outputs.sha256 }}
     steps:
       - uses: actions/checkout@v4
       - name: Install the toolchain pinned in lean-toolchain
@@ -58,6 +60,17 @@ jobs:
           use-mathlib-cache: "false"
       - name: Clean build, audit every theorem and verify the video example
         run: python3 tools/verify_lean.py --output .lake/verification/ci-all.json
+      - name: Run source-bound verification evidence
+        id: assurance
+        run: |
+          python3 -B assurance/verify.py --receipt "$RUNNER_TEMP/primitives-assurance.json"
+          sha256sum "$RUNNER_TEMP/primitives-assurance.json" | cut -d' ' -f1 | sed 's/^/sha256=/' >> "$GITHUB_OUTPUT"
+      - name: Upload the reusable verification evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: primitives-assurance
+          path: ${{ runner.temp }}/primitives-assurance.json
+          if-no-files-found: error
       - name: Upload the source-bound verification receipt
         uses: actions/upload-artifact@v4
         with:
@@ -180,3 +193,26 @@ jobs:
             ${{ runner.temp }}/core-project-adapter
           include-hidden-files: true
           if-no-files-found: error
+  admit-assurance:
+    needs: lean
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the independently versioned admission policy
+        uses: actions/checkout@v4
+        with:
+          repository: mayf3/agent-development-governance
+          ref: 807a5ee91b3f897463d704bf894bd2bf65afbd88
+          persist-credentials: false
+          sparse-checkout: .agents/tools
+      - uses: actions/download-artifact@v4
+        with:
+          name: primitives-assurance
+          path: ${{ runner.temp }}/assurance
+      - name: Admit the transferred artifact for the two frozen model claims
+        env:
+          EXPECTED_DIGEST: ${{ needs.lean.outputs.assurance_sha256 }}
+        run: |
+          python3 .agents/tools/validate_verification_evidence.py "$RUNNER_TEMP/assurance/primitives-assurance.json" \
+            --revision "$GITHUB_SHA" --receipt-sha256 "$EXPECTED_DIGEST" \
+            --require-model-proof outbox.event-key-preserved \
+            --require-model-proof writing.single-witness-cannot-establish-universal-interest
