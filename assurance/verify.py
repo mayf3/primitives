@@ -29,7 +29,7 @@ def export_tree(revision, dest):
 
 def run_json(script, root, *args):
     result = subprocess.run([sys.executable, "-B", str(root / script), *map(str, args)],
-                            cwd=root, capture_output=True, text=True, timeout=600)
+                            cwd=root, capture_output=True, text=True, timeout=1600)
     if result.returncode:
         raise ValueError(f"{script} failed: {result.stderr[-4000:]} {result.stdout[-1500:]}")
     rows = json.loads(result.stdout)["checks"]

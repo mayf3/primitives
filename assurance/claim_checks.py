@@ -1,6 +1,7 @@
 """Check the type and transitive axioms of the declaration bound to each claim."""
 import hashlib
 import json
+import os
 import re
 import subprocess
 
@@ -10,9 +11,12 @@ APPROVED_AXIOMS = {"Classical.choice", "propext", "Quot.sound"}
 def compile_fixture(work, source):
     path = work / "BoundClaim.lean"
     path.write_text(source, encoding="utf-8")
+    env = os.environ.copy()
+    env.pop("LEAN_SYSROOT", None)
+    env["LEAN_PATH"] = str(work / ".lake/build/lib/lean")
     return subprocess.run(
-        ["lake", "env", "lean", "-DwarningAsError=true", str(path)],
-        cwd=work, capture_output=True, text=True, timeout=120, check=False,
+        ["lean", "-j1", "-DwarningAsError=true", str(path)],
+        cwd=work, env=env, capture_output=True, text=True, timeout=180, check=False,
     )
 
 

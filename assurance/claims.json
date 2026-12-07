@@ -3,7 +3,6 @@
     "claimId": "outbox.event-key-preserved",
     "module": "AgentWorkflow.Outbox",
     "namespace": "AgentWorkflow.Outbox",
-    "library": "AgentWorkflow",
     "proposition": "∀ {enabled : Channel → Bool} {before after : Row} {command : Command}, Step enabled before command after → before.eventKey = after.eventKey",
     "theorem": "AgentWorkflow.Outbox.step_preserves_event_key"
   },
@@ -11,7 +10,6 @@
     "claimId": "writing.single-witness-cannot-establish-universal-interest",
     "module": "Writing.Revision",
     "namespace": "Writing.Revision",
-    "library": "Writing",
     "proposition": "¬ Entails someInterested everyoneInterested",
     "theorem": "Writing.Revision.one_person_cannot_be_upgraded_to_everyone"
   }
