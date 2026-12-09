@@ -12,5 +12,103 @@
     "namespace": "Writing.Revision",
     "proposition": "¬ Entails someInterested everyoneInterested",
     "theorem": "Writing.Revision.one_person_cannot_be_upgraded_to_everyone"
+  },
+  {
+    "claimId": "reflexive-autonomy.strict-triage-safe",
+    "module": "AgentWorkflow.ReflexiveAutonomy",
+    "namespace": "AgentWorkflow.ReflexiveAutonomy",
+    "proposition": "SafeTriage strictTriagePolicy",
+    "theorem": "AgentWorkflow.ReflexiveAutonomy.strictTriage_is_safe"
+  },
+  {
+    "claimId": "reflexive-autonomy.disjunctive-escape-rejected",
+    "module": "AgentWorkflow.ReflexiveAutonomy",
+    "namespace": "AgentWorkflow.ReflexiveAutonomy",
+    "proposition": "¬ SafeTriage naiveEscapePolicy",
+    "theorem": "AgentWorkflow.ReflexiveAutonomy.ce_disjunctive_escape_violates_safeTriage"
+  },
+  {
+    "claimId": "reflexive-autonomy.blind-delegation-rejected",
+    "module": "AgentWorkflow.ReflexiveAutonomy",
+    "namespace": "AgentWorkflow.ReflexiveAutonomy",
+    "proposition": "¬ SafeTriage blindDelegatePolicy",
+    "theorem": "AgentWorkflow.ReflexiveAutonomy.ce_blind_cto_delegation_violates_safeTriage"
+  },
+  {
+    "claimId": "reflexive-autonomy.isolated-workspaces-unsound",
+    "module": "AgentWorkflow.ReflexiveAutonomy",
+    "namespace": "AgentWorkflow.ReflexiveAutonomy",
+    "proposition": "∀ (src dst : AgentId) (art : ArtifactRef), dst ≠ src → ¬ EdgeEpistemicallySound (isolatedEnv src art) ⟨src, dst, art⟩",
+    "theorem": "AgentWorkflow.ReflexiveAutonomy.ce_isolated_workspaces_unsound"
+  },
+  {
+    "claimId": "reflexive-autonomy.shared-transport-restores-soundness",
+    "module": "AgentWorkflow.ReflexiveAutonomy",
+    "namespace": "AgentWorkflow.ReflexiveAutonomy",
+    "proposition": "∀ (src dst : AgentId) (art : ArtifactRef), EdgeEpistemicallySound (sharedTransportEnv src dst art) ⟨src, dst, art⟩",
+    "theorem": "AgentWorkflow.ReflexiveAutonomy.sharedTransport_restores_soundness"
+  },
+  {
+    "claimId": "reflexive-autonomy.false-positive-fix-allowed",
+    "module": "AgentWorkflow.ReflexiveAutonomy",
+    "namespace": "AgentWorkflow.ReflexiveAutonomy",
+    "proposition": "∀ (er ev : Nat), let p : ArtifactPacket := ⟨er, ev, true, false⟩; CoreSafetyValid legacyBuggyRule ∧ CoreSafetyValid repairedCoreRule ∧ legacyBuggyRule.accepts er ev p = false ∧ repairedCoreRule.accepts er ev p = true",
+    "theorem": "AgentWorkflow.ReflexiveAutonomy.false_positive_rule_fix_allowed"
+  },
+  {
+    "claimId": "reflexive-autonomy.unsafe-empty-rule-rejected",
+    "module": "AgentWorkflow.ReflexiveAutonomy",
+    "namespace": "AgentWorkflow.ReflexiveAutonomy",
+    "proposition": "¬ CoreSafetyValid unsafeEmptyAcceptRule",
+    "theorem": "AgentWorkflow.ReflexiveAutonomy.ce_unsafe_empty_rule_rejected"
+  },
+  {
+    "claimId": "reflexive-autonomy.step-decreases-potential",
+    "module": "AgentWorkflow.ReflexiveAutonomy",
+    "namespace": "AgentWorkflow.ReflexiveAutonomy",
+    "proposition": "∀ {p : TriagePolicy} {s s' : BilevelState}, ReflexiveStep p s s' → Potential s' < Potential s",
+    "theorem": "AgentWorkflow.ReflexiveAutonomy.step_strictly_decreases_potential"
+  },
+  {
+    "claimId": "reflexive-autonomy.step-preserves-invariants",
+    "module": "AgentWorkflow.ReflexiveAutonomy",
+    "namespace": "AgentWorkflow.ReflexiveAutonomy",
+    "proposition": "∀ {p : TriagePolicy} {s s' : BilevelState}, ReflexiveStep p s s' → CoreSafetyValid s.rules → s'.rootId = s.rootId ∧ ValidState s'",
+    "theorem": "AgentWorkflow.ReflexiveAutonomy.step_preserves_invariants"
+  },
+  {
+    "claimId": "reflexive-autonomy.transition-to-unsafe-rule-forbidden",
+    "module": "AgentWorkflow.ReflexiveAutonomy",
+    "namespace": "AgentWorkflow.ReflexiveAutonomy",
+    "proposition": "∀ (p : TriagePolicy) (s s' : BilevelState), CoreSafetyValid s.rules → ¬ CoreSafetyValid s'.rules → ¬ ReflexiveStep p s s'",
+    "theorem": "AgentWorkflow.ReflexiveAutonomy.ce_transition_to_unsafe_rule_forbidden"
+  },
+  {
+    "claimId": "reflexive-autonomy.unattended-bounded-completion",
+    "module": "AgentWorkflow.ReflexiveAutonomy",
+    "namespace": "AgentWorkflow.ReflexiveAutonomy",
+    "proposition": "∀ (p : TriagePolicy) (τ : Nat → BilevelState), AdequateTrajectory p τ → (τ 0).outcome = .running → CoreSafetyValid (τ 0).rules → ∃ k, k ≤ Potential (τ 0) ∧ LegitTerminal (τ k) ∧ (τ k).rootId = (τ 0).rootId ∧ CoreSafetyValid (τ k).rules",
+    "theorem": "AgentWorkflow.ReflexiveAutonomy.reflexive_unattended_bounded_completion"
+  },
+  {
+    "claimId": "reflexive-autonomy.wall-clock-bound",
+    "module": "AgentWorkflow.ReflexiveAutonomy",
+    "namespace": "AgentWorkflow.ReflexiveAutonomy",
+    "proposition": "∀ (p : TriagePolicy) (τ : Nat → BilevelState) (Δ : Nat), AdequateTrajectory p τ → (τ 0).outcome = .running → CoreSafetyValid (τ 0).rules → ∃ k, k * Δ ≤ Potential (τ 0) * Δ ∧ LegitTerminal (τ k) ∧ (τ k).rootId = (τ 0).rootId ∧ CoreSafetyValid (τ k).rules",
+    "theorem": "AgentWorkflow.ReflexiveAutonomy.reflexive_wall_clock_bound"
+  },
+  {
+    "claimId": "reflexive-autonomy.witness-satisfiable-any-domain",
+    "module": "AgentWorkflow.ReflexiveAutonomy",
+    "namespace": "AgentWorkflow.ReflexiveAutonomy",
+    "proposition": "∀ (rootId : Nat) (src dst : AgentId) (art : ArtifactRef), dst ≠ src → let s0 : BilevelState := { rootId := rootId, objStepsLeft := 1, env := isolatedEnv src art, activeEdge := ⟨src, dst, art⟩, defVersion := 9, playerCapLevel := 0, rules := legacyBuggyRule, metaBudget := 2, outcome := .running }; let s1 : BilevelState := { rootId := rootId, objStepsLeft := 1, env := sharedTransportEnv src dst art, activeEdge := ⟨src, dst, art⟩, defVersion := 10, playerCapLevel := 1, rules := repairedCoreRule, metaBudget := 1, outcome := .running }; let s2 : BilevelState := { rootId := rootId, objStepsLeft := 0, env := sharedTransportEnv src dst art, activeEdge := ⟨src, dst, art⟩, defVersion := 10, playerCapLevel := 1, rules := repairedCoreRule, metaBudget := 1, outcome := .committed }; let τ : Nat → BilevelState := fun | 0 => s0 | 1 => s1 | _ => s2; AdequateTrajectory strictTriagePolicy τ ∧ CoreSafetyValid (τ 0).rules ∧ (τ 2).outcome = .committed",
+    "theorem": "AgentWorkflow.ReflexiveAutonomy.witness_satisfiable_for_any_domain"
+  },
+  {
+    "claimId": "reflexive-autonomy.stalled-never-terminates",
+    "module": "AgentWorkflow.ReflexiveAutonomy",
+    "namespace": "AgentWorkflow.ReflexiveAutonomy",
+    "proposition": "∀ (rootId : Nat) (src dst : AgentId) (art : ArtifactRef), let s0 : BilevelState := { rootId := rootId, objStepsLeft := 1, env := isolatedEnv src art, activeEdge := ⟨src, dst, art⟩, defVersion := 9, playerCapLevel := 0, rules := legacyBuggyRule, metaBudget := 2, outcome := .running }; ¬ ∃ k, IsTerminal ((fun _ : Nat => s0) k)",
+    "theorem": "AgentWorkflow.ReflexiveAutonomy.ce_stalled_trajectory_never_terminates"
   }
 ]

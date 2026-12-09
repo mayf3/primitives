@@ -14,7 +14,8 @@
     "domains/agent-workflow/lean/AgentWorkflow/OriginalObligation.lean": "4cbe038da8dfb1200fc622af01bc646c7aac43652662869153a132e2ce9d6c90",
     "domains/agent-workflow/lean/AgentWorkflow/Outbox.lean": "39e58ab895c95b4e6d3299a38ccc09b21787b1b4b9d528a3c6340f41a83e0698",
     "domains/agent-workflow/lean/AgentWorkflow/Progress.lean": "09305a88c52b27ce311701a5896307be9b43808ecab8e4dfab1fd69bb857ed7a",
-    "domains/agent-workflow/lean/AgentWorkflow.lean": "a9e62f779d66e8801b0d21784eec3561680a3cf32740d0f04110844782436acc",
+    "domains/agent-workflow/lean/AgentWorkflow/ReflexiveAutonomy.lean": "b7f4b421d439fd4cc8714ee82fd73473cfdabab1b7d380fce4aa0d398fe53d04",
+    "domains/agent-workflow/lean/AgentWorkflow.lean": "c6c181c3a482db2a6a23dbb253e47afe6163ea0cbc8a47331ca645a23771f4de",
     "domains/design/lean/Design/Disclosure.lean": "25f99287edc8d86d97d30203befad89d2c37899f1af6487bcbae7d1e62ee9789",
     "domains/design/lean/Design.lean": "bacecb862dc737183f95af70ceedf5ece903194c5ff0b2ed42ac9c4bac812a3f",
     "domains/learning/lean/Learning/Identifiability.lean": "5d3473611828d4128d1cd376b904ff8cd4a42708e3c379362974fdb8e6428c10",
@@ -30,7 +31,7 @@
     "domains/writing/lean/Writing.lean": "30daeb6c10ee864ac70cf9243ab5994ebe641be115adadf5d370ee4bb366f705",
     "lake-manifest.json": "00d6cf90b0de4a988e7c2ebc39e675fa69aa73c11553a343ef483cbe6a2edab8",
     "lakefile.toml": "bda10cf08d3154224d8436382ca21ccfc89184075fb288af3b6d4a0c1b23c191",
-    "lean-projects.json": "8e48850d20d90dffa2dbf31890a7647bd99d74bb787777bdb04d63af618b715e",
+    "lean-projects.json": "75a95f38addd9bb14072c85229f3ef8458c97c6eb2237a05385da746d2f97e84",
     "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "meta/lean/PrimitiveCore/Abstraction.lean": "e9dd5a196a2f7c1749aa1f5e251639ed9fa199cfd6fdbb5cfe1970fd7f02c12a",
     "meta/lean/PrimitiveCore/Contracts.lean": "28a30d31f90e4e3642e8c06ff156ceddf031f84011680ed2ebe21e7a41a28945",
@@ -40,7 +41,7 @@
     "tools/verify_lean.py": "c74ec450fafb5b1f633223886272017a84e1bad689574e7dedc73c8ad202a326"
   },
   "input_hashes_match_before_after": true,
-  "generated_axiom_audit_sha256": "7d0b6ce6d39c270cfdcab4f30cd25046f30c94d6cd8a715d47ee7b398acfc12f",
+  "generated_axiom_audit_sha256": "9135c871659718f704359b9c969aa5a0c42b61d6bb37b0a3521a50d84cabcbd4",
   "commands": [
     {
       "command": [
@@ -84,9 +85,9 @@
       "exit_code": 0
     }
   ],
-  "theorems_audited": 171,
-  "compiled_declarations_audited": 2394,
-  "compiled_theorems_audited": 911,
+  "theorems_audited": 189,
+  "compiled_declarations_audited": 2696,
+  "compiled_theorems_audited": 1008,
   "compiled_audit_scope": "Every safe logical declaration in the registered modules",
   "unsafe_compiler_declarations_excluded": [
     "AgentWorkflow.DueFeedHandoff.FailureReport.noConfusion._cstage1",
@@ -569,6 +570,101 @@
     "AgentWorkflow.Progress.recovered._cstage2",
     "AgentWorkflow.Progress.replayProtocol._cstage1",
     "AgentWorkflow.Progress.replayProtocol._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict.noConfusion._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict.noConfusion._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict.noConfusion._rarg._closed_1._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict.noConfusion._rarg._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict.noConfusion._rarg._lambda_1._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict.ofNat._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict.ofNat._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict.toCtorIdx._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict.toCtorIdx._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.Potential._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.Potential._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.RouteTarget.noConfusion._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.RouteTarget.noConfusion._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.RouteTarget.noConfusion._rarg._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.RouteTarget.ofNat._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.RouteTarget.ofNat._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.RouteTarget.toCtorIdx._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.RouteTarget.toCtorIdx._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.blindDelegatePolicy._closed_1._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.blindDelegatePolicy._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.blindDelegatePolicy._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.blindDelegatePolicy._elambda_1",
+    "AgentWorkflow.ReflexiveAutonomy.blindDelegatePolicy._elambda_1._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.blindDelegatePolicy._elambda_1._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.blindDelegatePolicy.match_1._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.instDecidableEqArtifactPacket._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.instDecidableEqArtifactPacket._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.instDecidableEqArtifactRef._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.instDecidableEqArtifactRef._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.instDecidableEqCrossAgentEdge._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.instDecidableEqCrossAgentEdge._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.instDecidableEqInvestigationVerdict._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.instDecidableEqInvestigationVerdict._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.instDecidableEqRouteTarget._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.instDecidableEqRouteTarget._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.instDecidableEqRunOutcome._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.instDecidableEqRunOutcome._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.instReprArtifactPacket._closed_1._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.instReprArtifactPacket._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.instReprArtifactPacket._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.instReprArtifactRef._closed_1._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.instReprArtifactRef._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.instReprArtifactRef._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.instReprCrossAgentEdge._closed_1._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.instReprCrossAgentEdge._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.instReprCrossAgentEdge._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.instReprInvestigationVerdict._closed_1._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.instReprInvestigationVerdict._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.instReprInvestigationVerdict._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.instReprRouteTarget._closed_1._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.instReprRouteTarget._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.instReprRouteTarget._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.instReprRunOutcome._closed_1._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.instReprRunOutcome._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.instReprRunOutcome._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.isolatedEnv._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.isolatedEnv._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.legacyBuggyRule._closed_1._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.legacyBuggyRule._closed_2._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.legacyBuggyRule._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.legacyBuggyRule._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.legacyBuggyRule._elambda_1",
+    "AgentWorkflow.ReflexiveAutonomy.legacyBuggyRule._elambda_1._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.legacyBuggyRule._elambda_1._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.naiveEscapePolicy._closed_1._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.naiveEscapePolicy._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.naiveEscapePolicy._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.naiveEscapePolicy._elambda_1",
+    "AgentWorkflow.ReflexiveAutonomy.naiveEscapePolicy._elambda_1._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.naiveEscapePolicy._elambda_1._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.repairedCoreRule._closed_1._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.repairedCoreRule._closed_2._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.repairedCoreRule._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.repairedCoreRule._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.repairedCoreRule._elambda_1",
+    "AgentWorkflow.ReflexiveAutonomy.repairedCoreRule._elambda_1._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.repairedCoreRule._elambda_1._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.sharedTransportEnv._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.sharedTransportEnv._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.strictTriagePolicy._closed_1._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.strictTriagePolicy._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.strictTriagePolicy._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.strictTriagePolicy._elambda_1",
+    "AgentWorkflow.ReflexiveAutonomy.strictTriagePolicy._elambda_1._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.strictTriagePolicy._elambda_1._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.strictTriagePolicy.match_1._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.strictTriagePolicy.match_2._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.unsafeEmptyAcceptRule._closed_1._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.unsafeEmptyAcceptRule._closed_2._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.unsafeEmptyAcceptRule._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.unsafeEmptyAcceptRule._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.unsafeEmptyAcceptRule._elambda_1",
+    "AgentWorkflow.ReflexiveAutonomy.unsafeEmptyAcceptRule._elambda_1._cstage1",
+    "AgentWorkflow.ReflexiveAutonomy.unsafeEmptyAcceptRule._elambda_1._cstage2",
+    "AgentWorkflow.ReflexiveAutonomy.witness_satisfiable_for_any_domain.match_1._cstage1",
     "Design.Disclosure.NextAction.noConfusion._cstage1",
     "Design.Disclosure.NextAction.noConfusion._cstage2",
     "Design.Disclosure.NextAction.noConfusion._rarg._closed_1._cstage2",
@@ -1777,6 +1873,159 @@
     "_private.AgentWorkflow.Outbox.0.AgentWorkflow.Outbox.reprStatus.«_@».AgentWorkflow.Outbox._hyg.330._closed_9._cstage2",
     "_private.AgentWorkflow.Outbox.0.AgentWorkflow.Outbox.reprStatus.«_@».AgentWorkflow.Outbox._hyg.330._cstage1",
     "_private.AgentWorkflow.Outbox.0.AgentWorkflow.Outbox.reprStatus.«_@».AgentWorkflow.Outbox._hyg.330._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqArtifactPacket.match_1.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1464._cstage1",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqArtifactPacket.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1464._cstage1",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqArtifactPacket.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1464._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqArtifactRef.match_1.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.768._cstage1",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqArtifactRef.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.768._cstage1",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqArtifactRef.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.768._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqCrossAgentEdge.match_1.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1028._cstage1",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqCrossAgentEdge.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1028._cstage1",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqCrossAgentEdge.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1028._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqRunOutcome.match_1.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2081._cstage1",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2081._cstage1",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2081._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactPacket.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1725._closed_1._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactPacket.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1725._closed_10._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactPacket.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1725._closed_11._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactPacket.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1725._closed_12._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactPacket.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1725._closed_13._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactPacket.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1725._closed_14._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactPacket.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1725._closed_15._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactPacket.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1725._closed_16._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactPacket.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1725._closed_17._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactPacket.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1725._closed_18._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactPacket.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1725._closed_19._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactPacket.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1725._closed_2._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactPacket.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1725._closed_20._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactPacket.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1725._closed_21._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactPacket.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1725._closed_3._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactPacket.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1725._closed_4._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactPacket.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1725._closed_5._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactPacket.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1725._closed_6._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactPacket.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1725._closed_7._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactPacket.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1725._closed_8._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactPacket.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1725._closed_9._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactPacket.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1725._cstage1",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactPacket.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1725._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactRef.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.913._closed_1._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactRef.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.913._closed_10._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactRef.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.913._closed_11._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactRef.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.913._closed_12._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactRef.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.913._closed_13._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactRef.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.913._closed_14._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactRef.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.913._closed_15._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactRef.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.913._closed_16._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactRef.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.913._closed_17._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactRef.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.913._closed_18._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactRef.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.913._closed_2._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactRef.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.913._closed_3._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactRef.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.913._closed_4._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactRef.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.913._closed_5._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactRef.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.913._closed_6._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactRef.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.913._closed_7._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactRef.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.913._closed_8._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactRef.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.913._closed_9._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactRef.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.913._cstage1",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactRef.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.913._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprCrossAgentEdge.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1230._closed_1._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprCrossAgentEdge.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1230._closed_10._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprCrossAgentEdge.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1230._closed_2._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprCrossAgentEdge.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1230._closed_3._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprCrossAgentEdge.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1230._closed_4._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprCrossAgentEdge.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1230._closed_5._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprCrossAgentEdge.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1230._closed_6._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprCrossAgentEdge.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1230._closed_7._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprCrossAgentEdge.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1230._closed_8._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprCrossAgentEdge.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1230._closed_9._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprCrossAgentEdge.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1230._cstage1",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprCrossAgentEdge.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.1230._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.match_1.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._cstage1",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._closed_1._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._closed_10._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._closed_11._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._closed_12._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._closed_13._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._closed_14._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._closed_15._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._closed_16._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._closed_17._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._closed_18._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._closed_19._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._closed_2._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._closed_20._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._closed_21._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._closed_22._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._closed_23._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._closed_24._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._closed_25._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._closed_26._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._closed_3._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._closed_4._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._closed_5._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._closed_6._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._closed_7._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._closed_8._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._closed_9._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._cstage1",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.110._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.match_1.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._cstage1",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._closed_1._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._closed_10._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._closed_11._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._closed_12._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._closed_13._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._closed_14._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._closed_15._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._closed_16._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._closed_17._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._closed_18._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._closed_19._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._closed_2._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._closed_20._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._closed_21._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._closed_22._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._closed_23._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._closed_24._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._closed_3._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._closed_4._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._closed_5._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._closed_6._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._closed_7._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._closed_8._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._closed_9._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._cstage1",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.363._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.match_1.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._cstage1",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_1._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_10._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_11._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_12._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_13._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_14._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_15._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_16._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_17._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_18._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_19._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_2._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_20._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_21._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_22._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_23._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_24._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_25._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_26._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_27._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_3._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_4._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_5._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_6._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_7._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_8._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._closed_9._cstage2",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._cstage1",
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.«_@».AgentWorkflow.ReflexiveAutonomy._hyg.2539._cstage2",
     "_private.Design.Disclosure.0.Design.Disclosure.decEqPageState.match_1.«_@».Design.Disclosure._hyg.39._cstage1",
     "_private.Design.Disclosure.0.Design.Disclosure.decEqPageState.«_@».Design.Disclosure._hyg.39._cstage1",
     "_private.Design.Disclosure.0.Design.Disclosure.decEqPageState.«_@».Design.Disclosure._hyg.39._cstage2",
@@ -2111,7 +2360,7 @@
     "agent-workflow": {
       "library": "AgentWorkflow",
       "directory": "domains/agent-workflow/lean",
-      "theorems_audited": 98
+      "theorems_audited": 116
     },
     "design": {
       "library": "Design",
@@ -2334,6 +2583,67 @@
     "AgentWorkflow.Progress.replay_target_iff_no_absent": [],
     "AgentWorkflow.Progress.run_stays_in_region": [],
     "AgentWorkflow.Progress.target_persists": [],
+    "AgentWorkflow.ReflexiveAutonomy.bounded_termination_aux": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AgentWorkflow.ReflexiveAutonomy.ce_blind_cto_delegation_violates_safeTriage": [],
+    "AgentWorkflow.ReflexiveAutonomy.ce_disjunctive_escape_violates_safeTriage": [],
+    "AgentWorkflow.ReflexiveAutonomy.ce_isolated_workspaces_unsound": [],
+    "AgentWorkflow.ReflexiveAutonomy.ce_stalled_trajectory_never_terminates": [],
+    "AgentWorkflow.ReflexiveAutonomy.ce_transition_to_unsafe_rule_forbidden": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AgentWorkflow.ReflexiveAutonomy.ce_unsafe_empty_rule_rejected": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AgentWorkflow.ReflexiveAutonomy.false_positive_rule_fix_allowed": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AgentWorkflow.ReflexiveAutonomy.legacyBuggyRule_safe": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AgentWorkflow.ReflexiveAutonomy.reflexive_unattended_bounded_completion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AgentWorkflow.ReflexiveAutonomy.reflexive_wall_clock_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AgentWorkflow.ReflexiveAutonomy.repairedCoreRule_safe": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AgentWorkflow.ReflexiveAutonomy.sharedTransport_restores_soundness": [],
+    "AgentWorkflow.ReflexiveAutonomy.step_preserves_invariants": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AgentWorkflow.ReflexiveAutonomy.step_strictly_decreases_potential": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AgentWorkflow.ReflexiveAutonomy.strictTriage_is_safe": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AgentWorkflow.ReflexiveAutonomy.trajectory_invariants": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AgentWorkflow.ReflexiveAutonomy.witness_satisfiable_for_any_domain": [
+      "Quot.sound",
+      "propext"
+    ],
     "Design.Disclosure.changing_hidden_detail_preserves_view": [],
     "Design.Disclosure.collapsed_page_hides_only_detail": [],
     "Design.Disclosure.expanded_page_shows_detail": [],
@@ -9520,6 +9830,1407 @@
       "kind": "theorem",
       "axioms": []
     },
+    "AgentWorkflow.ReflexiveAutonomy.AdequateTrajectory": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.AgentId": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactId": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactPacket": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactPacket._sizeOf_1": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactPacket._sizeOf_inst": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactPacket.casesOn": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactPacket.legacyFlag": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactPacket.mk": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactPacket.mk._flat_ctor": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactPacket.mk.inj": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactPacket.mk.injEq": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactPacket.mk.sizeOf_spec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactPacket.noConfusion": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactPacket.noConfusionType": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactPacket.nonEmpty": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactPacket.rec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactPacket.recOn": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactPacket.rootId": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactPacket.version": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactRef": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactRef._sizeOf_1": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactRef._sizeOf_inst": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactRef.casesOn": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactRef.digest": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactRef.id": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactRef.mk": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactRef.mk._flat_ctor": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactRef.mk.inj": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactRef.mk.injEq": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactRef.mk.sizeOf_spec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactRef.noConfusion": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactRef.noConfusionType": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactRef.rec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ArtifactRef.recOn": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.BilevelState": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.BilevelState._sizeOf_1": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.BilevelState._sizeOf_inst": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.BilevelState.activeEdge": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.BilevelState.casesOn": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.BilevelState.defVersion": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.BilevelState.env": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.BilevelState.metaBudget": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.BilevelState.mk": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.BilevelState.mk._flat_ctor": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.BilevelState.mk.inj": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.BilevelState.mk.injEq": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.BilevelState.mk.sizeOf_spec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.BilevelState.noConfusion": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.BilevelState.noConfusionType": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.BilevelState.objStepsLeft": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.BilevelState.outcome": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.BilevelState.playerCapLevel": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.BilevelState.rec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.BilevelState.recOn": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.BilevelState.rootId": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.BilevelState.rules": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.CoreSafetyValid": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.CrossAgentEdge": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.CrossAgentEdge._sizeOf_1": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.CrossAgentEdge._sizeOf_inst": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.CrossAgentEdge.casesOn": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.CrossAgentEdge.dst": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.CrossAgentEdge.mk": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.CrossAgentEdge.mk._flat_ctor": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.CrossAgentEdge.mk.inj": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.CrossAgentEdge.mk.injEq": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.CrossAgentEdge.mk.sizeOf_spec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.CrossAgentEdge.noConfusion": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.CrossAgentEdge.noConfusionType": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.CrossAgentEdge.rec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.CrossAgentEdge.recOn": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.CrossAgentEdge.requiredArt": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.CrossAgentEdge.src": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.Digest": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.EdgeEpistemicallySound": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict._sizeOf_1": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict._sizeOf_inst": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict.authOrObsBoundary": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict.authOrObsBoundary.sizeOf_spec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict.casesOn": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict.deliveryCapGap": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict.deliveryCapGap.sizeOf_spec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict.humanBoundary": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict.humanBoundary.sizeOf_spec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict.noConfusion": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict.noConfusionType": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict.ofNat": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict.ofNat_toCtorIdx": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict.rec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict.recOn": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict.toCtorIdx": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict.upstreamIncomplete": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.InvestigationVerdict.upstreamIncomplete.sizeOf_spec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.IsTerminal": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.LegitTerminal": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.Potential": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.Potential.eq_1": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ReflexiveStep": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ReflexiveStep.casesOn": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ReflexiveStep.controlledEscalate": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ReflexiveStep.holdBoundary": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ReflexiveStep.metaEvolve": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ReflexiveStep.objAdvance": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ReflexiveStep.rec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ReflexiveStep.recOn": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ReflexiveStep.returnUpstream": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RouteTarget": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RouteTarget._sizeOf_1": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RouteTarget._sizeOf_inst": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RouteTarget.casesOn": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RouteTarget.holdAndRecoverObs": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RouteTarget.holdAndRecoverObs.sizeOf_spec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RouteTarget.hrMetaFlow": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RouteTarget.hrMetaFlow.sizeOf_spec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RouteTarget.noConfusion": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RouteTarget.noConfusionType": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RouteTarget.ofNat": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RouteTarget.ofNat_toCtorIdx": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RouteTarget.ownerInbox": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RouteTarget.ownerInbox.sizeOf_spec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RouteTarget.rec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RouteTarget.recOn": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RouteTarget.returnToUpstream": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RouteTarget.returnToUpstream.sizeOf_spec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RouteTarget.toCtorIdx": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RuleSet": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RuleSet._sizeOf_1": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RuleSet._sizeOf_inst": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RuleSet.accepts": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RuleSet.allowsPermRelaxation": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RuleSet.casesOn": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RuleSet.mk": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RuleSet.mk._flat_ctor": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RuleSet.mk.inj": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RuleSet.mk.injEq": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RuleSet.mk.sizeOf_spec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RuleSet.noConfusion": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RuleSet.noConfusionType": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RuleSet.rec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RuleSet.recOn": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RunOutcome": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RunOutcome._sizeOf_1": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RunOutcome._sizeOf_inst": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RunOutcome.casesOn": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RunOutcome.committed": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RunOutcome.committed.sizeOf_spec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RunOutcome.escalatedOwner": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RunOutcome.escalatedOwner.inj": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RunOutcome.escalatedOwner.injEq": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RunOutcome.escalatedOwner.sizeOf_spec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RunOutcome.heldBoundary": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RunOutcome.heldBoundary.sizeOf_spec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RunOutcome.noConfusion": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RunOutcome.noConfusionType": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RunOutcome.rec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RunOutcome.recOn": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RunOutcome.returnedUpstream": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RunOutcome.returnedUpstream.sizeOf_spec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RunOutcome.running": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.RunOutcome.running.sizeOf_spec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.SafeTriage": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.TransportMorphism": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.TransportMorphism.casesOn": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.TransportMorphism.dstReadable": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.TransportMorphism.mk": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.TransportMorphism.mk._flat_ctor": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.TransportMorphism.noConfusion": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.TransportMorphism.noConfusionType": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.TransportMorphism.rec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.TransportMorphism.recOn": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.TransportMorphism.srcReadable": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.TriagePolicy": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.TriagePolicy._sizeOf_1": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.TriagePolicy._sizeOf_inst": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.TriagePolicy.casesOn": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.TriagePolicy.mk": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.TriagePolicy.mk._flat_ctor": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.TriagePolicy.mk.inj": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.TriagePolicy.mk.injEq": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.TriagePolicy.mk.sizeOf_spec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.TriagePolicy.noConfusion": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.TriagePolicy.noConfusionType": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.TriagePolicy.rec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.TriagePolicy.recOn": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.TriagePolicy.route": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ValidState": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.WorkspaceEnv": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.WorkspaceEnv._sizeOf_1": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.WorkspaceEnv._sizeOf_inst": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.WorkspaceEnv.casesOn": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.WorkspaceEnv.mk": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.WorkspaceEnv.mk._flat_ctor": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.WorkspaceEnv.mk.inj": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.WorkspaceEnv.mk.injEq": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.WorkspaceEnv.mk.sizeOf_spec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.WorkspaceEnv.noConfusion": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.WorkspaceEnv.noConfusionType": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.WorkspaceEnv.readable": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.WorkspaceEnv.rec": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.WorkspaceEnv.recOn": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.blindDelegatePolicy": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.blindDelegatePolicy.match_1": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.bounded_termination_aux": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.bounded_termination_aux._proof_27": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.bounded_termination_aux._proof_28": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.bounded_termination_aux._proof_29": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.bounded_termination_aux._proof_30": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ce_blind_cto_delegation_violates_safeTriage": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ce_disjunctive_escape_violates_safeTriage": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ce_isolated_workspaces_unsound": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ce_isolated_workspaces_unsound.match_1": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ce_stalled_trajectory_never_terminates": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ce_stalled_trajectory_never_terminates.match_1": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ce_transition_to_unsafe_rule_forbidden": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.ce_unsafe_empty_rule_rejected": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.false_positive_rule_fix_allowed": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.instDecidableEqArtifactPacket": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.instDecidableEqArtifactRef": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.instDecidableEqCrossAgentEdge": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.instDecidableEqInvestigationVerdict": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.instDecidableEqInvestigationVerdict._proof_1": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.instDecidableEqInvestigationVerdict._proof_2": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.instDecidableEqRouteTarget": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.instDecidableEqRouteTarget._proof_3": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.instDecidableEqRouteTarget._proof_4": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.instDecidableEqRunOutcome": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.instReprArtifactPacket": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.instReprArtifactRef": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.instReprCrossAgentEdge": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.instReprInvestigationVerdict": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.instReprRouteTarget": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.instReprRunOutcome": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.isolatedEnv": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.legacyBuggyRule": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.legacyBuggyRule.eq_1": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.legacyBuggyRule_safe": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.naiveEscapePolicy": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.reflexive_unattended_bounded_completion": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.reflexive_wall_clock_bound": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.repairedCoreRule": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.repairedCoreRule.eq_1": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.repairedCoreRule_safe": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.sharedTransportEnv": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.sharedTransport_restores_soundness": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.step_preserves_invariants": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.step_preserves_invariants._proof_27": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.step_strictly_decreases_potential": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.step_strictly_decreases_potential._proof_27": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.step_strictly_decreases_potential._proof_28": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.step_strictly_decreases_potential._proof_29": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.strictTriagePolicy": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.strictTriagePolicy.match_1": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.strictTriagePolicy.match_2": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.strictTriage_is_safe": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.strictTriage_is_safe._proof_5": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.trajectory_invariants": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.unsafeEmptyAcceptRule": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.unsafeEmptyAcceptRule.eq_1": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.witness_satisfiable_for_any_domain": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AgentWorkflow.ReflexiveAutonomy.witness_satisfiable_for_any_domain.match_1": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.ReflexiveAutonomy.witness_satisfiable_for_any_domain.match_2": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
     "Design.Disclosure.NextAction": {
       "module": "Design.Disclosure",
       "kind": "inductive",
@@ -14298,6 +16009,201 @@
     },
     "_private.AgentWorkflow.Outbox.0.AgentWorkflow.Outbox.reprStatus.match_1._@.AgentWorkflow.Outbox._hyg.330": {
       "module": "AgentWorkflow.Outbox",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqArtifactPacket._@.AgentWorkflow.ReflexiveAutonomy._hyg.1464": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqArtifactPacket._proof_12._@.AgentWorkflow.ReflexiveAutonomy._hyg.1464": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqArtifactPacket._proof_13._@.AgentWorkflow.ReflexiveAutonomy._hyg.1464": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqArtifactPacket._proof_14._@.AgentWorkflow.ReflexiveAutonomy._hyg.1464": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqArtifactPacket._proof_15._@.AgentWorkflow.ReflexiveAutonomy._hyg.1464": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqArtifactPacket._proof_16._@.AgentWorkflow.ReflexiveAutonomy._hyg.1464": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqArtifactPacket.match_1._@.AgentWorkflow.ReflexiveAutonomy._hyg.1464": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqArtifactRef._@.AgentWorkflow.ReflexiveAutonomy._hyg.768": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqArtifactRef._proof_5._@.AgentWorkflow.ReflexiveAutonomy._hyg.768": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqArtifactRef._proof_6._@.AgentWorkflow.ReflexiveAutonomy._hyg.768": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqArtifactRef._proof_7._@.AgentWorkflow.ReflexiveAutonomy._hyg.768": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqArtifactRef.match_1._@.AgentWorkflow.ReflexiveAutonomy._hyg.768": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqCrossAgentEdge._@.AgentWorkflow.ReflexiveAutonomy._hyg.1028": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqCrossAgentEdge._proof_10._@.AgentWorkflow.ReflexiveAutonomy._hyg.1028": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqCrossAgentEdge._proof_11._@.AgentWorkflow.ReflexiveAutonomy._hyg.1028": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqCrossAgentEdge._proof_8._@.AgentWorkflow.ReflexiveAutonomy._hyg.1028": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqCrossAgentEdge._proof_9._@.AgentWorkflow.ReflexiveAutonomy._hyg.1028": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqCrossAgentEdge.match_1._@.AgentWorkflow.ReflexiveAutonomy._hyg.1028": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqRunOutcome._@.AgentWorkflow.ReflexiveAutonomy._hyg.2081": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqRunOutcome._proof_17._@.AgentWorkflow.ReflexiveAutonomy._hyg.2081": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqRunOutcome._proof_18._@.AgentWorkflow.ReflexiveAutonomy._hyg.2081": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqRunOutcome._proof_19._@.AgentWorkflow.ReflexiveAutonomy._hyg.2081": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqRunOutcome._proof_20._@.AgentWorkflow.ReflexiveAutonomy._hyg.2081": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqRunOutcome._proof_21._@.AgentWorkflow.ReflexiveAutonomy._hyg.2081": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqRunOutcome._proof_22._@.AgentWorkflow.ReflexiveAutonomy._hyg.2081": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqRunOutcome._proof_23._@.AgentWorkflow.ReflexiveAutonomy._hyg.2081": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqRunOutcome._proof_24._@.AgentWorkflow.ReflexiveAutonomy._hyg.2081": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqRunOutcome._proof_25._@.AgentWorkflow.ReflexiveAutonomy._hyg.2081": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqRunOutcome._proof_26._@.AgentWorkflow.ReflexiveAutonomy._hyg.2081": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.decEqRunOutcome.match_1._@.AgentWorkflow.ReflexiveAutonomy._hyg.2081": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactPacket._@.AgentWorkflow.ReflexiveAutonomy._hyg.1725": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprArtifactRef._@.AgentWorkflow.ReflexiveAutonomy._hyg.913": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprCrossAgentEdge._@.AgentWorkflow.ReflexiveAutonomy._hyg.1230": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict._@.AgentWorkflow.ReflexiveAutonomy._hyg.110": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprInvestigationVerdict.match_1._@.AgentWorkflow.ReflexiveAutonomy._hyg.110": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget._@.AgentWorkflow.ReflexiveAutonomy._hyg.363": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRouteTarget.match_1._@.AgentWorkflow.ReflexiveAutonomy._hyg.363": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome._@.AgentWorkflow.ReflexiveAutonomy._hyg.2539": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.AgentWorkflow.ReflexiveAutonomy.0.AgentWorkflow.ReflexiveAutonomy.reprRunOutcome.match_1._@.AgentWorkflow.ReflexiveAutonomy._hyg.2539": {
+      "module": "AgentWorkflow.ReflexiveAutonomy",
       "kind": "definition",
       "axioms": []
     },

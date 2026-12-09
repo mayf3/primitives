@@ -27,7 +27,8 @@
         "AgentWorkflow.DueFeedHandoff",
         "AgentWorkflow.OriginalObligation",
         "AgentWorkflow.GovernanceRecovery",
-        "AgentWorkflow.GovernanceTakeover"
+        "AgentWorkflow.GovernanceTakeover",
+        "AgentWorkflow.ReflexiveAutonomy"
       ]
     },
     {
