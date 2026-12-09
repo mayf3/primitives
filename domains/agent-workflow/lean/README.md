@@ -44,6 +44,8 @@ lake build AgentWorkflow.ExecutionRecovery
 lake env lean --run domains/agent-workflow/lean/AgentWorkflow/ExecutionRecoveryDecision.lean
 ```
 
+新增 `ReflexiveAutonomy`（18 条定理，本域共 **116** 条），补充通用二阶反射自治抽象切片：先调查后分流守卫 `SafeTriage`、跨工作区保哈希可见性 `TransportMorphism`、允许修误拒 Bug 且底层不变量守恒的 `CoreSafetyValid`，以及良基 Lyapunov 势能下的全轨迹有界完成（`reflexive_unattended_bounded_completion` / `reflexive_wall_clock_bound`），并附跨领域可满足正例与 4 类负对照。该模块与既有 `GovernanceRecovery`（单起技术恢复内部授权与独立复审）、`GovernanceTakeover`（恢复租约与 epoch 隔离）及 `domains/workbench` 的 `WorkbenchArtifact`（单件摘要/版本不变身份）互补而不重复；仅对抽象二阶状态机建模，未对 Python 运行时做形式化代码提取。
+
 进程退出、重启、并发及新 generation 的操作由独立试点编排取证。
 它们只在观测到具体对应关系时用于检查，保持原模型没有定义的调度与外部效果未知。
 
@@ -69,8 +71,11 @@ lake env lean --run domains/agent-workflow/lean/AgentWorkflow/ExecutionRecoveryD
 | 不可信报告不能绕过可靠门 | `reports_cannot_bypass_sound_gate` | 可信绑定、sound verifier、定义中的所有关闭路径；局部世界固定 |
 | 多人共同错误的反模型 | `consensus_does_not_imply_truth`、`unsound_gate_can_close_false_goal` | 一致 PASS 不推出事实；丢失 soundness 后可假关闭 |
 | 验收门正控 | `equality_evidence_is_sound`、`sound_gate_can_close_true_goal` | 合成的真值绑定门可以接受真成功，不是永远拒绝 |
+| 先调查后分流与反逃生 | `strictTriage_is_safe`、`ce_disjunctive_escape_violates_safeTriage`、`ce_blind_cto_delegation_violates_safeTriage` | 上游未交退上游、能力缺口按预算交元层；拒绝直接抛 Owner 或盲派 HR/CTO |
+| 跨区保哈希传输与规则守恒 | `sharedTransport_restores_soundness`、`ce_isolated_workspaces_unsound`、`false_positive_rule_fix_allowed`、`ce_unsafe_empty_rule_rejected`、`ce_transition_to_unsafe_rule_forbidden` | 允许修复误拒合法输入的旧门禁，禁止空产物/错根/过期版本或自动放权 |
+| 二阶反射有界完成与调度正反例 | `reflexive_unattended_bounded_completion`、`reflexive_wall_clock_bound`、`witness_satisfiable_for_any_domain`、`ce_stalled_trajectory_never_terminates` | 满足 `AdequateTrajectory` 时在 `Potential(τ 0)` 步内达成合法终态；缺调度即永不终结 |
 
-源文件：[Progress.lean](AgentWorkflow/Progress.lean)、[Evidence.lean](AgentWorkflow/Evidence.lean)、[ExecutionRecovery.lean](AgentWorkflow/ExecutionRecovery.lean)、[Outbox.lean](AgentWorkflow/Outbox.lean)。本轮两个新模型是有意缩小的状态转换切片；它们尚未证明真实 Node.js / PostgreSQL 实现满足模型，也不覆盖生产环境。
+源文件：[Progress.lean](AgentWorkflow/Progress.lean)、[Evidence.lean](AgentWorkflow/Evidence.lean)、[ExecutionRecovery.lean](AgentWorkflow/ExecutionRecovery.lean)、[Outbox.lean](AgentWorkflow/Outbox.lean)、[ReflexiveAutonomy.lean](AgentWorkflow/ReflexiveAutonomy.lean)。本轮抽象模型是有意缩小的状态转换切片；它们尚未证明真实 Node.js / PostgreSQL / Python 运行时满足模型，也不覆盖生产环境。
 
 ## 0.3.0 消除的前提
 

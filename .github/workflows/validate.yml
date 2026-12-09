@@ -65,6 +65,8 @@ jobs:
         run: |
           python3 -B assurance/verify.py --receipt "$RUNNER_TEMP/primitives-assurance.json"
           sha256sum "$RUNNER_TEMP/primitives-assurance.json" | cut -d' ' -f1 | sed 's/^/sha256=/' >> "$GITHUB_OUTPUT"
+      - name: Run ReflexiveAutonomy kill-mutation checks
+        run: python3 -m unittest tests/test_reflexive_autonomy_mutations.py -v
       - name: Upload the reusable verification evidence
         uses: actions/upload-artifact@v4
         with:
