@@ -1,8 +1,8 @@
 {
   "id": "workbench",
   "title": "工作台制品契约原语",
-  "version": "0.1.0",
-  "description": "共享的制品身份、不可变版本、内容摘要、证据、版本绑定决策与六态验收门禁；面向 Podcast 与 Comfy 工作台的只读接入。",
+  "version": "0.1.1",
+  "description": "共享的制品身份、不可变版本、内容摘要、证据、版本绑定决策与六态验收门禁，以及按域派生工作台的供给契约（控制面薄、幂等供给、内核不变量、按引用交换、git 底座部署）；面向 Podcast 与 Comfy 工作台的只读接入。",
   "entrypoint": "README.md",
   "guide": "GUIDE.md",
   "catalog": "catalog.json",

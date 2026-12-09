@@ -1,3 +1,5 @@
+import WorkbenchArtifact.Provisioning
+
 namespace WorkbenchArtifact
 
 /- Workbench Artifact Contract V0.1 — finite model.

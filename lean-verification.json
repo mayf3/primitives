@@ -26,22 +26,23 @@
     "domains/video/lean/Video/Temporal.lean": "a24c61bcca5f4b671ac18bc6c19c30b2136df798297613ad31e2441b712ef698",
     "domains/video/lean/Video.lean": "617cdc8e3d42841fea7bfcb9f4a9baeb7c30fd50738bc68a39edbc23fb8138a1",
     "domains/video/lean/check_example.py": "ae7e2c0adc6280cc9a2dc62649366391b2595cc211d3ec80c7047e4ad4fb8082",
-    "domains/workbench/lean/WorkbenchArtifact.lean": "fdd87aea4383e2971d632b5d62e099cbe1048751995984119a270d92c47ea9eb",
+    "domains/workbench/lean/WorkbenchArtifact/Provisioning.lean": "5bdc685463636956c22fd698f96524f18a60afcc6d110f4361a07f1f25c762f5",
+    "domains/workbench/lean/WorkbenchArtifact.lean": "11379b22619709a466704370f25f52c4e6aa4fddcb5e18da783bcbe710a2bf8e",
     "domains/writing/lean/Writing/Revision.lean": "2a7c84edc9ce995bd48103804a754f7c897136fe36760f8587ee6a05cd014dcf",
     "domains/writing/lean/Writing.lean": "30daeb6c10ee864ac70cf9243ab5994ebe641be115adadf5d370ee4bb366f705",
     "lake-manifest.json": "00d6cf90b0de4a988e7c2ebc39e675fa69aa73c11553a343ef483cbe6a2edab8",
     "lakefile.toml": "bda10cf08d3154224d8436382ca21ccfc89184075fb288af3b6d4a0c1b23c191",
-    "lean-projects.json": "75a95f38addd9bb14072c85229f3ef8458c97c6eb2237a05385da746d2f97e84",
+    "lean-projects.json": "7be287ec7b1898308a64334c1f0eb4406bf8fc1a689ddfeb53b711e3d4dc5912",
     "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "meta/lean/PrimitiveCore/Abstraction.lean": "e9dd5a196a2f7c1749aa1f5e251639ed9fa199cfd6fdbb5cfe1970fd7f02c12a",
     "meta/lean/PrimitiveCore/Contracts.lean": "28a30d31f90e4e3642e8c06ff156ceddf031f84011680ed2ebe21e7a41a28945",
     "meta/lean/PrimitiveCore/Refinement.lean": "62e6df895f2989cd7e23066a84d69e4d6d3557af36df466b4eb0fed8c8ad9745",
     "meta/lean/PrimitiveCore.lean": "bc12a09d635876e9fe2f7efbd19c63e3d72a7983f31a98bb447697b395e1bf0d",
-    "registry.json": "e4e0012fd1a2db324ae467acda3746c36d6cc72025ebe3976d6c498ad4b14a84",
+    "registry.json": "513c3e77a1313863db7798b0813754954403e3c9fa317296a57214d7039047c2",
     "tools/verify_lean.py": "c74ec450fafb5b1f633223886272017a84e1bad689574e7dedc73c8ad202a326"
   },
   "input_hashes_match_before_after": true,
-  "generated_axiom_audit_sha256": "9135c871659718f704359b9c969aa5a0c42b61d6bb37b0a3521a50d84cabcbd4",
+  "generated_axiom_audit_sha256": "577ffea83c42db0b90cf297dc5d68a0d906d384c36a62c64471588766935c580",
   "commands": [
     {
       "command": [
@@ -85,9 +86,9 @@
       "exit_code": 0
     }
   ],
-  "theorems_audited": 189,
-  "compiled_declarations_audited": 2696,
-  "compiled_theorems_audited": 1008,
+  "theorems_audited": 212,
+  "compiled_declarations_audited": 3009,
+  "compiled_theorems_audited": 1120,
   "compiled_audit_scope": "Every safe logical declaration in the registered modules",
   "unsafe_compiler_declarations_excluded": [
     "AgentWorkflow.DueFeedHandoff.FailureReport.noConfusion._cstage1",
@@ -756,6 +757,12 @@
     "List.foldl._at.AgentWorkflow.GovernanceTakeover.scan._spec_1._cstage2",
     "List.foldl._at._private.Life.Commitments.0.Life.Commitments.reprState.«_@».Life.Commitments._hyg.460._spec_4",
     "List.foldl._at._private.Life.Commitments.0.Life.Commitments.reprState.«_@».Life.Commitments._hyg.460._spec_4._cstage2",
+    "List.foldl._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDomainSpec.«_@».WorkbenchArtifact.Provisioning._hyg.551._spec_4",
+    "List.foldl._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDomainSpec.«_@».WorkbenchArtifact.Provisioning._hyg.551._spec_4._cstage2",
+    "List.foldl._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_4",
+    "List.foldl._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_4._cstage2",
+    "List.foldl._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_8",
+    "List.foldl._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_8._cstage2",
     "List.forIn'.loop._at.AgentWorkflow.ExecutionRecovery.Decision.exportTable._spec_1",
     "List.forIn'.loop._at.AgentWorkflow.ExecutionRecovery.Decision.exportTable._spec_1._closed_1._cstage2",
     "List.forIn'.loop._at.AgentWorkflow.ExecutionRecovery.Decision.exportTable._spec_1._closed_2._cstage2",
@@ -775,6 +782,27 @@
     "List.forIn'.loop._at.AgentWorkflow.ExecutionRecovery.Decision.exportTable._spec_3._cstage2",
     "List.hasDecEq._at._private.Life.Commitments.0.Life.Commitments.decEqState.«_@».Life.Commitments._hyg.258._spec_1",
     "List.hasDecEq._at._private.Life.Commitments.0.Life.Commitments.decEqState.«_@».Life.Commitments._hyg.258._spec_1._cstage2",
+    "List.hasDecEq._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.51._spec_1",
+    "List.hasDecEq._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.51._spec_1._cstage2",
+    "List.hasDecEq._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.51._spec_2",
+    "List.hasDecEq._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.51._spec_2._cstage2",
+    "List.repr'._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDomainSpec.«_@».WorkbenchArtifact.Provisioning._hyg.551._spec_1",
+    "List.repr'._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDomainSpec.«_@».WorkbenchArtifact.Provisioning._hyg.551._spec_1._cstage2",
+    "List.repr'._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_1",
+    "List.repr'._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_1._closed_1._cstage2",
+    "List.repr'._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_1._closed_10._cstage2",
+    "List.repr'._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_1._closed_11._cstage2",
+    "List.repr'._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_1._closed_2._cstage2",
+    "List.repr'._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_1._closed_3._cstage2",
+    "List.repr'._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_1._closed_4._cstage2",
+    "List.repr'._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_1._closed_5._cstage2",
+    "List.repr'._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_1._closed_6._cstage2",
+    "List.repr'._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_1._closed_7._cstage2",
+    "List.repr'._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_1._closed_8._cstage2",
+    "List.repr'._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_1._closed_9._cstage2",
+    "List.repr'._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_1._cstage2",
+    "List.repr'._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_5",
+    "List.repr'._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_5._cstage2",
     "List.repr._at._private.Life.Commitments.0.Life.Commitments.reprState.«_@».Life.Commitments._hyg.460._spec_1",
     "List.repr._at._private.Life.Commitments.0.Life.Commitments.reprState.«_@».Life.Commitments._hyg.460._spec_1._closed_1._cstage2",
     "List.repr._at._private.Life.Commitments.0.Life.Commitments.reprState.«_@».Life.Commitments._hyg.460._spec_1._closed_2._cstage2",
@@ -804,11 +832,23 @@
     "Option.repr._at._private.Design.Disclosure.0.Design.Disclosure.reprVisiblePage.«_@».Design.Disclosure._hyg.629._spec_1._closed_3._cstage2",
     "Option.repr._at._private.Design.Disclosure.0.Design.Disclosure.reprVisiblePage.«_@».Design.Disclosure._hyg.629._spec_1._closed_4._cstage2",
     "Option.repr._at._private.Design.Disclosure.0.Design.Disclosure.reprVisiblePage.«_@».Design.Disclosure._hyg.629._spec_1._cstage2",
+    "Option.repr._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprProvisionState.«_@».WorkbenchArtifact.Provisioning._hyg.1109._spec_1",
+    "Option.repr._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprProvisionState.«_@».WorkbenchArtifact.Provisioning._hyg.1109._spec_1._closed_1._cstage2",
+    "Option.repr._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprProvisionState.«_@».WorkbenchArtifact.Provisioning._hyg.1109._spec_1._closed_2._cstage2",
+    "Option.repr._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprProvisionState.«_@».WorkbenchArtifact.Provisioning._hyg.1109._spec_1._closed_3._cstage2",
+    "Option.repr._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprProvisionState.«_@».WorkbenchArtifact.Provisioning._hyg.1109._spec_1._closed_4._cstage2",
+    "Option.repr._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprProvisionState.«_@».WorkbenchArtifact.Provisioning._hyg.1109._spec_1._cstage2",
     "PrimitiveCore.Abstraction.observed._cstage1",
     "PrimitiveCore.Abstraction.observed._cstage2",
     "PrimitiveCore.Abstraction.observed._rarg._cstage2",
     "Std.Format.joinSep._at._private.Life.Commitments.0.Life.Commitments.reprState.«_@».Life.Commitments._hyg.460._spec_3",
     "Std.Format.joinSep._at._private.Life.Commitments.0.Life.Commitments.reprState.«_@».Life.Commitments._hyg.460._spec_3._cstage2",
+    "Std.Format.joinSep._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDomainSpec.«_@».WorkbenchArtifact.Provisioning._hyg.551._spec_3",
+    "Std.Format.joinSep._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDomainSpec.«_@».WorkbenchArtifact.Provisioning._hyg.551._spec_3._cstage2",
+    "Std.Format.joinSep._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_3",
+    "Std.Format.joinSep._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_3._cstage2",
+    "Std.Format.joinSep._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_7",
+    "Std.Format.joinSep._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_7._cstage2",
     "Video.Temporal.Affine.at._cstage1",
     "Video.Temporal.Affine.at._cstage2",
     "Video.Temporal.Affine.at._rarg._cstage2",
@@ -882,6 +922,69 @@
     "Video.Temporal.squareInterval._cstage2",
     "Video.Temporal.squareTime._cstage1",
     "Video.Temporal.squareTime._cstage2",
+    "WorkbenchArtifact.Provisioning.deployAllowed._cstage1",
+    "WorkbenchArtifact.Provisioning.deployAllowed._cstage2",
+    "WorkbenchArtifact.Provisioning.deployAllowed._lambda_1._cstage2",
+    "WorkbenchArtifact.Provisioning.derive._cstage1",
+    "WorkbenchArtifact.Provisioning.derive._cstage2",
+    "WorkbenchArtifact.Provisioning.derivePolicy._cstage1",
+    "WorkbenchArtifact.Provisioning.derivePolicy._cstage2",
+    "WorkbenchArtifact.Provisioning.derivePolicy._elambda_1",
+    "WorkbenchArtifact.Provisioning.derivePolicy._elambda_1._cstage1",
+    "WorkbenchArtifact.Provisioning.derivePolicy._elambda_1._cstage2",
+    "WorkbenchArtifact.Provisioning.exchangeGate._cstage1",
+    "WorkbenchArtifact.Provisioning.exchangeGate._cstage2",
+    "WorkbenchArtifact.Provisioning.instDecidableEqCommit._cstage1",
+    "WorkbenchArtifact.Provisioning.instDecidableEqCommit._cstage2",
+    "WorkbenchArtifact.Provisioning.instDecidableEqDeployedUnit._cstage1",
+    "WorkbenchArtifact.Provisioning.instDecidableEqDeployedUnit._cstage2",
+    "WorkbenchArtifact.Provisioning.instDecidableEqDomainSpec._cstage1",
+    "WorkbenchArtifact.Provisioning.instDecidableEqDomainSpec._cstage2",
+    "WorkbenchArtifact.Provisioning.instDecidableEqExchangeBody._cstage1",
+    "WorkbenchArtifact.Provisioning.instDecidableEqExchangeBody._cstage2",
+    "WorkbenchArtifact.Provisioning.instDecidableEqExchangeRequest._cstage1",
+    "WorkbenchArtifact.Provisioning.instDecidableEqExchangeRequest._cstage2",
+    "WorkbenchArtifact.Provisioning.instDecidableEqExchangeVerdict._cstage1",
+    "WorkbenchArtifact.Provisioning.instDecidableEqExchangeVerdict._cstage2",
+    "WorkbenchArtifact.Provisioning.instDecidableEqMigrationPayload._cstage1",
+    "WorkbenchArtifact.Provisioning.instDecidableEqMigrationPayload._cstage2",
+    "WorkbenchArtifact.Provisioning.instDecidableEqProvisionState._cstage1",
+    "WorkbenchArtifact.Provisioning.instDecidableEqProvisionState._cstage2",
+    "WorkbenchArtifact.Provisioning.instDecidableEqWorkbench._cstage1",
+    "WorkbenchArtifact.Provisioning.instDecidableEqWorkbench._cstage2",
+    "WorkbenchArtifact.Provisioning.instReprCommit._closed_1._cstage2",
+    "WorkbenchArtifact.Provisioning.instReprCommit._cstage1",
+    "WorkbenchArtifact.Provisioning.instReprCommit._cstage2",
+    "WorkbenchArtifact.Provisioning.instReprDeployedUnit._closed_1._cstage2",
+    "WorkbenchArtifact.Provisioning.instReprDeployedUnit._cstage1",
+    "WorkbenchArtifact.Provisioning.instReprDeployedUnit._cstage2",
+    "WorkbenchArtifact.Provisioning.instReprDomainSpec._closed_1._cstage2",
+    "WorkbenchArtifact.Provisioning.instReprDomainSpec._cstage1",
+    "WorkbenchArtifact.Provisioning.instReprDomainSpec._cstage2",
+    "WorkbenchArtifact.Provisioning.instReprExchangeBody._closed_1._cstage2",
+    "WorkbenchArtifact.Provisioning.instReprExchangeBody._cstage1",
+    "WorkbenchArtifact.Provisioning.instReprExchangeBody._cstage2",
+    "WorkbenchArtifact.Provisioning.instReprExchangeRequest._closed_1._cstage2",
+    "WorkbenchArtifact.Provisioning.instReprExchangeRequest._cstage1",
+    "WorkbenchArtifact.Provisioning.instReprExchangeRequest._cstage2",
+    "WorkbenchArtifact.Provisioning.instReprExchangeVerdict._closed_1._cstage2",
+    "WorkbenchArtifact.Provisioning.instReprExchangeVerdict._cstage1",
+    "WorkbenchArtifact.Provisioning.instReprExchangeVerdict._cstage2",
+    "WorkbenchArtifact.Provisioning.instReprMigrationPayload._closed_1._cstage2",
+    "WorkbenchArtifact.Provisioning.instReprMigrationPayload._cstage1",
+    "WorkbenchArtifact.Provisioning.instReprMigrationPayload._cstage2",
+    "WorkbenchArtifact.Provisioning.instReprProvisionState._closed_1._cstage2",
+    "WorkbenchArtifact.Provisioning.instReprProvisionState._cstage1",
+    "WorkbenchArtifact.Provisioning.instReprProvisionState._cstage2",
+    "WorkbenchArtifact.Provisioning.instReprWorkbench._closed_1._cstage2",
+    "WorkbenchArtifact.Provisioning.instReprWorkbench._cstage1",
+    "WorkbenchArtifact.Provisioning.instReprWorkbench._cstage2",
+    "WorkbenchArtifact.Provisioning.payloadBytes._cstage1",
+    "WorkbenchArtifact.Provisioning.payloadBytes._cstage2",
+    "WorkbenchArtifact.Provisioning.provision._cstage1",
+    "WorkbenchArtifact.Provisioning.provision._cstage2",
+    "WorkbenchArtifact.Provisioning.provisionRecurring._cstage1",
+    "WorkbenchArtifact.Provisioning.provisionRecurring._cstage2",
     "WorkbenchArtifact.instDecidableEqArtifactId._cstage1",
     "WorkbenchArtifact.instDecidableEqArtifactId._cstage2",
     "WorkbenchArtifact.instDecidableEqArtifactVersion._cstage1",
@@ -2103,6 +2206,8 @@
     "_private.Init.Data.Option.Basic.0.Option.decEqOption.«_@».Init.Data.Option.Basic._hyg.4._at._private.AgentWorkflow.Outbox.0.AgentWorkflow.Outbox.decEqRow.«_@».AgentWorkflow.Outbox._hyg.523._spec_1._cstage2",
     "_private.Init.Data.Option.Basic.0.Option.decEqOption.«_@».Init.Data.Option.Basic._hyg.4._at._private.Design.Disclosure.0.Design.Disclosure.decEqVisiblePage.«_@».Design.Disclosure._hyg.427._spec_1",
     "_private.Init.Data.Option.Basic.0.Option.decEqOption.«_@».Init.Data.Option.Basic._hyg.4._at._private.Design.Disclosure.0.Design.Disclosure.decEqVisiblePage.«_@».Design.Disclosure._hyg.427._spec_1._cstage2",
+    "_private.Init.Data.Option.Basic.0.Option.decEqOption.«_@».Init.Data.Option.Basic._hyg.4._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqProvisionState.«_@».WorkbenchArtifact.Provisioning._hyg.964._spec_1",
+    "_private.Init.Data.Option.Basic.0.Option.decEqOption.«_@».Init.Data.Option.Basic._hyg.4._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqProvisionState.«_@».WorkbenchArtifact.Provisioning._hyg.964._spec_1._cstage2",
     "_private.Learning.Identifiability.0.Learning.Identifiability.reprStrategyModel.match_1.splitter.«_@».Learning.Identifiability._hyg.371._cstage1",
     "_private.Learning.Identifiability.0.Learning.Identifiability.reprStrategyModel.match_1.splitter.«_@».Learning.Identifiability._hyg.371._cstage2",
     "_private.Learning.Identifiability.0.Learning.Identifiability.reprStrategyModel.match_1.splitter.«_@».Learning.Identifiability._hyg.371._rarg._cstage2",
@@ -2341,10 +2446,171 @@
     "_private.WorkbenchArtifact.0.WorkbenchArtifact.reprLocator.«_@».WorkbenchArtifact._hyg.385._closed_5._cstage2",
     "_private.WorkbenchArtifact.0.WorkbenchArtifact.reprLocator.«_@».WorkbenchArtifact._hyg.385._cstage1",
     "_private.WorkbenchArtifact.0.WorkbenchArtifact.reprLocator.«_@».WorkbenchArtifact._hyg.385._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqCommit.match_1.«_@».WorkbenchArtifact.Provisioning._hyg.3234._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqCommit.«_@».WorkbenchArtifact.Provisioning._hyg.3234._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqCommit.«_@».WorkbenchArtifact.Provisioning._hyg.3234._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqDeployedUnit.match_1.«_@».WorkbenchArtifact.Provisioning._hyg.3613._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqDeployedUnit.«_@».WorkbenchArtifact.Provisioning._hyg.3613._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqDeployedUnit.«_@».WorkbenchArtifact.Provisioning._hyg.3613._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqDomainSpec.match_1.«_@».WorkbenchArtifact.Provisioning._hyg.406._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqDomainSpec.«_@».WorkbenchArtifact.Provisioning._hyg.406._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqDomainSpec.«_@».WorkbenchArtifact.Provisioning._hyg.406._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeBody.match_1.«_@».WorkbenchArtifact.Provisioning._hyg.1989._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeBody.«_@».WorkbenchArtifact.Provisioning._hyg.1989._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeBody.«_@».WorkbenchArtifact.Provisioning._hyg.1989._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeRequest.match_1.«_@».WorkbenchArtifact.Provisioning._hyg.1681._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeRequest.«_@».WorkbenchArtifact.Provisioning._hyg.1681._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeRequest.«_@».WorkbenchArtifact.Provisioning._hyg.1681._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeVerdict.match_1.«_@».WorkbenchArtifact.Provisioning._hyg.2281._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2281._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2281._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqMigrationPayload.match_1.«_@».WorkbenchArtifact.Provisioning._hyg.51._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.51._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.51._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqProvisionState.match_1.«_@».WorkbenchArtifact.Provisioning._hyg.964._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqProvisionState.«_@».WorkbenchArtifact.Provisioning._hyg.964._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqProvisionState.«_@».WorkbenchArtifact.Provisioning._hyg.964._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqWorkbench.match_1.«_@».WorkbenchArtifact.Provisioning._hyg.638._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqWorkbench.«_@».WorkbenchArtifact.Provisioning._hyg.638._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqWorkbench.«_@».WorkbenchArtifact.Provisioning._hyg.638._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprCommit.«_@».WorkbenchArtifact.Provisioning._hyg.3495._closed_1._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprCommit.«_@».WorkbenchArtifact.Provisioning._hyg.3495._closed_10._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprCommit.«_@».WorkbenchArtifact.Provisioning._hyg.3495._closed_11._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprCommit.«_@».WorkbenchArtifact.Provisioning._hyg.3495._closed_12._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprCommit.«_@».WorkbenchArtifact.Provisioning._hyg.3495._closed_13._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprCommit.«_@».WorkbenchArtifact.Provisioning._hyg.3495._closed_14._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprCommit.«_@».WorkbenchArtifact.Provisioning._hyg.3495._closed_15._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprCommit.«_@».WorkbenchArtifact.Provisioning._hyg.3495._closed_16._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprCommit.«_@».WorkbenchArtifact.Provisioning._hyg.3495._closed_17._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprCommit.«_@».WorkbenchArtifact.Provisioning._hyg.3495._closed_18._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprCommit.«_@».WorkbenchArtifact.Provisioning._hyg.3495._closed_19._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprCommit.«_@».WorkbenchArtifact.Provisioning._hyg.3495._closed_2._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprCommit.«_@».WorkbenchArtifact.Provisioning._hyg.3495._closed_3._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprCommit.«_@».WorkbenchArtifact.Provisioning._hyg.3495._closed_4._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprCommit.«_@».WorkbenchArtifact.Provisioning._hyg.3495._closed_5._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprCommit.«_@».WorkbenchArtifact.Provisioning._hyg.3495._closed_6._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprCommit.«_@».WorkbenchArtifact.Provisioning._hyg.3495._closed_7._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprCommit.«_@».WorkbenchArtifact.Provisioning._hyg.3495._closed_8._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprCommit.«_@».WorkbenchArtifact.Provisioning._hyg.3495._closed_9._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprCommit.«_@».WorkbenchArtifact.Provisioning._hyg.3495._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprCommit.«_@».WorkbenchArtifact.Provisioning._hyg.3495._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDeployedUnit.«_@».WorkbenchArtifact.Provisioning._hyg.3758._closed_1._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDeployedUnit.«_@».WorkbenchArtifact.Provisioning._hyg.3758._closed_2._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDeployedUnit.«_@».WorkbenchArtifact.Provisioning._hyg.3758._closed_3._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDeployedUnit.«_@».WorkbenchArtifact.Provisioning._hyg.3758._closed_4._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDeployedUnit.«_@».WorkbenchArtifact.Provisioning._hyg.3758._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDeployedUnit.«_@».WorkbenchArtifact.Provisioning._hyg.3758._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDomainSpec.«_@».WorkbenchArtifact.Provisioning._hyg.551._closed_1._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDomainSpec.«_@».WorkbenchArtifact.Provisioning._hyg.551._closed_2._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDomainSpec.«_@».WorkbenchArtifact.Provisioning._hyg.551._closed_3._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDomainSpec.«_@».WorkbenchArtifact.Provisioning._hyg.551._closed_4._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDomainSpec.«_@».WorkbenchArtifact.Provisioning._hyg.551._closed_5._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDomainSpec.«_@».WorkbenchArtifact.Provisioning._hyg.551._closed_6._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDomainSpec.«_@».WorkbenchArtifact.Provisioning._hyg.551._closed_7._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDomainSpec.«_@».WorkbenchArtifact.Provisioning._hyg.551._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDomainSpec.«_@».WorkbenchArtifact.Provisioning._hyg.551._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeBody.«_@».WorkbenchArtifact.Provisioning._hyg.2191._closed_1._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeBody.«_@».WorkbenchArtifact.Provisioning._hyg.2191._closed_10._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeBody.«_@».WorkbenchArtifact.Provisioning._hyg.2191._closed_11._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeBody.«_@».WorkbenchArtifact.Provisioning._hyg.2191._closed_2._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeBody.«_@».WorkbenchArtifact.Provisioning._hyg.2191._closed_3._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeBody.«_@».WorkbenchArtifact.Provisioning._hyg.2191._closed_4._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeBody.«_@».WorkbenchArtifact.Provisioning._hyg.2191._closed_5._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeBody.«_@».WorkbenchArtifact.Provisioning._hyg.2191._closed_6._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeBody.«_@».WorkbenchArtifact.Provisioning._hyg.2191._closed_7._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeBody.«_@».WorkbenchArtifact.Provisioning._hyg.2191._closed_8._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeBody.«_@».WorkbenchArtifact.Provisioning._hyg.2191._closed_9._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeBody.«_@».WorkbenchArtifact.Provisioning._hyg.2191._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeBody.«_@».WorkbenchArtifact.Provisioning._hyg.2191._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeRequest.«_@».WorkbenchArtifact.Provisioning._hyg.1883._closed_1._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeRequest.«_@».WorkbenchArtifact.Provisioning._hyg.1883._closed_2._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeRequest.«_@».WorkbenchArtifact.Provisioning._hyg.1883._closed_3._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeRequest.«_@».WorkbenchArtifact.Provisioning._hyg.1883._closed_4._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeRequest.«_@».WorkbenchArtifact.Provisioning._hyg.1883._closed_5._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeRequest.«_@».WorkbenchArtifact.Provisioning._hyg.1883._closed_6._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeRequest.«_@».WorkbenchArtifact.Provisioning._hyg.1883._closed_7._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeRequest.«_@».WorkbenchArtifact.Provisioning._hyg.1883._closed_8._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeRequest.«_@».WorkbenchArtifact.Provisioning._hyg.1883._closed_9._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeRequest.«_@».WorkbenchArtifact.Provisioning._hyg.1883._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeRequest.«_@».WorkbenchArtifact.Provisioning._hyg.1883._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.match_1.«_@».WorkbenchArtifact.Provisioning._hyg.2739._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_1._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_10._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_11._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_12._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_13._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_14._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_15._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_16._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_17._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_18._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_19._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_2._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_20._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_21._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_22._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_23._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_24._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_25._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_26._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_27._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_28._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_29._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_3._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_4._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_5._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_6._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_7._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_8._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._closed_9._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.«_@».WorkbenchArtifact.Provisioning._hyg.2739._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._closed_1._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._closed_10._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._closed_11._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._closed_12._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._closed_13._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._closed_14._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._closed_15._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._closed_16._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._closed_17._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._closed_18._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._closed_19._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._closed_2._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._closed_3._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._closed_4._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._closed_5._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._closed_6._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._closed_7._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._closed_8._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._closed_9._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprProvisionState.«_@».WorkbenchArtifact.Provisioning._hyg.1109._closed_1._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprProvisionState.«_@».WorkbenchArtifact.Provisioning._hyg.1109._closed_2._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprProvisionState.«_@».WorkbenchArtifact.Provisioning._hyg.1109._closed_3._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprProvisionState.«_@».WorkbenchArtifact.Provisioning._hyg.1109._closed_4._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprProvisionState.«_@».WorkbenchArtifact.Provisioning._hyg.1109._closed_5._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprProvisionState.«_@».WorkbenchArtifact.Provisioning._hyg.1109._closed_6._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprProvisionState.«_@».WorkbenchArtifact.Provisioning._hyg.1109._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprProvisionState.«_@».WorkbenchArtifact.Provisioning._hyg.1109._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprWorkbench.«_@».WorkbenchArtifact.Provisioning._hyg.840._closed_1._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprWorkbench.«_@».WorkbenchArtifact.Provisioning._hyg.840._closed_2._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprWorkbench.«_@».WorkbenchArtifact.Provisioning._hyg.840._closed_3._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprWorkbench.«_@».WorkbenchArtifact.Provisioning._hyg.840._closed_4._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprWorkbench.«_@».WorkbenchArtifact.Provisioning._hyg.840._closed_5._cstage2",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprWorkbench.«_@».WorkbenchArtifact.Provisioning._hyg.840._cstage1",
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprWorkbench.«_@».WorkbenchArtifact.Provisioning._hyg.840._cstage2",
     "main._cstage1",
     "main._cstage2",
     "repr._at._private.Life.Commitments.0.Life.Commitments.reprState.«_@».Life.Commitments._hyg.460._spec_2",
-    "repr._at._private.Life.Commitments.0.Life.Commitments.reprState.«_@».Life.Commitments._hyg.460._spec_2._cstage2"
+    "repr._at._private.Life.Commitments.0.Life.Commitments.reprState.«_@».Life.Commitments._hyg.460._spec_2._cstage2",
+    "repr._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDomainSpec.«_@».WorkbenchArtifact.Provisioning._hyg.551._spec_2",
+    "repr._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDomainSpec.«_@».WorkbenchArtifact.Provisioning._hyg.551._spec_2._cstage2",
+    "repr._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_2",
+    "repr._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_2._cstage2",
+    "repr._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_6",
+    "repr._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_6._cstage2"
   ],
   "partial_compiler_declarations_excluded": [
     "AgentWorkflow.Evidence.filterTrace._unsafe_rec",
@@ -2390,7 +2656,7 @@
     "workbench": {
       "library": "WorkbenchArtifact",
       "directory": "domains/workbench/lean",
-      "theorems_audited": 11
+      "theorems_audited": 34
     }
   },
   "theorem_axioms": {
@@ -2786,6 +3052,76 @@
       "propext"
     ],
     "Video.Temporal.square_time_increases_on_nonnegative": [
+      "Quot.sound",
+      "propext"
+    ],
+    "WorkbenchArtifact.Provisioning.artifact_exchange_completeness": [
+      "propext"
+    ],
+    "WorkbenchArtifact.Provisioning.artifact_exchange_soundness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WorkbenchArtifact.Provisioning.ce_body_inline_breaks_thinness": [
+      "Quot.sound",
+      "propext"
+    ],
+    "WorkbenchArtifact.Provisioning.ce_digest_mismatch_rejected": [
+      "Quot.sound",
+      "propext"
+    ],
+    "WorkbenchArtifact.Provisioning.ce_empty_body_rejected": [
+      "propext"
+    ],
+    "WorkbenchArtifact.Provisioning.ce_illtyped_derive_violates_kernel": [],
+    "WorkbenchArtifact.Provisioning.ce_orphan_unit_refused": [
+      "Quot.sound",
+      "propext"
+    ],
+    "WorkbenchArtifact.Provisioning.ce_recurring_provision_not_idempotent": [
+      "Quot.sound",
+      "propext"
+    ],
+    "WorkbenchArtifact.Provisioning.ce_root_mismatch_rejected": [
+      "Quot.sound",
+      "propext"
+    ],
+    "WorkbenchArtifact.Provisioning.ce_unmerged_commit_refused": [
+      "Quot.sound",
+      "propext"
+    ],
+    "WorkbenchArtifact.Provisioning.ce_unverified_commit_refused": [
+      "Quot.sound",
+      "propext"
+    ],
+    "WorkbenchArtifact.Provisioning.ce_version_expired_rejected": [
+      "Quot.sound",
+      "propext"
+    ],
+    "WorkbenchArtifact.Provisioning.deploy_main_verified_witness": [],
+    "WorkbenchArtifact.Provisioning.derive_binds_domain": [],
+    "WorkbenchArtifact.Provisioning.derive_binds_owner": [],
+    "WorkbenchArtifact.Provisioning.git_backed_deployment": [
+      "Quot.sound",
+      "propext"
+    ],
+    "WorkbenchArtifact.Provisioning.kernel_invariant_preservation": [
+      "Quot.sound",
+      "propext"
+    ],
+    "WorkbenchArtifact.Provisioning.provision_current": [],
+    "WorkbenchArtifact.Provisioning.provision_eq": [],
+    "WorkbenchArtifact.Provisioning.provision_idempotent": [
+      "propext"
+    ],
+    "WorkbenchArtifact.Provisioning.provision_idempotent_unique": [
+      "propext"
+    ],
+    "WorkbenchArtifact.Provisioning.provision_repeat_budget_neutral": [
+      "propext"
+    ],
+    "WorkbenchArtifact.Provisioning.thin_control_plane": [
       "Quot.sound",
       "propext"
     ],
@@ -13657,6 +13993,1321 @@
       "kind": "definition",
       "axioms": []
     },
+    "WorkbenchArtifact.Provisioning.BaseImage": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.BaseImage._sizeOf_1": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.BaseImage._sizeOf_inst": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.BaseImage.caps": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.BaseImage.casesOn": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.BaseImage.mk": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.BaseImage.mk._flat_ctor": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.BaseImage.mk.inj": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.BaseImage.mk.injEq": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.BaseImage.mk.sizeOf_spec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.BaseImage.noConfusion": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.BaseImage.noConfusionType": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.BaseImage.policy": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.BaseImage.rec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.BaseImage.recOn": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Commit": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Commit._sizeOf_1": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Commit._sizeOf_inst": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Commit.buildVerified": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Commit.casesOn": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Commit.digest": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Commit.id": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Commit.mk": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Commit.mk._flat_ctor": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Commit.mk.inj": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Commit.mk.injEq": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.Commit.mk.sizeOf_spec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Commit.noConfusion": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Commit.noConfusionType": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Commit.onMain": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Commit.rec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Commit.recOn": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.CommitId": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DeployedUnit": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DeployedUnit._sizeOf_1": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DeployedUnit._sizeOf_inst": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DeployedUnit.casesOn": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DeployedUnit.digest": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DeployedUnit.mk": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DeployedUnit.mk._flat_ctor": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DeployedUnit.mk.inj": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DeployedUnit.mk.injEq": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.DeployedUnit.mk.sizeOf_spec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DeployedUnit.noConfusion": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DeployedUnit.noConfusionType": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DeployedUnit.rec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DeployedUnit.recOn": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DeployedUnit.unitId": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Digest": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DomainId": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DomainSpec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DomainSpec._sizeOf_1": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DomainSpec._sizeOf_inst": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DomainSpec.casesOn": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DomainSpec.domain": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DomainSpec.mk": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DomainSpec.mk._flat_ctor": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DomainSpec.mk.inj": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DomainSpec.mk.injEq": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.DomainSpec.mk.sizeOf_spec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DomainSpec.noConfusion": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DomainSpec.noConfusionType": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DomainSpec.rec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DomainSpec.recOn": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.DomainSpec.requestedCaps": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeBody": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeBody._sizeOf_1": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeBody._sizeOf_inst": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeBody.bytes": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeBody.casesOn": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeBody.mk": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeBody.mk._flat_ctor": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeBody.mk.inj": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeBody.mk.injEq": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeBody.mk.sizeOf_spec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeBody.noConfusion": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeBody.noConfusionType": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeBody.rec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeBody.recOn": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeBody.recomputedDigest": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeBody.sourceRoot": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeRequest": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeRequest._sizeOf_1": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeRequest._sizeOf_inst": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeRequest.casesOn": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeRequest.declaredRoot": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeRequest.expectedDigest": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeRequest.mk": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeRequest.mk._flat_ctor": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeRequest.mk.inj": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeRequest.mk.injEq": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeRequest.mk.sizeOf_spec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeRequest.noConfusion": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeRequest.noConfusionType": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeRequest.rec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeRequest.recOn": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeRequest.version": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeVerdict": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeVerdict._sizeOf_1": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeVerdict._sizeOf_inst": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeVerdict.casesOn": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeVerdict.noConfusion": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeVerdict.noConfusionType": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeVerdict.ok": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeVerdict.ok.inj": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeVerdict.ok.injEq": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeVerdict.ok.sizeOf_spec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeVerdict.rec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeVerdict.recOn": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeVerdict.rejectDigestMismatch": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeVerdict.rejectDigestMismatch.sizeOf_spec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeVerdict.rejectEmpty": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeVerdict.rejectEmpty.sizeOf_spec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeVerdict.rejectExpired": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeVerdict.rejectExpired.sizeOf_spec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeVerdict.rejectRootMismatch": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ExchangeVerdict.rejectRootMismatch.sizeOf_spec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.GitBacked": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.KernelInvariant": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.MigrationPayload": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.MigrationPayload._sizeOf_1": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.MigrationPayload._sizeOf_inst": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.MigrationPayload.artifactRefs": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.MigrationPayload.casesOn": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.MigrationPayload.digests": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.MigrationPayload.metadataBytes": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.MigrationPayload.mk": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.MigrationPayload.mk._flat_ctor": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.MigrationPayload.mk.inj": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.MigrationPayload.mk.injEq": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.MigrationPayload.mk.sizeOf_spec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.MigrationPayload.noConfusion": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.MigrationPayload.noConfusionType": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.MigrationPayload.rec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.MigrationPayload.recOn": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ProvisionState": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ProvisionState._sizeOf_1": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ProvisionState._sizeOf_inst": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ProvisionState.budget": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ProvisionState.casesOn": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ProvisionState.current": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ProvisionState.mk": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ProvisionState.mk._flat_ctor": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ProvisionState.mk.inj": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ProvisionState.mk.injEq": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.ProvisionState.mk.sizeOf_spec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ProvisionState.noConfusion": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ProvisionState.noConfusionType": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ProvisionState.rec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ProvisionState.recOn": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.RootId": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.WellTyped": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Workbench": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Workbench._sizeOf_1": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Workbench._sizeOf_inst": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Workbench.baseGen": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Workbench.caps": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Workbench.casesOn": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Workbench.domain": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Workbench.mk": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Workbench.mk._flat_ctor": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Workbench.mk.inj": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Workbench.mk.injEq": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.Workbench.mk.sizeOf_spec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Workbench.noConfusion": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Workbench.noConfusionType": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Workbench.rec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.Workbench.recOn": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.WorkbenchPolicy": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.WorkbenchPolicy._sizeOf_1": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.WorkbenchPolicy._sizeOf_inst": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.WorkbenchPolicy.access": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.WorkbenchPolicy.casesOn": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.WorkbenchPolicy.defaultAllow": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.WorkbenchPolicy.grantedCaps": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.WorkbenchPolicy.mk": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.WorkbenchPolicy.mk._flat_ctor": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.WorkbenchPolicy.mk.inj": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.WorkbenchPolicy.mk.injEq": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.WorkbenchPolicy.mk.sizeOf_spec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.WorkbenchPolicy.noConfusion": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.WorkbenchPolicy.noConfusionType": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.WorkbenchPolicy.owner": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.WorkbenchPolicy.rec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.WorkbenchPolicy.recOn": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.artifact_exchange_completeness": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.artifact_exchange_soundness": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.ce_body_inline_breaks_thinness": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.ce_body_inline_breaks_thinness._proof_5": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.ce_digest_mismatch_rejected": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.ce_digest_mismatch_rejected._proof_33": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.ce_digest_mismatch_rejected._proof_34": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.ce_empty_body_rejected": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.ce_illtyped_derive_violates_kernel": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.ce_orphan_unit_refused": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.ce_recurring_provision_not_idempotent": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.ce_recurring_provision_not_idempotent._proof_15": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.ce_root_mismatch_rejected": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.ce_root_mismatch_rejected._proof_33": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.ce_unmerged_commit_refused": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.ce_unverified_commit_refused": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.ce_version_expired_rejected": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.ce_version_expired_rejected._proof_33": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.deployAllowed": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.deployAllowed.eq_1": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.deploy_main_verified_witness": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.derive": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.derivePolicy": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.derivePolicy.eq_1": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.derive_binds_domain": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.derive_binds_owner": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.exchangeGate": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.exchangeGate.eq_1": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.git_backed_deployment": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.instDecidableEqCommit": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.instDecidableEqDeployedUnit": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.instDecidableEqDomainSpec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.instDecidableEqExchangeBody": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.instDecidableEqExchangeRequest": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.instDecidableEqExchangeVerdict": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.instDecidableEqMigrationPayload": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.instDecidableEqProvisionState": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.instDecidableEqWorkbench": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.instReprCommit": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.instReprDeployedUnit": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.instReprDomainSpec": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.instReprExchangeBody": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.instReprExchangeRequest": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.instReprExchangeVerdict": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.instReprMigrationPayload": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.instReprProvisionState": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.instReprWorkbench": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.kernel_invariant_preservation": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.payloadBytes": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.payloadBytes.eq_1": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.provision": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.provisionRecurring": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.provisionRecurring.eq_1": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.provision_current": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.provision_eq": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.Provisioning.provision_idempotent": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.provision_idempotent_unique": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.provision_repeat_budget_neutral": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.thin_control_plane": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.Provisioning.thin_control_plane._proof_5": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "WorkbenchArtifact.action_digest_mismatch_not_applicable": {
       "module": "WorkbenchArtifact",
       "kind": "theorem",
@@ -16779,6 +18430,346 @@
       "axioms": [
         "propext"
       ]
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqCommit._@.WorkbenchArtifact.Provisioning._hyg.3234": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqCommit._proof_33._@.WorkbenchArtifact.Provisioning._hyg.3234": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqCommit._proof_34._@.WorkbenchArtifact.Provisioning._hyg.3234": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqCommit._proof_35._@.WorkbenchArtifact.Provisioning._hyg.3234": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqCommit._proof_36._@.WorkbenchArtifact.Provisioning._hyg.3234": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqCommit._proof_37._@.WorkbenchArtifact.Provisioning._hyg.3234": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqCommit.match_1._@.WorkbenchArtifact.Provisioning._hyg.3234": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqDeployedUnit._@.WorkbenchArtifact.Provisioning._hyg.3613": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqDeployedUnit._proof_38._@.WorkbenchArtifact.Provisioning._hyg.3613": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqDeployedUnit._proof_39._@.WorkbenchArtifact.Provisioning._hyg.3613": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqDeployedUnit._proof_40._@.WorkbenchArtifact.Provisioning._hyg.3613": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqDeployedUnit.match_1._@.WorkbenchArtifact.Provisioning._hyg.3613": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqDomainSpec._@.WorkbenchArtifact.Provisioning._hyg.406": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqDomainSpec._proof_5._@.WorkbenchArtifact.Provisioning._hyg.406": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqDomainSpec._proof_6._@.WorkbenchArtifact.Provisioning._hyg.406": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqDomainSpec._proof_7._@.WorkbenchArtifact.Provisioning._hyg.406": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqDomainSpec.match_1._@.WorkbenchArtifact.Provisioning._hyg.406": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeBody._@.WorkbenchArtifact.Provisioning._hyg.1989": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeBody._proof_19._@.WorkbenchArtifact.Provisioning._hyg.1989": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeBody._proof_20._@.WorkbenchArtifact.Provisioning._hyg.1989": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeBody._proof_21._@.WorkbenchArtifact.Provisioning._hyg.1989": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeBody._proof_22._@.WorkbenchArtifact.Provisioning._hyg.1989": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeBody.match_1._@.WorkbenchArtifact.Provisioning._hyg.1989": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeRequest._@.WorkbenchArtifact.Provisioning._hyg.1681": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeRequest._proof_15._@.WorkbenchArtifact.Provisioning._hyg.1681": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeRequest._proof_16._@.WorkbenchArtifact.Provisioning._hyg.1681": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeRequest._proof_17._@.WorkbenchArtifact.Provisioning._hyg.1681": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeRequest._proof_18._@.WorkbenchArtifact.Provisioning._hyg.1681": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeRequest.match_1._@.WorkbenchArtifact.Provisioning._hyg.1681": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeVerdict._@.WorkbenchArtifact.Provisioning._hyg.2281": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeVerdict._proof_23._@.WorkbenchArtifact.Provisioning._hyg.2281": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeVerdict._proof_24._@.WorkbenchArtifact.Provisioning._hyg.2281": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeVerdict._proof_25._@.WorkbenchArtifact.Provisioning._hyg.2281": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeVerdict._proof_26._@.WorkbenchArtifact.Provisioning._hyg.2281": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeVerdict._proof_27._@.WorkbenchArtifact.Provisioning._hyg.2281": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeVerdict._proof_28._@.WorkbenchArtifact.Provisioning._hyg.2281": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeVerdict._proof_29._@.WorkbenchArtifact.Provisioning._hyg.2281": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeVerdict._proof_30._@.WorkbenchArtifact.Provisioning._hyg.2281": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeVerdict._proof_31._@.WorkbenchArtifact.Provisioning._hyg.2281": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeVerdict._proof_32._@.WorkbenchArtifact.Provisioning._hyg.2281": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqExchangeVerdict.match_1._@.WorkbenchArtifact.Provisioning._hyg.2281": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqMigrationPayload._@.WorkbenchArtifact.Provisioning._hyg.51": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqMigrationPayload._proof_1._@.WorkbenchArtifact.Provisioning._hyg.51": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqMigrationPayload._proof_2._@.WorkbenchArtifact.Provisioning._hyg.51": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqMigrationPayload._proof_3._@.WorkbenchArtifact.Provisioning._hyg.51": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqMigrationPayload._proof_4._@.WorkbenchArtifact.Provisioning._hyg.51": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqMigrationPayload.match_1._@.WorkbenchArtifact.Provisioning._hyg.51": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqProvisionState._@.WorkbenchArtifact.Provisioning._hyg.964": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqProvisionState._proof_12._@.WorkbenchArtifact.Provisioning._hyg.964": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqProvisionState._proof_13._@.WorkbenchArtifact.Provisioning._hyg.964": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqProvisionState._proof_14._@.WorkbenchArtifact.Provisioning._hyg.964": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqProvisionState.match_1._@.WorkbenchArtifact.Provisioning._hyg.964": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqWorkbench._@.WorkbenchArtifact.Provisioning._hyg.638": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqWorkbench._proof_10._@.WorkbenchArtifact.Provisioning._hyg.638": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqWorkbench._proof_11._@.WorkbenchArtifact.Provisioning._hyg.638": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqWorkbench._proof_8._@.WorkbenchArtifact.Provisioning._hyg.638": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqWorkbench._proof_9._@.WorkbenchArtifact.Provisioning._hyg.638": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqWorkbench.match_1._@.WorkbenchArtifact.Provisioning._hyg.638": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprCommit._@.WorkbenchArtifact.Provisioning._hyg.3495": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDeployedUnit._@.WorkbenchArtifact.Provisioning._hyg.3758": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDomainSpec._@.WorkbenchArtifact.Provisioning._hyg.551": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeBody._@.WorkbenchArtifact.Provisioning._hyg.2191": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeRequest._@.WorkbenchArtifact.Provisioning._hyg.1883": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict._@.WorkbenchArtifact.Provisioning._hyg.2739": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprExchangeVerdict.match_1._@.WorkbenchArtifact.Provisioning._hyg.2739": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload._@.WorkbenchArtifact.Provisioning._hyg.253": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprProvisionState._@.WorkbenchArtifact.Provisioning._hyg.1109": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprWorkbench._@.WorkbenchArtifact.Provisioning._hyg.840": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
     },
     "main": {
       "module": "AgentWorkflow.ExecutionRecoveryDecision",

@@ -28,7 +28,7 @@
 - `schemas/`：制品契约（v0.2）与动作摘要 schema。
 - `reference/`：最小参考实现（内存内核、轨迹记录、schema 校验器）。
 - `vectors/`：共享不变量向量（v0.1 冻结版）。
-- `lean/`：11 条有限模型定理（namespace `WorkbenchArtifact`）与定理—原语对照。
+- `lean/`：34 条有限模型定理（namespace `WorkbenchArtifact` 11 条 + `WorkbenchArtifact.Provisioning` 23 条）与定理—原语对照。
 - `sources/manifest.json`：冻结包 `workbench-artifact-contract@0.1.0` 的来源与逐文件 SHA-256；它是 provenance，不是工作文件版本。工作文件采用 `0.2.0` 语义（见 `reference/`、`schemas/` 与 `lean/`）。
 
 ## 证据边界

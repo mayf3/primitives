@@ -89,7 +89,8 @@
       "library": "WorkbenchArtifact",
       "directory": "domains/workbench/lean",
       "modules": [
-        "WorkbenchArtifact"
+        "WorkbenchArtifact",
+        "WorkbenchArtifact.Provisioning"
       ]
     }
   ]
