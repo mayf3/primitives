@@ -26,13 +26,14 @@
     "domains/video/lean/Video/Temporal.lean": "a24c61bcca5f4b671ac18bc6c19c30b2136df798297613ad31e2441b712ef698",
     "domains/video/lean/Video.lean": "617cdc8e3d42841fea7bfcb9f4a9baeb7c30fd50738bc68a39edbc23fb8138a1",
     "domains/video/lean/check_example.py": "ae7e2c0adc6280cc9a2dc62649366391b2595cc211d3ec80c7047e4ad4fb8082",
+    "domains/workbench/lean/WorkbenchArtifact/HostingAndOps.lean": "fe0aaff3513e8fea6eaaaad2b183ffe3f7c9d45728e0f585277ad764d3d9ed04",
     "domains/workbench/lean/WorkbenchArtifact/Provisioning.lean": "5bdc685463636956c22fd698f96524f18a60afcc6d110f4361a07f1f25c762f5",
-    "domains/workbench/lean/WorkbenchArtifact.lean": "11379b22619709a466704370f25f52c4e6aa4fddcb5e18da783bcbe710a2bf8e",
+    "domains/workbench/lean/WorkbenchArtifact.lean": "d6915e7d0e429a9eea353ff6b0a958b1b28be373216b4b69dc24836abd1baba0",
     "domains/writing/lean/Writing/Revision.lean": "2a7c84edc9ce995bd48103804a754f7c897136fe36760f8587ee6a05cd014dcf",
     "domains/writing/lean/Writing.lean": "30daeb6c10ee864ac70cf9243ab5994ebe641be115adadf5d370ee4bb366f705",
     "lake-manifest.json": "00d6cf90b0de4a988e7c2ebc39e675fa69aa73c11553a343ef483cbe6a2edab8",
     "lakefile.toml": "bda10cf08d3154224d8436382ca21ccfc89184075fb288af3b6d4a0c1b23c191",
-    "lean-projects.json": "7be287ec7b1898308a64334c1f0eb4406bf8fc1a689ddfeb53b711e3d4dc5912",
+    "lean-projects.json": "1a9ce58e098f224b7e825fdf2885aac3975572ef180703533938e5ad594e93d4",
     "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "meta/lean/PrimitiveCore/Abstraction.lean": "e9dd5a196a2f7c1749aa1f5e251639ed9fa199cfd6fdbb5cfe1970fd7f02c12a",
     "meta/lean/PrimitiveCore/Contracts.lean": "28a30d31f90e4e3642e8c06ff156ceddf031f84011680ed2ebe21e7a41a28945",
@@ -42,7 +43,7 @@
     "tools/verify_lean.py": "c74ec450fafb5b1f633223886272017a84e1bad689574e7dedc73c8ad202a326"
   },
   "input_hashes_match_before_after": true,
-  "generated_axiom_audit_sha256": "577ffea83c42db0b90cf297dc5d68a0d906d384c36a62c64471588766935c580",
+  "generated_axiom_audit_sha256": "e6b2192f09fdaf8990997993d731d93ee1453db640c1e0d97ef23b6c075ffb2b",
   "commands": [
     {
       "command": [
@@ -86,9 +87,9 @@
       "exit_code": 0
     }
   ],
-  "theorems_audited": 212,
-  "compiled_declarations_audited": 3009,
-  "compiled_theorems_audited": 1120,
+  "theorems_audited": 231,
+  "compiled_declarations_audited": 3264,
+  "compiled_theorems_audited": 1204,
   "compiled_audit_scope": "Every safe logical declaration in the registered modules",
   "unsafe_compiler_declarations_excluded": [
     "AgentWorkflow.DueFeedHandoff.FailureReport.noConfusion._cstage1",
@@ -757,6 +758,8 @@
     "List.foldl._at.AgentWorkflow.GovernanceTakeover.scan._spec_1._cstage2",
     "List.foldl._at._private.Life.Commitments.0.Life.Commitments.reprState.«_@».Life.Commitments._hyg.460._spec_4",
     "List.foldl._at._private.Life.Commitments.0.Life.Commitments.reprState.«_@».Life.Commitments._hyg.460._spec_4._cstage2",
+    "List.foldl._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2807._spec_4",
+    "List.foldl._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2807._spec_4._cstage2",
     "List.foldl._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDomainSpec.«_@».WorkbenchArtifact.Provisioning._hyg.551._spec_4",
     "List.foldl._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDomainSpec.«_@».WorkbenchArtifact.Provisioning._hyg.551._spec_4._cstage2",
     "List.foldl._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_4",
@@ -782,6 +785,8 @@
     "List.forIn'.loop._at.AgentWorkflow.ExecutionRecovery.Decision.exportTable._spec_3._cstage2",
     "List.hasDecEq._at._private.Life.Commitments.0.Life.Commitments.decEqState.«_@».Life.Commitments._hyg.258._spec_1",
     "List.hasDecEq._at._private.Life.Commitments.0.Life.Commitments.decEqState.«_@».Life.Commitments._hyg.258._spec_1._cstage2",
+    "List.hasDecEq._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2717._spec_1",
+    "List.hasDecEq._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2717._spec_1._cstage2",
     "List.hasDecEq._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.51._spec_1",
     "List.hasDecEq._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.51._spec_1._cstage2",
     "List.hasDecEq._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.51._spec_2",
@@ -814,6 +819,17 @@
     "List.repr._at._private.Life.Commitments.0.Life.Commitments.reprState.«_@».Life.Commitments._hyg.460._spec_1._closed_8._cstage2",
     "List.repr._at._private.Life.Commitments.0.Life.Commitments.reprState.«_@».Life.Commitments._hyg.460._spec_1._closed_9._cstage2",
     "List.repr._at._private.Life.Commitments.0.Life.Commitments.reprState.«_@».Life.Commitments._hyg.460._spec_1._cstage2",
+    "List.repr._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2807._spec_1",
+    "List.repr._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2807._spec_1._closed_1._cstage2",
+    "List.repr._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2807._spec_1._closed_2._cstage2",
+    "List.repr._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2807._spec_1._closed_3._cstage2",
+    "List.repr._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2807._spec_1._closed_4._cstage2",
+    "List.repr._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2807._spec_1._closed_5._cstage2",
+    "List.repr._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2807._spec_1._closed_6._cstage2",
+    "List.repr._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2807._spec_1._closed_7._cstage2",
+    "List.repr._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2807._spec_1._closed_8._cstage2",
+    "List.repr._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2807._spec_1._closed_9._cstage2",
+    "List.repr._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2807._spec_1._cstage2",
     "Option.repr._at._private.AgentWorkflow.OriginalObligation.0.AgentWorkflow.OriginalObligation.reprExitReceipt.«_@».AgentWorkflow.OriginalObligation._hyg.1402._spec_1",
     "Option.repr._at._private.AgentWorkflow.OriginalObligation.0.AgentWorkflow.OriginalObligation.reprExitReceipt.«_@».AgentWorkflow.OriginalObligation._hyg.1402._spec_1._closed_1._cstage2",
     "Option.repr._at._private.AgentWorkflow.OriginalObligation.0.AgentWorkflow.OriginalObligation.reprExitReceipt.«_@».AgentWorkflow.OriginalObligation._hyg.1402._spec_1._closed_2._cstage2",
@@ -832,6 +848,12 @@
     "Option.repr._at._private.Design.Disclosure.0.Design.Disclosure.reprVisiblePage.«_@».Design.Disclosure._hyg.629._spec_1._closed_3._cstage2",
     "Option.repr._at._private.Design.Disclosure.0.Design.Disclosure.reprVisiblePage.«_@».Design.Disclosure._hyg.629._spec_1._closed_4._cstage2",
     "Option.repr._at._private.Design.Disclosure.0.Design.Disclosure.reprVisiblePage.«_@».Design.Disclosure._hyg.629._spec_1._cstage2",
+    "Option.repr._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._spec_1",
+    "Option.repr._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._spec_1._closed_1._cstage2",
+    "Option.repr._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._spec_1._closed_2._cstage2",
+    "Option.repr._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._spec_1._closed_3._cstage2",
+    "Option.repr._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._spec_1._closed_4._cstage2",
+    "Option.repr._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._spec_1._cstage2",
     "Option.repr._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprProvisionState.«_@».WorkbenchArtifact.Provisioning._hyg.1109._spec_1",
     "Option.repr._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprProvisionState.«_@».WorkbenchArtifact.Provisioning._hyg.1109._spec_1._closed_1._cstage2",
     "Option.repr._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprProvisionState.«_@».WorkbenchArtifact.Provisioning._hyg.1109._spec_1._closed_2._cstage2",
@@ -843,6 +865,8 @@
     "PrimitiveCore.Abstraction.observed._rarg._cstage2",
     "Std.Format.joinSep._at._private.Life.Commitments.0.Life.Commitments.reprState.«_@».Life.Commitments._hyg.460._spec_3",
     "Std.Format.joinSep._at._private.Life.Commitments.0.Life.Commitments.reprState.«_@».Life.Commitments._hyg.460._spec_3._cstage2",
+    "Std.Format.joinSep._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2807._spec_3",
+    "Std.Format.joinSep._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2807._spec_3._cstage2",
     "Std.Format.joinSep._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDomainSpec.«_@».WorkbenchArtifact.Provisioning._hyg.551._spec_3",
     "Std.Format.joinSep._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDomainSpec.«_@».WorkbenchArtifact.Provisioning._hyg.551._spec_3._cstage2",
     "Std.Format.joinSep._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_3",
@@ -922,6 +946,89 @@
     "Video.Temporal.squareInterval._cstage2",
     "Video.Temporal.squareTime._cstage1",
     "Video.Temporal.squareTime._cstage2",
+    "WorkbenchArtifact.HostingAndOps.ControlPlaneBytesHardCap._cstage1",
+    "WorkbenchArtifact.HostingAndOps.ControlPlaneBytesHardCap._cstage2",
+    "WorkbenchArtifact.HostingAndOps.CorePorts._closed_1._cstage2",
+    "WorkbenchArtifact.HostingAndOps.CorePorts._closed_2._cstage2",
+    "WorkbenchArtifact.HostingAndOps.CorePorts._closed_3._cstage2",
+    "WorkbenchArtifact.HostingAndOps.CorePorts._closed_4._cstage2",
+    "WorkbenchArtifact.HostingAndOps.CorePorts._cstage1",
+    "WorkbenchArtifact.HostingAndOps.CorePorts._cstage2",
+    "WorkbenchArtifact.HostingAndOps.DirectoryOf._cstage1",
+    "WorkbenchArtifact.HostingAndOps.DirectoryOf._cstage2",
+    "WorkbenchArtifact.HostingAndOps.HostingMode.noConfusion._cstage1",
+    "WorkbenchArtifact.HostingAndOps.HostingMode.noConfusion._cstage2",
+    "WorkbenchArtifact.HostingAndOps.HostingMode.noConfusion._rarg._closed_1._cstage2",
+    "WorkbenchArtifact.HostingAndOps.HostingMode.noConfusion._rarg._cstage2",
+    "WorkbenchArtifact.HostingAndOps.HostingMode.noConfusion._rarg._lambda_1._cstage2",
+    "WorkbenchArtifact.HostingAndOps.HostingMode.ofNat._cstage1",
+    "WorkbenchArtifact.HostingAndOps.HostingMode.ofNat._cstage2",
+    "WorkbenchArtifact.HostingAndOps.HostingMode.toCtorIdx._cstage1",
+    "WorkbenchArtifact.HostingAndOps.HostingMode.toCtorIdx._cstage2",
+    "WorkbenchArtifact.HostingAndOps.NewPortsOf._cstage1",
+    "WorkbenchArtifact.HostingAndOps.NewPortsOf._cstage2",
+    "WorkbenchArtifact.HostingAndOps.NewPortsOf.match_1._cstage1",
+    "WorkbenchArtifact.HostingAndOps.RepoPlacement.noConfusion._cstage1",
+    "WorkbenchArtifact.HostingAndOps.RepoPlacement.noConfusion._cstage2",
+    "WorkbenchArtifact.HostingAndOps.RepoPlacement.noConfusion._rarg._cstage2",
+    "WorkbenchArtifact.HostingAndOps.RepoPlacement.ofNat._cstage1",
+    "WorkbenchArtifact.HostingAndOps.RepoPlacement.ofNat._cstage2",
+    "WorkbenchArtifact.HostingAndOps.RepoPlacement.toCtorIdx._cstage1",
+    "WorkbenchArtifact.HostingAndOps.RepoPlacement.toCtorIdx._cstage2",
+    "WorkbenchArtifact.HostingAndOps.RouteOf._cstage1",
+    "WorkbenchArtifact.HostingAndOps.RouteOf._cstage2",
+    "WorkbenchArtifact.HostingAndOps.admitHosting._closed_1._cstage2",
+    "WorkbenchArtifact.HostingAndOps.admitHosting._closed_2._cstage2",
+    "WorkbenchArtifact.HostingAndOps.admitHosting._cstage1",
+    "WorkbenchArtifact.HostingAndOps.admitHosting._cstage2",
+    "WorkbenchArtifact.HostingAndOps.admitHosting._lambda_1._cstage2",
+    "WorkbenchArtifact.HostingAndOps.defaultKernel._closed_1._cstage2",
+    "WorkbenchArtifact.HostingAndOps.defaultKernel._cstage1",
+    "WorkbenchArtifact.HostingAndOps.defaultKernel._cstage2",
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqDomainBusinessKey._cstage1",
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqDomainBusinessKey._cstage2",
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqHostedWorkbench._cstage1",
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqHostedWorkbench._cstage2",
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqHostingMode._cstage1",
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqHostingMode._cstage2",
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqItOpsEntry._cstage1",
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqItOpsEntry._cstage2",
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqItOpsLedger._cstage1",
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqItOpsLedger._cstage2",
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqOwnerBinding._cstage1",
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqOwnerBinding._cstage2",
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqRepoPlacement._cstage1",
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqRepoPlacement._cstage2",
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqSafetyKernel._cstage1",
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqSafetyKernel._cstage2",
+    "WorkbenchArtifact.HostingAndOps.instReprDomainBusinessKey._closed_1._cstage2",
+    "WorkbenchArtifact.HostingAndOps.instReprDomainBusinessKey._cstage1",
+    "WorkbenchArtifact.HostingAndOps.instReprDomainBusinessKey._cstage2",
+    "WorkbenchArtifact.HostingAndOps.instReprHostedWorkbench._closed_1._cstage2",
+    "WorkbenchArtifact.HostingAndOps.instReprHostedWorkbench._cstage1",
+    "WorkbenchArtifact.HostingAndOps.instReprHostedWorkbench._cstage2",
+    "WorkbenchArtifact.HostingAndOps.instReprHostingMode._closed_1._cstage2",
+    "WorkbenchArtifact.HostingAndOps.instReprHostingMode._cstage1",
+    "WorkbenchArtifact.HostingAndOps.instReprHostingMode._cstage2",
+    "WorkbenchArtifact.HostingAndOps.instReprItOpsEntry._closed_1._cstage2",
+    "WorkbenchArtifact.HostingAndOps.instReprItOpsEntry._cstage1",
+    "WorkbenchArtifact.HostingAndOps.instReprItOpsEntry._cstage2",
+    "WorkbenchArtifact.HostingAndOps.instReprItOpsLedger._closed_1._cstage2",
+    "WorkbenchArtifact.HostingAndOps.instReprItOpsLedger._cstage1",
+    "WorkbenchArtifact.HostingAndOps.instReprItOpsLedger._cstage2",
+    "WorkbenchArtifact.HostingAndOps.instReprOwnerBinding._closed_1._cstage2",
+    "WorkbenchArtifact.HostingAndOps.instReprOwnerBinding._cstage1",
+    "WorkbenchArtifact.HostingAndOps.instReprOwnerBinding._cstage2",
+    "WorkbenchArtifact.HostingAndOps.instReprRepoPlacement._closed_1._cstage2",
+    "WorkbenchArtifact.HostingAndOps.instReprRepoPlacement._cstage1",
+    "WorkbenchArtifact.HostingAndOps.instReprRepoPlacement._cstage2",
+    "WorkbenchArtifact.HostingAndOps.instReprSafetyKernel._closed_1._cstage2",
+    "WorkbenchArtifact.HostingAndOps.instReprSafetyKernel._cstage1",
+    "WorkbenchArtifact.HostingAndOps.instReprSafetyKernel._cstage2",
+    "WorkbenchArtifact.HostingAndOps.mkEmbedded._cstage1",
+    "WorkbenchArtifact.HostingAndOps.mkEmbedded._cstage2",
+    "WorkbenchArtifact.HostingAndOps.promote._cstage1",
+    "WorkbenchArtifact.HostingAndOps.promote._cstage2",
     "WorkbenchArtifact.Provisioning.deployAllowed._cstage1",
     "WorkbenchArtifact.Provisioning.deployAllowed._cstage2",
     "WorkbenchArtifact.Provisioning.deployAllowed._lambda_1._cstage2",
@@ -2206,6 +2313,8 @@
     "_private.Init.Data.Option.Basic.0.Option.decEqOption.«_@».Init.Data.Option.Basic._hyg.4._at._private.AgentWorkflow.Outbox.0.AgentWorkflow.Outbox.decEqRow.«_@».AgentWorkflow.Outbox._hyg.523._spec_1._cstage2",
     "_private.Init.Data.Option.Basic.0.Option.decEqOption.«_@».Init.Data.Option.Basic._hyg.4._at._private.Design.Disclosure.0.Design.Disclosure.decEqVisiblePage.«_@».Design.Disclosure._hyg.427._spec_1",
     "_private.Init.Data.Option.Basic.0.Option.decEqOption.«_@».Init.Data.Option.Basic._hyg.4._at._private.Design.Disclosure.0.Design.Disclosure.decEqVisiblePage.«_@».Design.Disclosure._hyg.427._spec_1._cstage2",
+    "_private.Init.Data.Option.Basic.0.Option.decEqOption.«_@».Init.Data.Option.Basic._hyg.4._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.841._spec_1",
+    "_private.Init.Data.Option.Basic.0.Option.decEqOption.«_@».Init.Data.Option.Basic._hyg.4._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.841._spec_1._cstage2",
     "_private.Init.Data.Option.Basic.0.Option.decEqOption.«_@».Init.Data.Option.Basic._hyg.4._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqProvisionState.«_@».WorkbenchArtifact.Provisioning._hyg.964._spec_1",
     "_private.Init.Data.Option.Basic.0.Option.decEqOption.«_@».Init.Data.Option.Basic._hyg.4._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqProvisionState.«_@».WorkbenchArtifact.Provisioning._hyg.964._spec_1._cstage2",
     "_private.Learning.Identifiability.0.Learning.Identifiability.reprStrategyModel.match_1.splitter.«_@».Learning.Identifiability._hyg.371._cstage1",
@@ -2446,6 +2555,144 @@
     "_private.WorkbenchArtifact.0.WorkbenchArtifact.reprLocator.«_@».WorkbenchArtifact._hyg.385._closed_5._cstage2",
     "_private.WorkbenchArtifact.0.WorkbenchArtifact.reprLocator.«_@».WorkbenchArtifact._hyg.385._cstage1",
     "_private.WorkbenchArtifact.0.WorkbenchArtifact.reprLocator.«_@».WorkbenchArtifact._hyg.385._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqDomainBusinessKey.match_1.«_@».WorkbenchArtifact.HostingAndOps._hyg.3171._cstage1",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqDomainBusinessKey.«_@».WorkbenchArtifact.HostingAndOps._hyg.3171._cstage1",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqDomainBusinessKey.«_@».WorkbenchArtifact.HostingAndOps._hyg.3171._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqHostedWorkbench.match_1.«_@».WorkbenchArtifact.HostingAndOps._hyg.841._cstage1",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.841._cstage1",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.841._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqItOpsEntry.match_1.«_@».WorkbenchArtifact.HostingAndOps._hyg.2009._cstage1",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqItOpsEntry.«_@».WorkbenchArtifact.HostingAndOps._hyg.2009._cstage1",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqItOpsEntry.«_@».WorkbenchArtifact.HostingAndOps._hyg.2009._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqItOpsLedger.match_1.«_@».WorkbenchArtifact.HostingAndOps._hyg.2717._cstage1",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2717._cstage1",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2717._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqOwnerBinding.match_1.«_@».WorkbenchArtifact.HostingAndOps._hyg.3436._cstage1",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqOwnerBinding.«_@».WorkbenchArtifact.HostingAndOps._hyg.3436._cstage1",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqOwnerBinding.«_@».WorkbenchArtifact.HostingAndOps._hyg.3436._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqSafetyKernel.match_1.«_@».WorkbenchArtifact.HostingAndOps._hyg.439._cstage1",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.439._cstage1",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.439._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprDomainBusinessKey.«_@».WorkbenchArtifact.HostingAndOps._hyg.3316._closed_1._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprDomainBusinessKey.«_@».WorkbenchArtifact.HostingAndOps._hyg.3316._closed_2._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprDomainBusinessKey.«_@».WorkbenchArtifact.HostingAndOps._hyg.3316._cstage1",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprDomainBusinessKey.«_@».WorkbenchArtifact.HostingAndOps._hyg.3316._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_1._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_10._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_11._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_12._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_13._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_14._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_15._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_16._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_17._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_18._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_19._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_2._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_20._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_21._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_22._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_23._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_24._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_25._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_26._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_27._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_28._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_29._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_3._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_30._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_31._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_4._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_5._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_6._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_7._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_8._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._closed_9._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._cstage1",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench.«_@».WorkbenchArtifact.HostingAndOps._hyg.1571._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostingMode.match_1.«_@».WorkbenchArtifact.HostingAndOps._hyg.138._cstage1",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostingMode.«_@».WorkbenchArtifact.HostingAndOps._hyg.138._closed_1._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostingMode.«_@».WorkbenchArtifact.HostingAndOps._hyg.138._closed_10._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostingMode.«_@».WorkbenchArtifact.HostingAndOps._hyg.138._closed_11._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostingMode.«_@».WorkbenchArtifact.HostingAndOps._hyg.138._closed_12._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostingMode.«_@».WorkbenchArtifact.HostingAndOps._hyg.138._closed_13._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostingMode.«_@».WorkbenchArtifact.HostingAndOps._hyg.138._closed_14._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostingMode.«_@».WorkbenchArtifact.HostingAndOps._hyg.138._closed_2._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostingMode.«_@».WorkbenchArtifact.HostingAndOps._hyg.138._closed_3._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostingMode.«_@».WorkbenchArtifact.HostingAndOps._hyg.138._closed_4._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostingMode.«_@».WorkbenchArtifact.HostingAndOps._hyg.138._closed_5._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostingMode.«_@».WorkbenchArtifact.HostingAndOps._hyg.138._closed_6._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostingMode.«_@».WorkbenchArtifact.HostingAndOps._hyg.138._closed_7._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostingMode.«_@».WorkbenchArtifact.HostingAndOps._hyg.138._closed_8._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostingMode.«_@».WorkbenchArtifact.HostingAndOps._hyg.138._closed_9._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostingMode.«_@».WorkbenchArtifact.HostingAndOps._hyg.138._cstage1",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostingMode.«_@».WorkbenchArtifact.HostingAndOps._hyg.138._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsEntry.«_@».WorkbenchArtifact.HostingAndOps._hyg.2526._closed_1._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsEntry.«_@».WorkbenchArtifact.HostingAndOps._hyg.2526._closed_2._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsEntry.«_@».WorkbenchArtifact.HostingAndOps._hyg.2526._closed_3._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsEntry.«_@».WorkbenchArtifact.HostingAndOps._hyg.2526._closed_4._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsEntry.«_@».WorkbenchArtifact.HostingAndOps._hyg.2526._closed_5._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsEntry.«_@».WorkbenchArtifact.HostingAndOps._hyg.2526._closed_6._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsEntry.«_@».WorkbenchArtifact.HostingAndOps._hyg.2526._closed_7._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsEntry.«_@».WorkbenchArtifact.HostingAndOps._hyg.2526._cstage1",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsEntry.«_@».WorkbenchArtifact.HostingAndOps._hyg.2526._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2807._closed_1._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2807._closed_2._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2807._closed_3._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2807._closed_4._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2807._cstage1",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2807._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprOwnerBinding.«_@».WorkbenchArtifact.HostingAndOps._hyg.3581._closed_1._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprOwnerBinding.«_@».WorkbenchArtifact.HostingAndOps._hyg.3581._closed_2._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprOwnerBinding.«_@».WorkbenchArtifact.HostingAndOps._hyg.3581._closed_3._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprOwnerBinding.«_@».WorkbenchArtifact.HostingAndOps._hyg.3581._cstage1",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprOwnerBinding.«_@».WorkbenchArtifact.HostingAndOps._hyg.3581._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprRepoPlacement.match_1.«_@».WorkbenchArtifact.HostingAndOps._hyg.327._cstage1",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprRepoPlacement.«_@».WorkbenchArtifact.HostingAndOps._hyg.327._closed_1._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprRepoPlacement.«_@».WorkbenchArtifact.HostingAndOps._hyg.327._closed_10._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprRepoPlacement.«_@».WorkbenchArtifact.HostingAndOps._hyg.327._closed_11._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprRepoPlacement.«_@».WorkbenchArtifact.HostingAndOps._hyg.327._closed_12._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprRepoPlacement.«_@».WorkbenchArtifact.HostingAndOps._hyg.327._closed_2._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprRepoPlacement.«_@».WorkbenchArtifact.HostingAndOps._hyg.327._closed_3._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprRepoPlacement.«_@».WorkbenchArtifact.HostingAndOps._hyg.327._closed_4._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprRepoPlacement.«_@».WorkbenchArtifact.HostingAndOps._hyg.327._closed_5._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprRepoPlacement.«_@».WorkbenchArtifact.HostingAndOps._hyg.327._closed_6._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprRepoPlacement.«_@».WorkbenchArtifact.HostingAndOps._hyg.327._closed_7._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprRepoPlacement.«_@».WorkbenchArtifact.HostingAndOps._hyg.327._closed_8._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprRepoPlacement.«_@».WorkbenchArtifact.HostingAndOps._hyg.327._closed_9._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprRepoPlacement.«_@».WorkbenchArtifact.HostingAndOps._hyg.327._cstage1",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprRepoPlacement.«_@».WorkbenchArtifact.HostingAndOps._hyg.327._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_1._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_10._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_11._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_12._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_13._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_14._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_15._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_16._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_17._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_18._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_19._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_2._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_20._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_21._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_22._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_23._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_24._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_25._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_26._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_27._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_28._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_29._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_3._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_4._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_5._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_6._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_7._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_8._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._closed_9._cstage2",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._cstage1",
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel.«_@».WorkbenchArtifact.HostingAndOps._hyg.641._cstage2",
     "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqCommit.match_1.«_@».WorkbenchArtifact.Provisioning._hyg.3234._cstage1",
     "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqCommit.«_@».WorkbenchArtifact.Provisioning._hyg.3234._cstage1",
     "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqCommit.«_@».WorkbenchArtifact.Provisioning._hyg.3234._cstage2",
@@ -2605,6 +2852,8 @@
     "main._cstage2",
     "repr._at._private.Life.Commitments.0.Life.Commitments.reprState.«_@».Life.Commitments._hyg.460._spec_2",
     "repr._at._private.Life.Commitments.0.Life.Commitments.reprState.«_@».Life.Commitments._hyg.460._spec_2._cstage2",
+    "repr._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2807._spec_2",
+    "repr._at._private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsLedger.«_@».WorkbenchArtifact.HostingAndOps._hyg.2807._spec_2._cstage2",
     "repr._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDomainSpec.«_@».WorkbenchArtifact.Provisioning._hyg.551._spec_2",
     "repr._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprDomainSpec.«_@».WorkbenchArtifact.Provisioning._hyg.551._spec_2._cstage2",
     "repr._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_2",
@@ -2656,7 +2905,7 @@
     "workbench": {
       "library": "WorkbenchArtifact",
       "directory": "domains/workbench/lean",
-      "theorems_audited": 34
+      "theorems_audited": 53
     }
   },
   "theorem_axioms": {
@@ -3052,6 +3301,59 @@
       "propext"
     ],
     "Video.Temporal.square_time_increases_on_nonnegative": [
+      "Quot.sound",
+      "propext"
+    ],
+    "WorkbenchArtifact.HostingAndOps.ce_core_port_standalone_rejected": [
+      "Quot.sound",
+      "propext"
+    ],
+    "WorkbenchArtifact.HostingAndOps.ce_duplicate_ledger_entries_violate_uniqueness": [
+      "propext"
+    ],
+    "WorkbenchArtifact.HostingAndOps.ce_promotion_on_core_port_refused": [
+      "Quot.sound",
+      "propext"
+    ],
+    "WorkbenchArtifact.HostingAndOps.ce_promotion_on_occupied_port_refused": [
+      "Quot.sound",
+      "propext"
+    ],
+    "WorkbenchArtifact.HostingAndOps.ce_promotion_unapproved_refused": [
+      "Quot.sound",
+      "propext"
+    ],
+    "WorkbenchArtifact.HostingAndOps.ce_second_owner_breaks_binding": [],
+    "WorkbenchArtifact.HostingAndOps.ce_shared_business_key_collision": [],
+    "WorkbenchArtifact.HostingAndOps.ce_standalone_without_port_rejected": [
+      "Quot.sound",
+      "propext"
+    ],
+    "WorkbenchArtifact.HostingAndOps.ce_unapproved_standalone_rejected": [
+      "Quot.sound",
+      "propext"
+    ],
+    "WorkbenchArtifact.HostingAndOps.ce_unmerged_commit_breaks_registry": [],
+    "WorkbenchArtifact.HostingAndOps.default_kernel_is_sound": [],
+    "WorkbenchArtifact.HostingAndOps.hosting_promotion_preserves_kernel": [
+      "Quot.sound",
+      "propext"
+    ],
+    "WorkbenchArtifact.HostingAndOps.it_registry_complete": [
+      "Quot.sound",
+      "propext"
+    ],
+    "WorkbenchArtifact.HostingAndOps.mkEmbedded_allocates_no_port": [],
+    "WorkbenchArtifact.HostingAndOps.mkEmbedded_is_embedded": [],
+    "WorkbenchArtifact.HostingAndOps.registration_preserves_single_owner": [
+      "propext"
+    ],
+    "WorkbenchArtifact.HostingAndOps.route_and_subdir_injective": [],
+    "WorkbenchArtifact.HostingAndOps.standalone_requires_ledger_and_disjoint_port": [
+      "Quot.sound",
+      "propext"
+    ],
+    "WorkbenchArtifact.HostingAndOps.zero_rogue_process": [
       "Quot.sound",
       "propext"
     ],
@@ -13921,6 +14223,1067 @@
       "kind": "definition",
       "axioms": []
     },
+    "WorkbenchArtifact.HostingAndOps.AgentId": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.BusinessKey": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.CommitId": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ControlPlaneBytesHardCap": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.CorePorts": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.Digest": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.DirectoryOf": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.DomainBusinessKey": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.DomainBusinessKey._sizeOf_1": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.DomainBusinessKey._sizeOf_inst": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.DomainBusinessKey.businessKey": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.DomainBusinessKey.casesOn": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.DomainBusinessKey.domainId": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.DomainBusinessKey.mk": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.DomainBusinessKey.mk._flat_ctor": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.DomainBusinessKey.mk.inj": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.DomainBusinessKey.mk.injEq": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.HostingAndOps.DomainBusinessKey.mk.sizeOf_spec": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.DomainBusinessKey.noConfusion": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.DomainBusinessKey.noConfusionType": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.DomainBusinessKey.rec": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.DomainBusinessKey.recOn": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.DomainId": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostedWorkbench": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostedWorkbench._sizeOf_1": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostedWorkbench._sizeOf_inst": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostedWorkbench.allocatedPort": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostedWorkbench.businessKey": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostedWorkbench.casesOn": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostedWorkbench.domainId": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostedWorkbench.domainOwnerAgentId": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostedWorkbench.gitCommit": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostedWorkbench.gitOnMain": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostedWorkbench.kernel": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostedWorkbench.mk": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostedWorkbench.mk._flat_ctor": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostedWorkbench.mk.inj": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostedWorkbench.mk.injEq": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.HostingAndOps.HostedWorkbench.mk.sizeOf_spec": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostedWorkbench.mode": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostedWorkbench.noConfusion": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostedWorkbench.noConfusionType": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostedWorkbench.placement": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostedWorkbench.rec": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostedWorkbench.recOn": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostedWorkbench.specDigest": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostedWorkbench.workbenchId": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostingMode": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostingMode._sizeOf_1": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostingMode._sizeOf_inst": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostingMode.casesOn": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostingMode.embeddedRoute": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostingMode.embeddedRoute.sizeOf_spec": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostingMode.noConfusion": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostingMode.noConfusionType": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostingMode.ofNat": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostingMode.ofNat_toCtorIdx": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostingMode.rec": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostingMode.recOn": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostingMode.standaloneService": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostingMode.standaloneService.sizeOf_spec": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.HostingMode.toCtorIdx": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsEntry": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsEntry._sizeOf_1": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsEntry._sizeOf_inst": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsEntry.allocatedPort": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsEntry.casesOn": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsEntry.domainId": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsEntry.entryId": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsEntry.gitCommit": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsEntry.gitOnMain": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsEntry.itApproved": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsEntry.mk": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsEntry.mk._flat_ctor": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsEntry.mk.inj": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsEntry.mk.injEq": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsEntry.mk.sizeOf_spec": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsEntry.noConfusion": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsEntry.noConfusionType": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsEntry.rec": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsEntry.recOn": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsEntry.specDigest": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsEntry.workbenchId": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsLedger": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsLedger._sizeOf_1": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsLedger._sizeOf_inst": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsLedger.casesOn": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsLedger.entries": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsLedger.mk": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsLedger.mk._flat_ctor": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsLedger.mk.inj": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsLedger.mk.injEq": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsLedger.mk.sizeOf_spec": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsLedger.noConfusion": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsLedger.noConfusionType": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsLedger.rec": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ItOpsLedger.recOn": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.LedgerComplete": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.NewPortsOf": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.NewPortsOf.eq_1": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.NewPortsOf.match_1": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.OwnerBinding": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.OwnerBinding._sizeOf_1": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.OwnerBinding._sizeOf_inst": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.OwnerBinding.casesOn": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.OwnerBinding.domainId": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.OwnerBinding.mk": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.OwnerBinding.mk._flat_ctor": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.OwnerBinding.mk.inj": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.OwnerBinding.mk.injEq": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.HostingAndOps.OwnerBinding.mk.sizeOf_spec": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.OwnerBinding.noConfusion": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.OwnerBinding.noConfusionType": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.OwnerBinding.ownerAgentId": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.OwnerBinding.rec": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.OwnerBinding.recOn": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.Port": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.RepoPlacement": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.RepoPlacement._sizeOf_1": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.RepoPlacement._sizeOf_inst": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.RepoPlacement.baseSubdir": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.RepoPlacement.baseSubdir.sizeOf_spec": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.RepoPlacement.casesOn": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.RepoPlacement.externalRepo": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.RepoPlacement.externalRepo.sizeOf_spec": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.RepoPlacement.noConfusion": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.RepoPlacement.noConfusionType": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.RepoPlacement.ofNat": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.RepoPlacement.ofNat_toCtorIdx": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.RepoPlacement.rec": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.RepoPlacement.recOn": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.RepoPlacement.toCtorIdx": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.RouteOf": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.RunningIdsUnique": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.SafetyKernel": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.SafetyKernel._sizeOf_1": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.SafetyKernel._sizeOf_inst": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.SafetyKernel.casesOn": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.SafetyKernel.controlPlaneMaxBytes": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.SafetyKernel.failClosed": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.SafetyKernel.mk": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.SafetyKernel.mk._flat_ctor": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.SafetyKernel.mk.inj": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.SafetyKernel.mk.injEq": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.HostingAndOps.SafetyKernel.mk.sizeOf_spec": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.SafetyKernel.noConfusion": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.SafetyKernel.noConfusionType": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.SafetyKernel.rec": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.SafetyKernel.recOn": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.SafetyKernel.referenceOnlyExchange": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.SingleDomainOwner": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.SoundKernel": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.UniqueBusinessKeys": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.WorkbenchId": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.admitHosting": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.HostingAndOps.admitHosting.eq_1": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.HostingAndOps.ce_core_port_standalone_rejected": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.HostingAndOps.ce_duplicate_ledger_entries_violate_uniqueness": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.HostingAndOps.ce_promotion_on_core_port_refused": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.HostingAndOps.ce_promotion_on_occupied_port_refused": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.HostingAndOps.ce_promotion_unapproved_refused": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.HostingAndOps.ce_second_owner_breaks_binding": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ce_shared_business_key_collision": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.ce_standalone_without_port_rejected": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.HostingAndOps.ce_unapproved_standalone_rejected": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.HostingAndOps.ce_unmerged_commit_breaks_registry": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.defaultKernel": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.default_kernel_is_sound": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.hosting_promotion_preserves_kernel": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqDomainBusinessKey": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqHostedWorkbench": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqHostingMode": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqHostingMode._proof_1": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqHostingMode._proof_2": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqItOpsEntry": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqItOpsLedger": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqOwnerBinding": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqRepoPlacement": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqRepoPlacement._proof_3": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqRepoPlacement._proof_4": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.instDecidableEqSafetyKernel": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.instReprDomainBusinessKey": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.instReprHostedWorkbench": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.instReprHostingMode": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.instReprItOpsEntry": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.instReprItOpsLedger": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.instReprOwnerBinding": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.instReprRepoPlacement": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.instReprSafetyKernel": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.it_registry_complete": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.HostingAndOps.it_registry_complete._proof_38": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.HostingAndOps.mkEmbedded": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.mkEmbedded_allocates_no_port": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.mkEmbedded_is_embedded": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.promote": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.HostingAndOps.promote.eq_1": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.HostingAndOps.registration_preserves_single_owner": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.HostingAndOps.route_and_subdir_injective": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.HostingAndOps.standalone_requires_ledger_and_disjoint_port": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.HostingAndOps.zero_rogue_process": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "WorkbenchArtifact.Locator": {
       "module": "WorkbenchArtifact",
       "kind": "inductive",
@@ -18430,6 +19793,281 @@
       "axioms": [
         "propext"
       ]
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqDomainBusinessKey._@.WorkbenchArtifact.HostingAndOps._hyg.3171": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqDomainBusinessKey._proof_32._@.WorkbenchArtifact.HostingAndOps._hyg.3171": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqDomainBusinessKey._proof_33._@.WorkbenchArtifact.HostingAndOps._hyg.3171": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqDomainBusinessKey._proof_34._@.WorkbenchArtifact.HostingAndOps._hyg.3171": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqDomainBusinessKey.match_1._@.WorkbenchArtifact.HostingAndOps._hyg.3171": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqHostedWorkbench._@.WorkbenchArtifact.HostingAndOps._hyg.841": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqHostedWorkbench._proof_10._@.WorkbenchArtifact.HostingAndOps._hyg.841": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqHostedWorkbench._proof_11._@.WorkbenchArtifact.HostingAndOps._hyg.841": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqHostedWorkbench._proof_12._@.WorkbenchArtifact.HostingAndOps._hyg.841": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqHostedWorkbench._proof_13._@.WorkbenchArtifact.HostingAndOps._hyg.841": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqHostedWorkbench._proof_14._@.WorkbenchArtifact.HostingAndOps._hyg.841": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqHostedWorkbench._proof_15._@.WorkbenchArtifact.HostingAndOps._hyg.841": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqHostedWorkbench._proof_16._@.WorkbenchArtifact.HostingAndOps._hyg.841": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqHostedWorkbench._proof_17._@.WorkbenchArtifact.HostingAndOps._hyg.841": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqHostedWorkbench._proof_18._@.WorkbenchArtifact.HostingAndOps._hyg.841": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqHostedWorkbench._proof_19._@.WorkbenchArtifact.HostingAndOps._hyg.841": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqHostedWorkbench._proof_20._@.WorkbenchArtifact.HostingAndOps._hyg.841": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqHostedWorkbench._proof_9._@.WorkbenchArtifact.HostingAndOps._hyg.841": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqHostedWorkbench.match_1._@.WorkbenchArtifact.HostingAndOps._hyg.841": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqItOpsEntry._@.WorkbenchArtifact.HostingAndOps._hyg.2009": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqItOpsEntry._proof_21._@.WorkbenchArtifact.HostingAndOps._hyg.2009": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqItOpsEntry._proof_22._@.WorkbenchArtifact.HostingAndOps._hyg.2009": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqItOpsEntry._proof_23._@.WorkbenchArtifact.HostingAndOps._hyg.2009": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqItOpsEntry._proof_24._@.WorkbenchArtifact.HostingAndOps._hyg.2009": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqItOpsEntry._proof_25._@.WorkbenchArtifact.HostingAndOps._hyg.2009": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqItOpsEntry._proof_26._@.WorkbenchArtifact.HostingAndOps._hyg.2009": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqItOpsEntry._proof_27._@.WorkbenchArtifact.HostingAndOps._hyg.2009": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqItOpsEntry._proof_28._@.WorkbenchArtifact.HostingAndOps._hyg.2009": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqItOpsEntry._proof_29._@.WorkbenchArtifact.HostingAndOps._hyg.2009": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqItOpsEntry.match_1._@.WorkbenchArtifact.HostingAndOps._hyg.2009": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqItOpsLedger._@.WorkbenchArtifact.HostingAndOps._hyg.2717": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqItOpsLedger._proof_30._@.WorkbenchArtifact.HostingAndOps._hyg.2717": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqItOpsLedger._proof_31._@.WorkbenchArtifact.HostingAndOps._hyg.2717": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqItOpsLedger.match_1._@.WorkbenchArtifact.HostingAndOps._hyg.2717": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqOwnerBinding._@.WorkbenchArtifact.HostingAndOps._hyg.3436": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqOwnerBinding._proof_35._@.WorkbenchArtifact.HostingAndOps._hyg.3436": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqOwnerBinding._proof_36._@.WorkbenchArtifact.HostingAndOps._hyg.3436": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqOwnerBinding._proof_37._@.WorkbenchArtifact.HostingAndOps._hyg.3436": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqOwnerBinding.match_1._@.WorkbenchArtifact.HostingAndOps._hyg.3436": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqSafetyKernel._@.WorkbenchArtifact.HostingAndOps._hyg.439": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqSafetyKernel._proof_5._@.WorkbenchArtifact.HostingAndOps._hyg.439": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqSafetyKernel._proof_6._@.WorkbenchArtifact.HostingAndOps._hyg.439": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqSafetyKernel._proof_7._@.WorkbenchArtifact.HostingAndOps._hyg.439": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqSafetyKernel._proof_8._@.WorkbenchArtifact.HostingAndOps._hyg.439": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqSafetyKernel.match_1._@.WorkbenchArtifact.HostingAndOps._hyg.439": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprDomainBusinessKey._@.WorkbenchArtifact.HostingAndOps._hyg.3316": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostedWorkbench._@.WorkbenchArtifact.HostingAndOps._hyg.1571": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostingMode._@.WorkbenchArtifact.HostingAndOps._hyg.138": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprHostingMode.match_1._@.WorkbenchArtifact.HostingAndOps._hyg.138": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsEntry._@.WorkbenchArtifact.HostingAndOps._hyg.2526": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprItOpsLedger._@.WorkbenchArtifact.HostingAndOps._hyg.2807": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprOwnerBinding._@.WorkbenchArtifact.HostingAndOps._hyg.3581": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprRepoPlacement._@.WorkbenchArtifact.HostingAndOps._hyg.327": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprRepoPlacement.match_1._@.WorkbenchArtifact.HostingAndOps._hyg.327": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.reprSafetyKernel._@.WorkbenchArtifact.HostingAndOps._hyg.641": {
+      "module": "WorkbenchArtifact.HostingAndOps",
+      "kind": "definition",
+      "axioms": []
     },
     "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.decEqCommit._@.WorkbenchArtifact.Provisioning._hyg.3234": {
       "module": "WorkbenchArtifact.Provisioning",

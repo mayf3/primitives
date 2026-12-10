@@ -90,7 +90,8 @@
       "directory": "domains/workbench/lean",
       "modules": [
         "WorkbenchArtifact",
-        "WorkbenchArtifact.Provisioning"
+        "WorkbenchArtifact.Provisioning",
+        "WorkbenchArtifact.HostingAndOps"
       ]
     }
   ]

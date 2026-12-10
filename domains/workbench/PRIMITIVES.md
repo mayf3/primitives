@@ -78,3 +78,21 @@
 
 **边界**：这是纯模型切片，不证明任何真实实现的精化（R3）；运行语义、并发与存储故障不在模型内。
 
+<a id="hosting-and-it-operations"></a>
+
+## Hosting and IT Operations
+
+**问题**：业务工作台以何种托管形态上线，才能既不产生绕过治理的流氓进程/端口，又能在升级托管形态时不丢失身份与安全内核，并让 IT 控制面始终掌握全部运行态资产？
+
+**定义**（Lean 模型在 `lean/WorkbenchArtifact/HostingAndOps.lean`，namespace `WorkbenchArtifact.HostingAndOps`）：
+
+1. 托管形态二分：`embeddedRoute`（挂在基座仓 `projects/{businessKey}` 子目录 + `/w/{businessKey}` 路由，零新进程零新端口）与 `standaloneService`（独立服务，仅当 IT 账本存在审批记录且端口与受保护 `CorePorts` 及既有服务端口互斥时才可准入）。
+2. 路由与目录单射：businessKey 全域唯一时，`projects/{businessKey}` 目录与 `/w/{businessKey}` 路由在登记表上严格单射；单域主绑定（一个 domain 只有一个 owner agent）在登记新域时保持不变。
+3. IT 账本完备：登记纪律 = 条目指向真实运行态工作台（specDigest/gitCommit 匹配且 commit 已合入 main）+ 每个运行态工作台恰有一条账本记录 + 运行态身份唯一；由此任一运行态工作台必有唯一匹配记录且绑定真值。
+4. 托管升级守恒：`embeddedRoute + baseSubdir` 升级为 `standaloneService + externalRepo` 时，`workbenchId`、`domainId`、`domainOwnerAgentId` 与安全内核（引用模式交换、控制面字节上界 ≤4096、Fail-Closed）逐字段守恒；升级在受保护端口、被占用端口或无账本审批时被拒。
+
+**前提**：端口/摘要/提交均为 Nat 抽象占位；账本纪律以有限列表谓词建模；运行态身份唯一由上游幂等派生器（`Provisioning Contract`）保证；授权来自可信身份边界。
+
+**反例**：core 端口上的 standalone 被拒；无账本审批被拒；未分配端口的 standalone 被拒；两域共享 businessKey 碰撞；同域第二 owner 破坏绑定；账本重复条目破坏唯一性；未合入 main 的提交破坏真值绑定；三类端口/审批不合规的升级被拒。反例保留在模型中作为边界证据。
+
+**边界**：纯模型切片，不证明任何具体部署、调度器或反向代理实现（R3 未主张）；运行语义、并发与存储故障不在模型内。
