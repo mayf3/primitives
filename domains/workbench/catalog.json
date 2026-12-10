@@ -90,6 +90,28 @@
         "Lean"
       ],
       "path": "PRIMITIVES.md#provisioning-contract"
+    },
+    {
+      "id": "workbench.hosting-ops",
+      "title": "托管与 IT 运维契约",
+      "kind": "contract",
+      "status": "candidate",
+      "summary": "embeddedRoute 零新进程零新端口；standaloneService 仅在 IT 账本审批且端口与 CorePorts 及既有服务端口互斥时合法；businessKey 全域唯一使 projects/{businessKey} 目录与 /w/{businessKey} 路由单射；运行态工作台在 ItOpsLedger 中唯一登记且绑定已合入 main 的 specDigest/gitCommit；托管升级（embedded→standalone、baseSubdir→externalRepo）严格守恒身份与安全内核。",
+      "tags": [
+        "hosting",
+        "embeddedRoute",
+        "standaloneService",
+        "ItOpsLedger",
+        "CorePorts",
+        "端口互斥",
+        "路由单射",
+        "账本完备",
+        "托管升级",
+        "内核守恒",
+        "工作台",
+        "Lean"
+      ],
+      "path": "PRIMITIVES.md#hosting-and-it-operations"
     }
   ]
 }
