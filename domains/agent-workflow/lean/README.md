@@ -112,6 +112,46 @@ lake env lean --run domains/agent-workflow/lean/AgentWorkflow/ExecutionRecoveryD
 
 全仓注册定理 368（AgentWorkflow 253）；官方验证入口 `python3 tools/verify_lean.py`（全选择）审计通过并重建 `lean-verification.json`（`--check-receipt` 为 RECEIPT_CURRENT），`sorryAx`/`admit`/`unsafe` 零使用。`lake build` 全绿（warningAsError）。
 
+## M5-01B 分布式边界与差分向量（2026-12-12）
+
+保留 8e608dc6 的原始谓词、反例和 M5Oracle，补充更强的候选条件。每组都能从旧模型或具体轨迹观察到失败。新性质只有在消费方实现下述前提时才能用于业务判断。
+
+| 模块与定理 | 排除的错误及可验证边界 |
+|---|---|
+| M5Classification、M5Boundary 的 `safe_does_not_imply_fresh_or_verified`、`disclosure_bound`、`managed_commit` | 原 SystemSafe 可达过期见证、内外 epoch 不一致、空观察。披露要绑定独立的现行授权与接收者、用途、内容，采用半开有效期。新升级按出生 cohort 在提交点复核，旧案的合法查看和取消单独判断。T7 输入使用模型内分类，未证明真实证据来源或锁序。 |
+| M5Fairness 的 `duplicate_cursor_starves`、`unique_cursor_position`、`rank_bound` | 完整身份唯一时游标能定位目标。持续重排仍可能饿死任务。持久 FIFO 每次已提交服务检查一个队首，新到和可重试项排尾，原位置 p 在第 p+1 次机会被检查。暂停不计机会，未证明墙钟时限或业务成功。 |
+| M5Ledger 的 `historical_shadow`、`one_winner`、`rotate_exact`、`no_legacy_after_seal` | 历史首行会把代次 7 降到 2、额度 1 恢复到 9。按活跃行接替，要求匹配当前代次、无预留、已封口，代次加一并继承额度。根级 CAS 使旧 revision 失效。cut 要求 paused 且无 hold，封口后不能恢复旧模式。仍需真实写端隔离与排空证明。 |
+| M5Remote 的 `receipt_implies_one_effect`、`timeout_cannot_decide` | 独立可信快照绑定仓库、PR、基线、head、策略、检查与摘要。宿主执行点原子比较与唯一操作身份是前提。效果和回执分开保存。远端需支持按原意图复查，超时本身不能授权重试。 |
+| M5Protocol 的 `reserved_trace_bound`、`wrong_intent_cannot_settle` | 同一根、单个已预留意图、任意有限交错下，起始已结算量 b 加该意图远端效果 E ≤ 当前已结算量 S 加未决预留 H ≤ 根上限 B。丢 ACK、暂停与崩溃不能释放预留。多根并发、真实 PG 隔离和跨服务切版需要另外验证。 |
+
+`AgentWorkflow.M5DistributedOracle.emit` 输出以制表符分隔的场景名、字段名和值。构建后可用以下命令导出。
+
+```sh
+lake build AgentWorkflow
+lake env lean --stdin <<'LEAN'
+import AgentWorkflow.M5DistributedOracle
+#eval AgentWorkflow.M5DistributedOracle.emit
+LEAN
+```
+
+五组 Cases 共 92 例，包含 288 个预期输出和 154 个升级夹具输入。比较时先核对双侧场景集合与字段集合，拒绝重复键、缺项和输入漂移，再逐字段比对。GateCases 的问题数、关联期限、事件、版本及重放是给定隔离夹具的可观察约定。DeliveryCases 的双仓故障由独立效果轨迹给出。向量一致只验证预言机移植。研究版本的真实实现仍有 47 例与预期不同。
+
+来源为 mayf3/svc-workflow 本地研究提交 `6bcea61a897ab285cc191bea66b9ed061a8819e1` 的五模块与其 T7 依赖，以及后继 `8fd05924f335bf86985581ad42462cc2c7b72c6c` 的 differential 目录。原始输入摘要如下。移植调整本域命名空间和导入，统一使用仓库公理审计，新增游标、预算、封口、两仓交付与出生分群的检查。研究分支未取得产品实施或生产操作授权。
+
+| 原始路径 | SHA-256 |
+|---|---|
+| `formal/handoff/T7ClassificationComposition.lean` | `cee5fd12feb3664591009fb4f120a6287b54c2ac0823e0252958670f9ff20438` |
+| `formal/m5distributed/M5Boundary.lean` | `878c3c570fa4468b38c5661a71785265742a3cfc992fabb96ade968e2f9c0703` |
+| `formal/m5distributed/M5Fairness.lean` | `ffc37774f9f34c526e592db0bf7e4f97ee5ec2baf3e0c29ba7fbb845f9ff659f` |
+| `formal/m5distributed/M5Ledger.lean` | `7c8ff0345ee3db5dfbcd7c6112106863f8ddc59cf093032f7b42ad7d2f42cb61` |
+| `formal/m5distributed/M5Protocol.lean` | `584fa8b030f1eca560b1f87a28127e0868aa440ea21c5a19c07eec681f6354e5` |
+| `formal/m5distributed/M5Remote.lean` | `b1fc6d62bbde3fe307690f2d048411cb54ce2c5c5c76eedb177833f9f388fa15` |
+| `formal/m5distributed/differential/CoreCases.lean` | `65fab76a36b4a9ef1d9fbf80dbb38cead306a01eaf5dc9557eae7b91a0c50acb` |
+| `formal/m5distributed/differential/DeliveryCases.lean` | `440d4504f0d4171fbf7b79a18fddb5ef4b4aa89f0735038905047404f0aa893b` |
+| `formal/m5distributed/differential/GateCases.lean` | `345a9d09eadd3810d624b086ea6bbfabd1038dfa3a5144e1fbe424f40091d019` |
+| `formal/m5distributed/differential/LedgerCases.lean` | `8310af64b19f7d811de33ea587d649452ef7fcc53dababbf111cc440827eae74` |
+| `formal/m5distributed/differential/SensorCases.lean` | `92acefb3dc7bbc700122d165c86adfa841fe59d917d2a71b63627440310bfb39` |
+
 ## 公理与可信边界
 
 本地证明没有 `sorry`、`admit`、自定义 `axiom` 或 `native_decide`。允许的传递公理仅为 Lean 标准的 `propext`、`Classical.choice`、`Quot.sound`；无依赖的定理在回执中记为 `[]`。审计覆盖所有本地 `theorem` 声明，其引用的定义和证书会被传递检查。

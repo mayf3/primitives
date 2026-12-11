@@ -36,7 +36,19 @@
         "AgentWorkflow.WpbB3FairReconcile",
         "AgentWorkflow.M5Dedup",
         "AgentWorkflow.M5SystemSafe",
-        "AgentWorkflow.M5Oracle"
+        "AgentWorkflow.M5Oracle",
+        "AgentWorkflow.M5Classification",
+        "AgentWorkflow.M5Boundary",
+        "AgentWorkflow.M5Fairness",
+        "AgentWorkflow.M5Ledger",
+        "AgentWorkflow.M5Remote",
+        "AgentWorkflow.M5Protocol",
+        "AgentWorkflow.M5CoreCases",
+        "AgentWorkflow.M5DeliveryCases",
+        "AgentWorkflow.M5GateCases",
+        "AgentWorkflow.M5LedgerCases",
+        "AgentWorkflow.M5SensorCases",
+        "AgentWorkflow.M5DistributedOracle"
       ]
     },
     {

@@ -16,3 +16,15 @@ import AgentWorkflow.WpbB3FairReconcile
 import AgentWorkflow.M5Dedup
 import AgentWorkflow.M5SystemSafe
 import AgentWorkflow.M5Oracle
+import AgentWorkflow.M5Classification
+import AgentWorkflow.M5Boundary
+import AgentWorkflow.M5Fairness
+import AgentWorkflow.M5Ledger
+import AgentWorkflow.M5Remote
+import AgentWorkflow.M5Protocol
+import AgentWorkflow.M5CoreCases
+import AgentWorkflow.M5DeliveryCases
+import AgentWorkflow.M5GateCases
+import AgentWorkflow.M5LedgerCases
+import AgentWorkflow.M5SensorCases
+import AgentWorkflow.M5DistributedOracle
