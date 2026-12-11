@@ -28,7 +28,15 @@
         "AgentWorkflow.OriginalObligation",
         "AgentWorkflow.GovernanceRecovery",
         "AgentWorkflow.GovernanceTakeover",
-        "AgentWorkflow.ReflexiveAutonomy"
+        "AgentWorkflow.ReflexiveAutonomy",
+        "AgentWorkflow.M5Evidence",
+        "AgentWorkflow.M5Delegation",
+        "AgentWorkflow.DecisionEligibility",
+        "AgentWorkflow.M5AnchoredDelivery",
+        "AgentWorkflow.WpbB3FairReconcile",
+        "AgentWorkflow.M5Dedup",
+        "AgentWorkflow.M5SystemSafe",
+        "AgentWorkflow.M5Oracle"
       ]
     },
     {

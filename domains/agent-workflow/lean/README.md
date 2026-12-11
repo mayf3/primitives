@@ -97,6 +97,21 @@ lake env lean --run domains/agent-workflow/lean/AgentWorkflow/ExecutionRecoveryD
 
 这修复的是返回合同过弱的问题，不是 Lean 推导错误。具体轨迹提升原本还独立要求 `realizesFinish` 与 `realizesObservation`，因此旧模型也不能把该非法首次返回当作有效边界来证明实际成功。真实程序与协议之间的精化义务仍然保留。
 
+## M5 规格切片（2026-12-11，GOAL-M5-01；独立审计修补后）
+
+本切片在 c3311d5 基线上按复用优先增量补建（Reuse-vs-New 映射见 PR #40 描述）。首轮独立审计后按五项红线修补：
+
+- `M5Evidence`（5 定理）：Binding、五值 Observation（`confirmedAbsent ≠ unavailable`）、未授权报告不可晋级；新增 `Binding.ofOriginal` 与保持定理，root/instance/visit 显式映射 `OriginalObligation.Original/Visit` 身份。
+- `M5Delegation`（15）：`Allowed` 能力包含（非参与者全局审计员可读、外部者拒绝）；受限只读投影；`Verdict` 显式区分 `positivePass`/`negativePass`；`GateState` 同时携带协助单列表与计数（负向通过保持列表与计数双零增量，fail 追加一条）；未授权读经 `ReflexiveAutonomy.InvestigationVerdict.authOrObsBoundary` 归类。
+- `DecisionEligibility`（17）：结构化 `EscalationWitness`（question/options/consequences/evidence/resumeCondition 摘要 + expiresAt + HumanReason），`WellFormed` 由全部要素判定；`NeedsHuman` 为 reason×自动恢复×既有授权的结构化判定（技术故障与既有授权必为 false，`technical_fault_does_not_imply_human_decision`、`prior_authorization_reused`）；依赖类型 `HumanTransition`；`StallKind` 映射 ReflexiveAutonomy verdict/route。
+- `M5AnchoredDelivery`（14）：祖先来自独立权威图 `DeliveryAuthority.ancestor`（证据自报链不可信，`ce_forged_chain_rejected`），允许合法分叉（`fork_heads_both_advance`）、拦截未推送本地头（`unpushed_local_commit_cannot_advance`）；`gateAdmits` 仍为集合包含而非版本号；merged ≠ deployed。
+- `WpbB3FairReconcile`（37）：`scanBudget`/`createBudget`/`rootRepairBudget` 三预算显式分离及各自不变量（`scan_respects_scan_cap`、`repair_budget_preserved`、`scan_does_not_consume_repair_budget`）；`scan` 接收 cursor 并调用 `rotateFrom` 后继环扫（`cursor_persists`）；`nextCycle` 由真实 `scan` 构成，`finite_backlog_bounded_admission`（U_⌈U0/B⌉=0）与 `fair_rotation_reaches_zero_backlog` 建立在 `nextCycle` 迭代上；固定队首饿死、无服务机会两类反例。
+- `M5Dedup`（27）：键/代际/版本分离；major 相等而非数字大小；supersede 保留 rootBudget；`Registry` 改为可表达违规的列表并在 `UniqueActive` 下由 admit/replace/supersede 保持（`ce_dup_active_not_safe` 反例）；丢 ACK 只建一次；分域权威事实不被不可信记忆覆盖。
+- `M5SystemSafe`（18）：6 项合取（第 5 项为可违反的 `UniqueActive`），`Init` 与全部受控单步保持；4 条正例可达；9 类系统级反例与正例；预算违规与重复 active 两类非空洞反例。
+- `M5Oracle`（4）：固定 13 条回归向量（`AgentWorkflow/m5-oracle-vectors.json`）+ `vectorsFor` 批量入口 + 行协议 `oracleLine`/`oracleStdin`（`|` 分隔，每行一个场景）；M5-B 向量直接消费 `humanWaitCardFor`（`humanCardAdmissible_iff`）。
+
+全仓注册定理 368（AgentWorkflow 253）；官方验证入口 `python3 tools/verify_lean.py`（全选择）审计通过并重建 `lean-verification.json`（`--check-receipt` 为 RECEIPT_CURRENT），`sorryAx`/`admit`/`unsafe` 零使用。`lake build` 全绿（warningAsError）。
+
 ## 公理与可信边界
 
 本地证明没有 `sorry`、`admit`、自定义 `axiom` 或 `native_decide`。允许的传递公理仅为 Lean 标准的 `propext`、`Classical.choice`、`Quot.sound`；无依赖的定理在回执中记为 `[]`。审计覆盖所有本地 `theorem` 声明，其引用的定义和证书会被传递检查。

@@ -8,3 +8,11 @@ import AgentWorkflow.OriginalObligation
 import AgentWorkflow.GovernanceRecovery
 import AgentWorkflow.GovernanceTakeover
 import AgentWorkflow.ReflexiveAutonomy
+import AgentWorkflow.M5Evidence
+import AgentWorkflow.M5Delegation
+import AgentWorkflow.DecisionEligibility
+import AgentWorkflow.M5AnchoredDelivery
+import AgentWorkflow.WpbB3FairReconcile
+import AgentWorkflow.M5Dedup
+import AgentWorkflow.M5SystemSafe
+import AgentWorkflow.M5Oracle
