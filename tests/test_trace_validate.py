@@ -149,5 +149,145 @@ class CausalTraceTests(unittest.TestCase):
                            'TRACE_DRIFTED', 'STUTTER_NOT_ALLOWED')
 
 
+class WatermarkExtensionTests(unittest.TestCase):
+    """B2-1 原型：per-stream watermark 单调性 + segment close 承诺兑现。
+
+    边界声明：watermark 是 collector 的投递可见性承诺，不是新的因果语义；
+    缺失 watermark 字段的 v1 轨迹行为与本扩展之前完全一致（向后兼容）。"""
+
+    def setUp(self):
+        self.revisions = dict(zip(validator.REVISIONS, ('c' * 40, 'a' * 40, 'd' * 40,
+                                                        validator.verifier_revision(), 'f' * 64)))
+        coordinates = {
+            'MODEL.ONE': ('MODEL', 'model_revision'),
+            'TRANS.START': ('TRANSITION', 'model_revision'),
+            'TRANS.FINISH': ('TRANSITION', 'model_revision'),
+            'MAP.CORE': ('MAP', 'mapping_revision'),
+            'CODE.CORE': ('CODE', 'code_revision'),
+        }
+        self.bindings, nodes = [], []
+        for identifier, (kind, revision_field) in coordinates.items():
+            coordinate = {'revision': self.revisions[revision_field],
+                          'sha256': validator.sha256(identifier.encode())}
+            self.bindings.append({'id': identifier, **coordinate})
+            nodes.append({'id': identifier, 'kind': kind, 'coordinate_valid': True,
+                          'resolved_coordinate': coordinate})
+        links = [{'from': start, 'to': end, 'relation': relation} for start, end, relation in (
+            ('MODEL.ONE', 'TRANS.START', 'defines'),
+            ('MODEL.ONE', 'TRANS.FINISH', 'defines'),
+            ('TRANS.START', 'MAP.CORE', 'implemented_by'),
+            ('TRANS.FINISH', 'MAP.CORE', 'implemented_by'),
+            ('MAP.CORE', 'CODE.CORE', 'points_to'),
+        )]
+        self.graph = {'schema_version': 'evidence-graph/v1', 'nodes': nodes, 'links': links}
+        self.transitions = [
+            {'transition_id': 'TRANS.START', 'from_observed': 'planned', 'event': 'start', 'to_observed': 'started'},
+            {'transition_id': 'TRANS.FINISH', 'from_observed': 'started', 'event': 'finish', 'to_observed': 'done'},
+        ]
+        self.context = {'trace_id': 'watermark-fixture', 'environment_profile': 'isolated'}
+        self.contract = {
+            'schema_version': validator.CONTRACT, **self.context, 'revisions': self.revisions,
+            'bindings': self.bindings, 'transitions': self.transitions, 'stutters': [],
+        }
+
+    def row(self, raw_line, seq=None, watermark=None, producer_id='alpha', producer_epoch=0,
+            causal_parent_ids=()):
+        raw = json.dumps({'kind': f'raw-{raw_line}'}).encode()
+        payload = {
+            'schema_version': validator.SCHEMA, **self.context, **self.revisions,
+            'event_id': f'event-{raw_line}', 'producer_id': producer_id,
+            'producer_epoch': producer_epoch, 'seq': seq or raw_line,
+            'subject_id': 'visit-a', 'identity': {'attempt_id': 'attempt-a', 'generation': 1},
+            'causal_parent_ids': list(causal_parent_ids), 'segment_complete': True,
+            **(self.transitions[0] if raw_line == 1 else self.transitions[1]),
+            'raw_line': raw_line,
+            'payload_hash': validator.sha256(raw),
+        }
+        if watermark is not None:
+            payload['watermark'] = watermark
+        return payload, raw
+
+    def stream(self, producer_id, producer_epoch, last_seq, watermark_final=None):
+        entry = {'producer_id': producer_id, 'producer_epoch': producer_epoch,
+                 'first_seq': 1, 'last_seq': last_seq}
+        if watermark_final is not None:
+            entry['watermark_final'] = watermark_final
+        return entry
+
+    def report(self, payloads, raws, streams):
+        source = b''.join(raw + b'\n' for raw in raws)
+        normalized = b''.join((json.dumps(row) + '\n').encode() for row in payloads)
+        manifest = {
+            'schema_version': validator.SEGMENT, **self.context, 'revisions': self.revisions,
+            'closed': True, 'collector_status': 'complete', 'streams': streams,
+            'initial': {'visit-a': {'state': 'planned', 'identity': {'attempt_id': 'attempt-a', 'generation': 1}}},
+            'raw_sha256': validator.sha256(source), 'normalized_sha256': validator.sha256(normalized),
+        }
+        return validator.validate_trace(self.graph, self.contract, manifest, normalized, source)
+
+    def test_monotone_watermark_reaching_promise_is_conformant(self):
+        pairs = [self.row(i, watermark=i) for i in (1, 2)]
+        payloads = [row for row, _ in pairs]
+        raws = [raw for _, raw in pairs]
+        report = self.report(payloads, raws, [self.stream('alpha', 0, 2, watermark_final=2)])
+        self.assertEqual(report['status'], 'TRACE_CONFORMANT', report)
+
+    def test_absent_watermarks_behave_exactly_like_v1(self):
+        pairs = [self.row(i) for i in (1, 2)]
+        payloads = [row for row, _ in pairs]
+        raws = [raw for _, raw in pairs]
+        report = self.report(payloads, raws, [self.stream('alpha', 0, 2)])
+        self.assertEqual(report['status'], 'TRACE_CONFORMANT', report)
+
+    def test_watermark_regression_is_drifted(self):
+        first, raw1 = self.row(1, watermark=1)
+        second, raw2 = self.row(2, watermark=0)
+        report = self.report([first, second], [raw1, raw2], [self.stream('alpha', 0, 2)])
+        self.assertEqual(report['status'], 'TRACE_DRIFTED', report)
+        self.assertEqual(report['issues'][0]['code'], 'WATERMARK_REGRESSION')
+
+    def test_watermark_beyond_own_seq_is_drifted(self):
+        first, raw1 = self.row(1, watermark=5)
+        report = self.report([first], [raw1], [self.stream('alpha', 0, 1)])
+        self.assertEqual(report['status'], 'TRACE_DRIFTED', report)
+        self.assertEqual(report['issues'][0]['code'], 'WATERMARK_BEYOND_SEQ')
+
+    def test_promise_shortfall_at_close_is_incomplete(self):
+        pairs = [self.row(i, watermark=i) for i in (1, 2, 3)]
+        payloads = [row for row, _ in pairs]
+        raws = [raw for _, raw in pairs]
+        payloads[2].pop('watermark')
+        report = self.report(payloads, raws, [self.stream('alpha', 0, 3, watermark_final=3)])
+        self.assertEqual(report['status'], 'TRACE_INCOMPLETE', report)
+        self.assertEqual(report['issues'][0]['code'], 'SEGMENT_WATERMARK_SHORTFALL')
+        self.assertEqual(report['issues'][0]['declared'], 3)
+        self.assertEqual(report['issues'][0]['observed'], 2)
+
+    def test_promise_without_any_watermark_is_incomplete(self):
+        pairs = [self.row(i) for i in (1, 2)]
+        payloads = [row for row, _ in pairs]
+        raws = [raw for _, raw in pairs]
+        report = self.report(payloads, raws, [self.stream('alpha', 0, 2, watermark_final=1)])
+        self.assertEqual(report['status'], 'TRACE_INCOMPLETE', report)
+        self.assertEqual(report['issues'][0]['code'], 'SEGMENT_WATERMARK_SHORTFALL')
+
+    def test_manifest_watermark_final_above_stream_bound_is_invalid(self):
+        pairs = [self.row(i) for i in (1, 2)]
+        payloads = [row for row, _ in pairs]
+        raws = [raw for _, raw in pairs]
+        report = self.report(payloads, raws, [self.stream('alpha', 0, 2, watermark_final=9)])
+        self.assertEqual(report['status'], 'TRACE_INCOMPLETE', report)
+        self.assertEqual(report['issues'][0]['code'], 'SEGMENT_MANIFEST_INVALID')
+
+    def test_per_stream_watermarks_are_independent(self):
+        first, raw1 = self.row(1, watermark=1)
+        second, raw2 = self.row(2, seq=1, producer_id='beta', watermark=1,
+                                causal_parent_ids=['event-1'])
+        streams = [self.stream('alpha', 0, 1, watermark_final=1),
+                   self.stream('beta', 0, 1, watermark_final=1)]
+        report = self.report([first, second], [raw1, raw2], streams)
+        self.assertEqual(report['status'], 'TRACE_CONFORMANT', report)
+
+
 if __name__ == '__main__':
     unittest.main()
