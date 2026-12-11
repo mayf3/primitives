@@ -15,8 +15,8 @@ overridden by an untrusted memory note.
 
 Model-level only: no claim of code refinement or runtime verification.
 -/
-import AgentWorkflow.Evidence
 import AgentWorkflow.M5Evidence
+import AgentWorkflow.OriginalObligation
 
 namespace AgentWorkflow.M5Dedup
 
@@ -42,7 +42,17 @@ structure GovInstance where
   rootBudget : Nat
 deriving DecidableEq, Repr
 
-/-- Version compatibility is the *major* contract generation; ids may drift. -/
+/-- Bridge to the original-obligation identity: an `ObligationKey` root is the
+    string form of the reused `OriginalObligation.Original.obligationId`. -/
+def obligationKeyOf (o : OriginalObligation.Original) (kind : String) : ObligationKey :=
+  { root := toString o.obligationId, kind := kind }
+
+theorem obligationKey_root_preserved (o : OriginalObligation.Original) (kind : String) :
+    (obligationKeyOf o kind).root = toString o.obligationId := rfl
+
+/-- Version compatibility is the *major* contract generation; ids may drift.
+    This is deliberately an equality of contract generations, not a
+    `newMajor ≥ oldMajor` comparison. -/
 def compatible (a b : DefinitionVersion) : Bool := decide (a.major = b.major)
 
 def reuseCandidate (inst : GovInstance) (k : ObligationKey) (gen : Nat)
@@ -104,8 +114,6 @@ theorem supersede_preserves_root_budget (old : GovInstance) (v : DefinitionVersi
 def naiveResetBudget (old : GovInstance) (fullCap : Nat) : GovInstance :=
   { supersede old old.ver with rootBudget := fullCap }
 
-/-- Counterexample witness (class: cancel-recreate budget reset): the naive
-    reset differs from supersede precisely in the root budget. -/
 theorem ce_cancel_recreate_resets_budget (old : GovInstance) (fullCap : Nat)
     (hne : old.rootBudget ≠ fullCap) :
     naiveResetBudget old fullCap ≠ supersede old old.ver := by
@@ -125,88 +133,197 @@ theorem pos_supersede_preserves :
     supersede v9Inst ⟨"v10", 10⟩ = v10Superseded := by
   decide
 
-/-! ## Keyed single-writer registry -/
+/-! ## List registry with an explicitly violable invariant -/
 
-/-- One slot per root: the registry cannot hold two actives for one key. -/
-abbrev Registry := ObligationKey → Option GovInstance
+/-- A registry can now hold several entries per root (so a violation is
+    representable); uniqueness is a proof obligation, not a type trick. -/
+abbrev Registry := List GovInstance
 
-def emptyRegistry : Registry := fun _ => none
+def emptyRegistry : Registry := []
 
-/-- Single-writer admission: admitting `i` replaces the slot of `i.key`. -/
+def findKey? : List GovInstance → ObligationKey → Option GovInstance
+  | [], _ => none
+  | g :: rest, k => if g.key = k then some g else findKey? rest k
+
+/-- Admission replaces every entry of the same root with the new active one. -/
 def admitInstance (reg : Registry) (i : GovInstance) : Registry :=
-  fun k => if k = i.key then some { i with active := true } else reg k
+  { i with active := true } :: reg.filter (fun g => !decide (g.key = i.key))
 
-def activeCount (reg : Registry) (k : ObligationKey) : Nat :=
-  match reg k with
-  | some i => if i.active then 1 else 0
-  | none => 0
+/-- Replacement keeps a single entry for root `k` with instance `g`. -/
+def replaceInstance (reg : Registry) (k : ObligationKey) (g : GovInstance) : Registry :=
+  g :: reg.filter (fun x => !decide (x.key = k))
 
-/-- Point update of one root's slot; other roots are untouched. -/
-def updRegistry (reg : Registry) (k : ObligationKey)
-    (f : Option GovInstance → Option GovInstance) : Registry :=
-  fun k' => if k' = k then f (reg k') else reg k'
+/-- Active instances for one root, counted by linear recursion. -/
+def activeCount : Registry → ObligationKey → Nat
+  | [], _ => 0
+  | g :: rest, k => (if g.active && decide (g.key = k) then 1 else 0) + activeCount rest k
 
-theorem activeCount_updReg_ne (reg : Registry) (k k' : ObligationKey)
-    (f : Option GovInstance → Option GovInstance) (hne : k' ≠ k) :
-    activeCount (updRegistry reg k f) k' = activeCount reg k' := by
-  simp only [activeCount, updRegistry, if_neg hne]
+/-- The violable invariant: at most one active entry per root. -/
+def UniqueActive (reg : Registry) : Prop := ∀ k, activeCount reg k ≤ 1
 
-theorem activeCount_updReg_self (reg : Registry) (k : ObligationKey)
-    (f : Option GovInstance → Option GovInstance) :
-    activeCount (updRegistry reg k f) k ≤ 1 := by
-  show (match (if k = k then f (reg k) else reg k) with
-    | some i => if i.active then 1 else 0
-    | none => 0) ≤ 1
-  rw [if_pos rfl]
-  cases h : f (reg k) with
-  | none => exact Nat.zero_le _
-  | some i =>
-    show (if i.active = true then 1 else 0) ≤ 1
-    cases hb : i.active with
-    | true => exact Nat.le_refl 1
-    | false => exact Nat.zero_le _
+theorem emptyRegistry_unique : UniqueActive emptyRegistry := by
+  intro k
+  simp [emptyRegistry, activeCount]
+
+theorem activeCount_filter_ne_zero : ∀ (l : Registry) (k : ObligationKey),
+    activeCount (l.filter (fun g => !decide (g.key = k))) k = 0 := by
+  intro l
+  induction l with
+  | nil => intro k; rfl
+  | cons g rest ih =>
+    intro k
+    by_cases h : g.key = k
+    · have hp : (!decide (g.key = k)) = false := by simp [h]
+      have hf : List.filter (fun g => !decide (g.key = k)) (g :: rest)
+          = List.filter (fun g => !decide (g.key = k)) rest := by
+        simp only [List.filter]
+        rw [hp]
+      rw [hf]
+      exact ih k
+    · have hp : (!decide (g.key = k)) = true := by simp [h]
+      have hf : List.filter (fun g => !decide (g.key = k)) (g :: rest)
+          = g :: List.filter (fun g => !decide (g.key = k)) rest := by
+        simp only [List.filter]
+        rw [hp]
+      rw [hf]
+      simp only [activeCount]
+      have hpred : (g.active && decide (g.key = k)) = false := by simp [h]
+      rw [hpred]
+      simp [ih k]
+
+theorem activeCount_filter_ne : ∀ (l : Registry) (k k' : ObligationKey),
+    k' ≠ k →
+    activeCount (l.filter (fun g => !decide (g.key = k))) k' = activeCount l k' := by
+  intro l
+  induction l with
+  | nil => intro k k' _; rfl
+  | cons g rest ih =>
+    intro k k' hk
+    by_cases h : g.key = k
+    · have hp : (!decide (g.key = k)) = false := by simp [h]
+      have hf : List.filter (fun g => !decide (g.key = k)) (g :: rest)
+          = List.filter (fun g => !decide (g.key = k)) rest := by
+        simp only [List.filter]
+        rw [hp]
+      rw [hf]
+      rw [ih k k' hk]
+      simp only [activeCount]
+      have hk' : g.key ≠ k' := fun hc => hk (hc.symm.trans h)
+      have hpred : (g.active && decide (g.key = k')) = false := by simp [hk']
+      rw [hpred]
+      simp
+    · have hp : (!decide (g.key = k)) = true := by simp [h]
+      have hf : List.filter (fun g => !decide (g.key = k)) (g :: rest)
+          = g :: List.filter (fun g => !decide (g.key = k)) rest := by
+        simp only [List.filter]
+        rw [hp]
+      rw [hf]
+      simp only [activeCount]
+      rw [ih k k' hk]
+
+theorem activeCount_admit_self (reg : Registry) (i : GovInstance) :
+    activeCount (admitInstance reg i) i.key = 1 := by
+  simp [admitInstance, activeCount, activeCount_filter_ne_zero]
 
 theorem activeCount_admit_other (reg : Registry) (i : GovInstance) (k : ObligationKey)
     (hne : k ≠ i.key) : activeCount (admitInstance reg i) k = activeCount reg k := by
-  simp only [activeCount, admitInstance, if_neg hne]
+  simp [admitInstance, activeCount, activeCount_filter_ne reg i.key k hne, hne, Ne.symm hne]
 
-theorem activeCount_admit_self (reg : Registry) (i : GovInstance) :
-    activeCount (admitInstance reg i) i.key ≤ 1 := by
-  simp only [activeCount, admitInstance, if_pos rfl]
-  simp
+theorem activeCount_replace_self (reg : Registry) (k : ObligationKey) (g : GovInstance)
+    (hg : g.active = true) (hkey : g.key = k) :
+    activeCount (replaceInstance reg k g) k = 1 := by
+  simp [replaceInstance, activeCount, hg, hkey, activeCount_filter_ne_zero]
 
-theorem at_most_one_active_governance_per_root (reg : Registry) (k : ObligationKey) :
-    activeCount reg k ≤ 1 := by
-  cases h : reg k with
-  | none => simp [activeCount, h]
-  | some i =>
-    cases hb : i.active <;> simp [activeCount, h, hb] <;> omega
+theorem activeCount_replace_other (reg : Registry) (k : ObligationKey)
+    (g : GovInstance) (k' : ObligationKey) (hne : k' ≠ k) (hkey : g.key = k) :
+    activeCount (replaceInstance reg k g) k' = activeCount reg k' := by
+  simp [replaceInstance, activeCount, activeCount_filter_ne reg k k' hne, hkey, Ne.symm hne]
+
+theorem admitInstance_unique (reg : Registry) (i : GovInstance) (h : UniqueActive reg) :
+    UniqueActive (admitInstance reg i) := by
+  intro k
+  by_cases hk : k = i.key
+  · rw [hk, activeCount_admit_self]
+    omega
+  · rw [activeCount_admit_other reg i k hk]
+    exact h k
+
+theorem replaceInstance_unique (reg : Registry) (k : ObligationKey) (g : GovInstance)
+    (hg : g.active = true) (hkey : g.key = k) (h : UniqueActive reg) :
+    UniqueActive (replaceInstance reg k g) := by
+  intro k'
+  by_cases hk : k' = k
+  · rw [hk, activeCount_replace_self reg k g hg hkey]
+    omega
+  · rw [activeCount_replace_other reg k g k' hk hkey]
+    exact h k'
+
+theorem findKey_sound : ∀ (reg : Registry) (k : ObligationKey) (g : GovInstance),
+    findKey? reg k = some g → g.key = k := by
+  intro reg
+  induction reg with
+  | nil => intro k g h; simp [findKey?] at h
+  | cons x rest ih =>
+    intro k g h
+    by_cases hk : x.key = k
+    · simp [findKey?, hk] at h
+      subst h
+      exact hk
+    · simp only [findKey?, hk] at h
+      exact ih k g h
+
+/-- State-level root supersede on the list registry. -/
+def supersedeAt (reg : Registry) (k : ObligationKey) (v : DefinitionVersion) : Registry :=
+  match findKey? reg k with
+  | some old => replaceInstance reg k (supersede old v)
+  | none => reg
+
+theorem supersedeAt_unique (reg : Registry) (k : ObligationKey)
+    (v : DefinitionVersion) (h : UniqueActive reg) :
+    UniqueActive (supersedeAt reg k v) := by
+  unfold supersedeAt
+  cases hslot : findKey? reg k with
+  | none => simpa [hslot] using h
+  | some old =>
+    simp only [hslot]
+    exact replaceInstance_unique reg k (supersede old v) rfl
+      (findKey_sound reg k old hslot) h
+
+theorem at_most_one_active_governance_per_root (reg : Registry) (k : ObligationKey)
+    (h : UniqueActive reg) : activeCount reg k ≤ 1 :=
+  h k
 
 /-! ## Concurrent create with lost ACK -/
 
 /-- Authoritative create: the registry decides reuse-vs-create, so a lost ACK
-    cannot produce a second instance. Returns the new registry and whether a
-    fresh instance was minted. -/
+    cannot produce a second instance. -/
 def resolveCreate (reg : Registry) (i : GovInstance) : Registry × Bool :=
-  match reg i.key with
+  match findKey? reg i.key with
   | some existing => if existing.active then (reg, false) else (admitInstance reg i, true)
   | none => (admitInstance reg i, true)
 
+theorem findKey_admit_self (reg : Registry) (i : GovInstance) :
+    findKey? (admitInstance reg i) i.key = some { i with active := true } := by
+  simp [admitInstance, findKey?]
+
 theorem concurrent_lost_ack_creates_once (reg : Registry) (i : GovInstance)
-    (hnone : reg i.key = none) :
+    (hnone : findKey? reg i.key = none) :
     (resolveCreate (resolveCreate reg i).1 i).2 = false ∧
     activeCount (resolveCreate (resolveCreate reg i).1 i).1 i.key ≤ 1 := by
+  have h1 : (resolveCreate reg i).1 = admitInstance reg i := by
+    simp [resolveCreate, hnone]
   constructor
-  · simp only [resolveCreate, hnone, admitInstance]
-    simp
-  · exact at_most_one_active_governance_per_root _ _
+  · rw [h1]
+    simp [resolveCreate, findKey_admit_self]
+  · rw [h1]
+    have h2 : (resolveCreate (admitInstance reg i) i).1 = admitInstance reg i := by
+      simp [resolveCreate, findKey_admit_self]
+    rw [h2, activeCount_admit_self]
+    omega
 
-/-- Positive witness: the first request against an empty registry creates. -/
 theorem pos_concurrent_admitted_once :
     (resolveCreate emptyRegistry v9Inst).2 = true := rfl
 
-/-- Naive client-side accounting: two HTTP ACKs mean two instances — exactly
-    the double-write the keyed registry forbids. -/
 def naiveAckCount (acks : List Bool) : Nat := acks.countP (fun b => b)
 
 theorem ce_lost_ack_double_write :
@@ -221,8 +338,6 @@ inductive FactType where
   | obligationOpen | versionPublished | receiptExists
 deriving DecidableEq, Repr
 
-/-- Fact resolution per type: a verified authoritative fact always wins over
-    an (untrusted) memory note. -/
 def resolveFact (_t : FactType) (authoritative memory : Observation String) :
     Observation String :=
   if authoritative.kind = ObsKind.verified then authoritative else memory
@@ -233,8 +348,6 @@ theorem memory_cannot_override_authoritative_fact (t : FactType)
     (resolveFact t a m).src = a.src := by
   simp [resolveFact, hv]
 
-/-- Counterexample witness: an untrusted memory note can never be promoted,
-    so it cannot supply the winning side of `resolveFact`. -/
 def untrustedMemoryNote : Observation String :=
   { kind := ObsKind.verified, payload := some "open", observedAt := 5,
     src := EvidenceSource.untrustedAgentReport }
@@ -242,8 +355,6 @@ def untrustedMemoryNote : Observation String :=
 theorem ce_memory_report_not_authoritative :
     verifyProposed (ProposedEvidence.mk untrustedMemoryNote) = none := rfl
 
-/-- Domain partition: each domain resolves its own facts; no cross-domain
-    read can smuggle another domain's note in. -/
 def resolveFactIn (d : String) (facts : String → Observation String) :
     Observation String := facts d
 

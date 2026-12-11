@@ -16,6 +16,7 @@ generation ~ authorityEpoch, effectKey ~ digest) at M5 scope.
 Model-level only: no claim of code refinement or runtime verification.
 -/
 import AgentWorkflow.Evidence
+import AgentWorkflow.OriginalObligation
 
 namespace AgentWorkflow.M5
 
@@ -31,6 +32,22 @@ structure Binding where
   stateVersion : Nat
   authorityEpoch : Nat
 deriving DecidableEq, Repr
+
+/-- Bridge to the reused original-obligation identity: the M5 binding's
+    root/instance/visit strings are the string forms of the
+    `OriginalObligation.Original`/`Visit` identifiers. -/
+def Binding.ofOriginal (o : OriginalObligation.Original) (v : OriginalObligation.Visit)
+    (definitionVersion : String) (authorityEpoch : Nat) : Binding :=
+  { root := toString o.obligationId, instanceId := toString o.instanceId,
+    visitId := toString v.visitId, definitionVersion := definitionVersion,
+    stateVersion := v.version, authorityEpoch := authorityEpoch }
+
+theorem binding_root_instance_preserved (o : OriginalObligation.Original)
+    (v : OriginalObligation.Visit) (dv : String) (e : Nat) :
+    (Binding.ofOriginal o v dv e).root = toString o.obligationId ∧
+    (Binding.ofOriginal o v dv e).instanceId = toString o.instanceId ∧
+    (Binding.ofOriginal o v dv e).visitId = toString v.visitId :=
+  ⟨rfl, rfl, rfl⟩
 
 /-! ## Five-valued observation -/
 

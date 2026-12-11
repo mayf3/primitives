@@ -15,6 +15,7 @@ reply is a zero business delta on the whole wait state.
 Model-level only: no claim of code refinement or runtime verification.
 -/
 import AgentWorkflow.GovernanceRecovery
+import AgentWorkflow.ReflexiveAutonomy
 
 namespace AgentWorkflow.DecisionEligibility
 
@@ -44,44 +45,96 @@ theorem stall_blocker_human_only_when_waiting (k : StallKind)
 
 /-! ## Escalation witnesses and the dependent transition type -/
 
-/-- An escalation witness names a decision, carries an epoch and states
-    whether a decision payload exists. `decisionId = 0` encodes the vacuum
-    case ("no decision named"). -/
+/-- Why a human is asked: an explicit structured reason (not a free boolean). -/
+inductive HumanReason where
+  | ownerDecision | sharedResource | irreversibleAction
+deriving DecidableEq, Repr
+
+/-- A human-wait witness must name the decision and carry the full structured
+    decision package: question, options, consequences, evidence and resume
+    condition digests plus an expiry. `decisionId = 0` encodes "no decision
+    named" (vacuum). -/
 structure EscalationWitness where
   decisionId : Nat
   epoch : Nat
-  hasPayload : Bool
+  questionDigest : Nat
+  optionsDigest : Nat
+  consequencesDigest : Nat
+  evidenceDigest : Nat
+  resumeConditionDigest : Nat
+  expiresAt : Nat
+  reason : HumanReason
+  automaticRecoveryPossible : Bool
+  priorAuthorizationValid : Bool
 deriving DecidableEq, Repr
 
-/-- Well formed: a concrete decision is named *and* a payload exists. -/
+/-- Well formed: a decision is named, every decision element is present
+    (non-zero digest), and the request has not expired. -/
 def WellFormed (w : EscalationWitness) : Bool :=
-  decide (w.decisionId ≠ 0) && w.hasPayload
+  decide (w.decisionId ≠ 0) && decide (w.questionDigest ≠ 0) &&
+    decide (w.optionsDigest ≠ 0) && decide (w.consequencesDigest ≠ 0) &&
+    decide (w.evidenceDigest ≠ 0) && decide (w.resumeConditionDigest ≠ 0) &&
+    decide (0 < w.expiresAt)
 
-/-- Needs human: a concrete decision request exists. -/
-def NeedsHuman (w : EscalationWitness) : Bool := w.hasPayload
+/-- Needs human is a *structured* judgment over the reason, automatic recovery
+    and prior authorization — never a caller-supplied boolean: a technical
+    fault or an already-valid prior authorization always yields `false`. -/
+def NeedsHuman (w : EscalationWitness) : Bool :=
+  (match w.reason with
+    | .ownerDecision => !w.automaticRecoveryPossible
+    | .sharedResource => true
+    | .irreversibleAction => true) && !w.priorAuthorizationValid
+
+/-- Only a human-waiting stall can ask a human at all: technical and external
+    stalls are `false` by the reused `GovernanceRecovery.Blocker`. -/
+def NeedsHumanFor (kind : StallKind) (w : EscalationWitness) : Bool :=
+  decide (stallBlocker kind = Blocker.humanDecision) && NeedsHuman w
 
 /-- Dependent transition: `HumanTransition.mk` can only be built from proofs
-    `WellFormed w = true` and `NeedsHuman w = true`, so an ill-formed or
-    vacuum witness has no human transition at all. -/
+    `WellFormed w = true` and `NeedsHuman w = true`, so a vacuum or
+    ill-formed witness has no human transition. -/
 inductive HumanTransition (w : EscalationWitness) : Type where
   | mk : WellFormed w = true → NeedsHuman w = true → HumanTransition w
 
-/-- Counterexample witness (class: empty decision wait): a vacuum witness
-    admits no human transition. -/
-theorem no_vacuum_human_wait (e : Nat) (hp : Bool) :
-    HumanTransition ⟨0, e, hp⟩ → False := by
+/-- Counterexample witness (class: empty decision wait): a witness without a
+    question digest admits no human transition. -/
+theorem no_vacuum_human_wait (w : EscalationWitness) (hq : w.questionDigest = 0) :
+    HumanTransition w → False := by
   intro h
   cases h with
-  | mk hw _ => simp [WellFormed] at hw
+  | mk hw _ => simp [WellFormed, hq] at hw
 
-theorem vacuum_witness_is_not_well_formed (e : Nat) (hp : Bool) :
-    WellFormed ⟨0, e, hp⟩ = false := rfl
+theorem vacuum_witness_is_not_well_formed (w : EscalationWitness)
+    (hq : w.questionDigest = 0) : WellFormed w = false := by
+  simp [WellFormed, hq]
 
-/-- A well-formed, human-needing witness *does* admit a transition — the
-    positive witness for the same gate. -/
-theorem well_formed_witness_has_transition :
-    Nonempty (HumanTransition ⟨7, 3, true⟩) :=
+/-- A well-formed, human-needing structured witness *does* admit a transition. -/
+def goodWitness : EscalationWitness :=
+  { decisionId := 9, epoch := 4, questionDigest := 11, optionsDigest := 12,
+    consequencesDigest := 13, evidenceDigest := 14, resumeConditionDigest := 15,
+    expiresAt := 5, reason := HumanReason.ownerDecision,
+    automaticRecoveryPossible := false, priorAuthorizationValid := false }
+
+theorem well_formed_witness_has_transition : Nonempty (HumanTransition goodWitness) :=
   ⟨HumanTransition.mk (by decide) (by decide)⟩
+
+/-- Technical faults never imply a human decision (blocker-based judgment). -/
+theorem technical_fault_does_not_imply_human_decision (w : EscalationWitness) :
+    NeedsHumanFor StallKind.technicalRecovery w = false := rfl
+
+theorem external_dependency_does_not_imply_human_decision (w : EscalationWitness) :
+    NeedsHumanFor StallKind.externalDependency w = false := rfl
+
+/-- A still-valid prior authorization suppresses the human decision. -/
+theorem prior_authorization_reused (w : EscalationWitness)
+    (h : w.priorAuthorizationValid = true) : NeedsHuman w = false := by
+  cases hres : w.reason <;> simp [NeedsHuman, h, hres]
+
+/-- Automatic recovery suppresses the owner decision. -/
+theorem automatic_recovery_suppresses_human_decision (w : EscalationWitness)
+    (hr : w.reason = HumanReason.ownerDecision)
+    (ha : w.automaticRecoveryPossible = true) : NeedsHuman w = false := by
+  simp [NeedsHuman, hr, ha]
 
 /-! ## Route selection -/
 
@@ -97,19 +150,42 @@ def humanWaitCardFor (kind : StallKind) (w : EscalationWitness) :
       some (HumanTransition.mk hwf.1 hwf.2)
     else none
 
-theorem technical_fault_does_not_imply_human_decision (w : EscalationWitness) :
-    humanWaitCardFor StallKind.technicalRecovery w = none := rfl
+/-- Reuse of `ReflexiveAutonomy`: the stall taxonomy maps onto the existing
+    investigation verdicts and routes. -/
+def stallVerdict : StallKind → ReflexiveAutonomy.InvestigationVerdict
+  | .technicalRecovery => .deliveryCapGap
+  | .externalDependency => .upstreamIncomplete
+  | .humanWaiting => .humanBoundary
+
+def stallRoute : StallKind → ReflexiveAutonomy.RouteTarget
+  | .technicalRecovery => .returnToUpstream
+  | .externalDependency => .returnToUpstream
+  | .humanWaiting => .ownerInbox
+
+theorem human_wait_maps_to_human_boundary :
+    stallVerdict StallKind.humanWaiting = ReflexiveAutonomy.InvestigationVerdict.humanBoundary :=
+  rfl
+
+theorem technical_stall_routes_to_upstream_not_owner (k : StallKind)
+    (h : k ≠ StallKind.humanWaiting) :
+    stallRoute k ≠ ReflexiveAutonomy.RouteTarget.ownerInbox := by
+  cases k with
+  | technicalRecovery => decide
+  | externalDependency => decide
+  | humanWaiting => exact absurd rfl h
 
 theorem external_dependency_does_not_open_human_wait (w : EscalationWitness) :
     humanWaitCardFor StallKind.externalDependency w = none := rfl
 
-theorem vacuum_witness_opens_no_card (e : Nat) (hp : Bool) :
-    humanWaitCardFor StallKind.humanWaiting ⟨0, e, hp⟩ = none := by
-  simp [humanWaitCardFor, WellFormed]
+theorem vacuum_witness_opens_no_card (w : EscalationWitness)
+    (hq : w.questionDigest = 0) :
+    humanWaitCardFor StallKind.humanWaiting w = none := by
+  simp [humanWaitCardFor, WellFormed, hq]
 
-/-- Positive witness: a well-formed witness opens exactly one card. -/
+/-- Positive witness: the structured good witness opens exactly one card. -/
 theorem well_formed_witness_opens_human_wait :
-    (humanWaitCardFor StallKind.humanWaiting ⟨9, 4, true⟩).isSome = true := rfl
+    (humanWaitCardFor StallKind.humanWaiting goodWitness).isSome = true := by
+  decide
 
 /-! ## Epoch-bound replies -/
 

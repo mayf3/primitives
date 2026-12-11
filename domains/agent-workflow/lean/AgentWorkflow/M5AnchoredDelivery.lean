@@ -47,11 +47,18 @@ theorem ce_version_number_is_not_admission :
 theorem pos_gate_policy_relation :
     gateAdmits ["ci", "review"] ["review", "ci", "misc"] = true := by decide
 
-/-! ## Delivery evidence -/
+/-! ## Authoritative ancestry graph -/
 
-/-- Delivery evidence for one anchored delivery attempt. `candidateChain` is
-    the commit history of the candidate head, newest first (it contains the
-    candidate head itself). -/
+/-- The authoritative delivery graph (e.g. the repository host's commit
+    graph). `ancestor base head` is the *only* ancestry source; evidence's
+    own claimed chain never counts. Forks are fine: many heads may descend
+    from the same base. -/
+structure DeliveryAuthority where
+  ancestor : CommitId → CommitId → Bool
+
+/-- Delivery evidence for one anchored delivery attempt. `claimedChain` is the
+    evidence-supplied history claim; it is recorded for audit but never
+    trusted for advancement. -/
 structure DeliveryEvidence where
   repo : String
   requiredBase : CommitId
@@ -63,80 +70,102 @@ structure DeliveryEvidence where
   artifactDigest : Digest
   testReceiptDigest : Digest
   testedHead : CommitId
-  candidateChain : List CommitId
+  claimedChain : List CommitId
 deriving DecidableEq, Repr
 
-/-- Advance guard: baseline ancestry, remote/head agreement, PR presence,
-    admitted gate policy, digest agreement and PR/tested-head agreement. -/
-def CanAdvance (e : DeliveryEvidence) : Bool :=
-  decide (e.requiredBase ∈ e.candidateChain)
+/-- Advance guard: authoritative ancestry, remote/head agreement, PR
+    presence, admitted gate policy, digest agreement and tested-head
+    agreement. -/
+def CanAdvance (auth : DeliveryAuthority) (e : DeliveryEvidence) : Bool :=
+  auth.ancestor e.requiredBase e.candidateHead
     && decide (e.observedRemoteHead = e.candidateHead)
     && decide (e.prId ≠ "")
     && gateAdmits e.gateChecksRequired e.gateChecksCandidate
     && decide (e.artifactDigest = e.testReceiptDigest)
     && decide (e.testedHead = e.candidateHead)
 
-theorem advance_implies_required_baseline (e : DeliveryEvidence)
-    (h : CanAdvance e = true) : e.requiredBase ∈ e.candidateChain := by
-  simp only [CanAdvance, Bool.and_eq_true, decide_eq_true_eq] at h
+theorem advance_implies_required_baseline (auth : DeliveryAuthority)
+    (e : DeliveryEvidence) (h : CanAdvance auth e = true) :
+    auth.ancestor e.requiredBase e.candidateHead = true := by
+  simp only [CanAdvance, Bool.and_eq_true] at h
   exact h.1.1.1.1.1
 
-theorem gate_revision_must_be_admitted (e : DeliveryEvidence)
-    (h : CanAdvance e = true) :
+theorem gate_revision_must_be_admitted (auth : DeliveryAuthority)
+    (e : DeliveryEvidence) (h : CanAdvance auth e = true) :
     gateAdmits e.gateChecksRequired e.gateChecksCandidate = true := by
   simp only [CanAdvance, Bool.and_eq_true] at h
   exact h.1.1.2
 
-theorem tested_head_matches_under_advance (e : DeliveryEvidence)
-    (h : CanAdvance e = true) : e.testedHead = e.candidateHead := by
+theorem tested_head_matches_under_advance (auth : DeliveryAuthority)
+    (e : DeliveryEvidence) (h : CanAdvance auth e = true) :
+    e.testedHead = e.candidateHead := by
   simp only [CanAdvance, Bool.and_eq_true, decide_eq_true_eq] at h
   exact h.2
 
-/-- General counterexample guard: a candidate whose history does not contain
-    the required base can never advance. -/
-theorem local_only_commit_cannot_advance (e : DeliveryEvidence)
-    (hmiss : ¬ (e.requiredBase ∈ e.candidateChain)) :
-    CanAdvance e = false := by
+/-- A candidate whose authoritative graph does not contain the required base
+    can never advance (the claimed chain is irrelevant). -/
+theorem local_only_commit_cannot_advance (auth : DeliveryAuthority)
+    (e : DeliveryEvidence) (hmiss : auth.ancestor e.requiredBase e.candidateHead = false) :
+    CanAdvance auth e = false := by
   simp [CanAdvance, hmiss]
 
-theorem pr_head_must_match_tested_head (e : DeliveryEvidence)
-    (h : e.testedHead ≠ e.candidateHead) :
-    CanAdvance e = false := by
+/-- An unpushed local candidate (observed remote head differs) cannot
+    advance. -/
+theorem unpushed_local_commit_cannot_advance (auth : DeliveryAuthority)
+    (e : DeliveryEvidence) (h : e.observedRemoteHead ≠ e.candidateHead) :
+    CanAdvance auth e = false := by
   simp [CanAdvance, h]
 
-theorem digest_mismatch_cannot_advance (e : DeliveryEvidence)
-    (h : e.artifactDigest ≠ e.testReceiptDigest) :
-    CanAdvance e = false := by
+theorem pr_head_must_match_tested_head (auth : DeliveryAuthority)
+    (e : DeliveryEvidence) (h : e.testedHead ≠ e.candidateHead) :
+    CanAdvance auth e = false := by
   simp [CanAdvance, h]
 
-/-- Concrete counterexample witness (class: old-baseline false green): every
-    signal except ancestry is green, but the chain `8 ← 6` does not contain
-    the required base 5 — the advance must be refused. -/
+theorem digest_mismatch_cannot_advance (auth : DeliveryAuthority)
+    (e : DeliveryEvidence) (h : e.artifactDigest ≠ e.testReceiptDigest) :
+    CanAdvance auth e = false := by
+  simp [CanAdvance, h]
+
+/-- The demo authority graph: base 5 is an ancestor of both heads 8 and 9, so
+    a legitimate development fork is allowed. -/
+def demoAuthority : DeliveryAuthority :=
+  { ancestor := fun b h => decide (b = 5 ∧ (h = 8 ∨ h = 9)) }
+
+/-- Counterexample witness (class: forged chain / old-baseline false green):
+    the evidence claims base 5 in its chain, but the authoritative graph does
+    not know head 8 from base 5 — advancement is refused. -/
 def ceOldBaseline : DeliveryEvidence :=
   { repo := "primitives", requiredBase := 5, candidateHead := 8,
     observedRemoteHead := 8, prId := "PR-39",
     gateChecksRequired := ["ci"], gateChecksCandidate := ["ci"],
     artifactDigest := 42, testReceiptDigest := 42, testedHead := 8,
-    candidateChain := [8, 6] }
+    claimedChain := [8, 5] }
 
-theorem ce_old_baseline_false_green : CanAdvance ceOldBaseline = false := by decide
+theorem ce_forged_chain_rejected :
+    CanAdvance { ancestor := fun _ _ => false } ceOldBaseline = false := by decide
 
-/-- Concrete positive witness: the chain descends from the required base and
-    every guard agrees. -/
+/-- Positive witness: the authoritative graph admits the anchored delivery. -/
 def posAnchoredDelivery : DeliveryEvidence :=
   { repo := "primitives", requiredBase := 5, candidateHead := 8,
     observedRemoteHead := 8, prId := "PR-39",
     gateChecksRequired := ["ci", "review"],
     gateChecksCandidate := ["review", "ci", "docs"],
     artifactDigest := 42, testReceiptDigest := 42, testedHead := 8,
-    candidateChain := [8, 7, 6, 5] }
+    claimedChain := [8, 7, 6, 5] }
 
 theorem pos_anchored_delivery_advances :
-    CanAdvance posAnchoredDelivery = true := by decide
+    CanAdvance demoAuthority posAnchoredDelivery = true := by decide
+
+/-- Fork tolerance: two heads descending from the same authoritative base both
+    advance with the same guards. -/
+def forkHead : DeliveryEvidence := { posAnchoredDelivery with candidateHead := 9, observedRemoteHead := 9, testedHead := 9, claimedChain := [9, 5] }
+
+theorem fork_heads_both_advance :
+    CanAdvance demoAuthority posAnchoredDelivery = true ∧
+    CanAdvance demoAuthority forkHead = true := by decide
 
 /-! ## Merged is not deployed -/
 
-/-- Operations ledger row for one delivery. -/
 structure OpsLedgerRow where
   prMerged : Bool
   deployed : Bool
@@ -148,16 +177,12 @@ def recordMerge (r : OpsLedgerRow) : OpsLedgerRow := { r with prMerged := true }
 def recordDeploy (r : OpsLedgerRow) (d : Digest) : OpsLedgerRow :=
   { r with deployed := true, deployedDigest := some d }
 
-/-- Merging flips only the merge flag: the merged row is still undeployed
-    and carries no deployment digest until `recordDeploy` runs. -/
 theorem merged_is_not_deployed (r : OpsLedgerRow) :
     (recordMerge r).prMerged = true ∧
     (recordMerge r).deployed = r.deployed ∧
     (recordMerge r).deployedDigest = r.deployedDigest := by
   exact ⟨rfl, rfl, rfl⟩
 
-/-- Concrete counterexample witness: a merged-but-undeployed row is a
-    reachable ledger state; deployment is a separate recorded step. -/
 theorem ce_merged_but_undeployed :
     recordMerge ⟨false, false, none⟩ = ⟨true, false, none⟩ ∧
     (recordDeploy (recordMerge ⟨false, false, none⟩) 42) = ⟨true, true, some 42⟩ := by

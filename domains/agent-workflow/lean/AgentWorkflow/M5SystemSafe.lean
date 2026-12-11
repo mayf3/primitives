@@ -1,16 +1,23 @@
 /-
 M5 composed system invariant, nine counterexample classes and positive
-reachable witnesses (GOAL-M5-01 spec slice).
+reachable witnesses (GOAL-M5-01 spec slice, audit-fixed).
+
+Audit fixes on top of ded2443b:
+* the fifth conjunct is now the *violable* `UniqueActive` invariant over a
+  list registry (a duplicated active entry is representable and refuted by
+  `ce_dup_active_not_safe`), and admission/supersede prove it preserved;
+* delivery advancement is anchored to the authoritative `DeliveryAuthority`
+  graph carried by the state (evidence-supplied chains are not trusted);
+* the human-wait and polarity witnesses follow the structured
+  `EscalationWitness`, `positivePass`/`negativePass` and the assistance-case
+  list of the fixed area modules.
 
 `SystemSafe` composes the six per-area guarantees as one conjunct: only
 authorized projections are retained, only well-formed human waits are open,
-only anchored deliveries advanced, the create budget is respected, one
-active governance order per root, and only verified authoritative facts are
-stored. Every guarded step preserves all six conjuncts (`step_preserves_safe`)
-and the initial state is safe (`init_safe`). Each guard rejects its
-counterexample class (`step_guard_rejects_is_identity`, the ce_* witnesses)
-and admits its positive witness, several of them as explicit reachable
-states built from `Init` by one fair step.
+only anchored deliveries advanced, the create budget is respected, at most
+one active governance order per root, and only verified authoritative facts
+are stored. Every guarded step preserves all six conjuncts
+(`step_preserves_safe`) and the initial state is safe (`init_safe`).
 
 Model-level only: no claim of code refinement or runtime verification.
 -/
@@ -25,23 +32,28 @@ namespace AgentWorkflow.M5SystemSafe
 
 open AgentWorkflow.M5 (Binding ReadProjection projectionAdmits ObsKind EvidenceSource
   Observation Allowed reqCapDelegatedRead effectiveCap Principal naiveFaultAlways TestIntent
-  ObservedOutcome Verdict polarityVerdict outsider_cannot_read non_participant_auditor_may_read
-  ce_naive_classifier_misjudges_expected_rejection)
+  ObservedOutcome Verdict polarityVerdict negative_pass_creates_no_assistance
+  positive_pass_creates_no_assistance failure_creates_one_assistance_case
+  expected_rejection_is_negative_pass ce_naive_classifier_misjudges_expected_rejection)
 open AgentWorkflow.DecisionEligibility (StallKind EscalationWitness WellFormed NeedsHuman
-  HumanTransition no_vacuum_human_wait well_formed_witness_has_transition)
-open AgentWorkflow.M5AnchoredDelivery (DeliveryEvidence CanAdvance ceOldBaseline
-  posAnchoredDelivery ce_old_baseline_false_green pos_anchored_delivery_advances)
+  HumanTransition goodWitness no_vacuum_human_wait well_formed_witness_has_transition
+  humanWaitCardFor prior_authorization_reused technical_fault_does_not_imply_human_decision)
+open AgentWorkflow.M5AnchoredDelivery (DeliveryAuthority demoAuthority DeliveryEvidence
+  CanAdvance ceOldBaseline posAnchoredDelivery ce_forged_chain_rejected
+  pos_anchored_delivery_advances fork_heads_both_advance unpushed_local_commit_cannot_advance
+  merged_is_not_deployed)
 open AgentWorkflow.WpbB3FairReconcile (Candidate Outcome scan scanTruncated admitUnderObservation
-  remainingAfter fixed_head_starvation_counterexample reuse_does_not_consume_create_quota
+  remainingAfter remainingAfter_zero_of_le ceil_admission_bound runCycles fairStart
+  fixed_head_starvation_counterexample reuse_does_not_consume_create_quota
   failed_head_does_not_block_others outcome_unknown_occupies_reserved_slot
   ce_stale_report_creates_nothing pos_fresh_observation_admits
   ce_no_service_opportunity_stalls finite_backlog_bounded_admission pos_backlog_three_budget_one)
 open AgentWorkflow.M5Dedup (ObligationKey DefinitionVersion GovInstance Registry emptyRegistry
-  admitInstance activeCount updRegistry supersede naiveResetBudget resolveCreate v9Inst legacyV4
-  v10Superseded naiveAckCount activeCount_admit_self activeCount_admit_other
-  activeCount_updReg_self activeCount_updReg_ne reuseCandidate needsReconciliation
-  ce_old_v4_hijack compatible_instance_reused ce_cancel_recreate_resets_budget
-  ce_lost_ack_double_write pos_concurrent_admitted_once)
+  admitInstance replaceInstance activeCount UniqueActive emptyRegistry_unique admitInstance_unique
+  replaceInstance_unique supersedeAt supersedeAt_unique supersede findKey? resolveCreate v9Inst
+  legacyV4 v10Superseded naiveAckCount reuseCandidate needsReconciliation
+  ce_old_v4_hijack compatible_instance_reused naiveResetBudget ce_cancel_recreate_resets_budget
+  pos_supersede_preserves ce_lost_ack_double_write pos_concurrent_admitted_once)
 
 /-! ## System state -/
 
@@ -55,24 +67,28 @@ structure SysState where
   createBudget : Nat
   facts : List (Observation String)
   registry : Registry
+  authority : DeliveryAuthority
 
 def Init : SysState :=
   { epoch := 0, now := 0, projections := [], waits := [], deliveries := [],
-    created := 0, createBudget := 1, facts := [], registry := emptyRegistry }
+    created := 0, createBudget := 1, facts := [], registry := emptyRegistry,
+    authority := demoAuthority }
 
 /-- The six composed safety conjuncts:
     1. every retained projection is epoch-stamped at admission,
     2. every open human wait is well formed and needs a human,
-    3. every advanced delivery passed the anchored-advance guard,
+    3. every advanced delivery passed the anchored-advance guard *against the
+       state's authoritative delivery graph*,
     4. the create count is within the create budget,
-    5. at most one active governance order per root,
+    5. `UniqueActive`: at most one active governance order per root — a
+       genuinely violable property of the list registry,
     6. only verified authoritative facts are stored. -/
 def SystemSafe (s : SysState) : Prop :=
   (∀ x : ReadProjection × Nat, x ∈ s.projections → x.1.epoch = x.2) ∧
   (∀ w ∈ s.waits, WellFormed w = true ∧ NeedsHuman w = true) ∧
-  (∀ e ∈ s.deliveries, CanAdvance e = true) ∧
+  (∀ e ∈ s.deliveries, CanAdvance s.authority e = true) ∧
   s.created ≤ s.createBudget ∧
-  (∀ k, activeCount s.registry k ≤ 1) ∧
+  UniqueActive s.registry ∧
   (∀ f ∈ s.facts, f.kind = ObsKind.verified ∧ f.src = EvidenceSource.authoritative)
 
 /-! ## Guarded system step -/
@@ -94,16 +110,12 @@ def step (s : SysState) : SysStep → SysState
   | .openWait w =>
     if WellFormed w = true && NeedsHuman w = true then { s with waits := w :: s.waits } else s
   | .advanceDelivery e =>
-    if CanAdvance e then { s with deliveries := e :: s.deliveries } else s
+    if CanAdvance s.authority e then { s with deliveries := e :: s.deliveries } else s
   | .createGovernance i =>
     if s.created < s.createBudget && activeCount s.registry i.key = 0 then
       { s with created := s.created + 1, registry := admitInstance s.registry i }
     else s
-  | .supersedeRoot k v =>
-    match s.registry k with
-    | some old =>
-      { s with registry := updRegistry s.registry k (fun _ => some (supersede old v)) }
-    | none => s
+  | .supersedeRoot k v => { s with registry := supersedeAt s.registry k v }
   | .recordFact f =>
     if f.kind = ObsKind.verified && f.src = EvidenceSource.authoritative then
       { s with facts := f :: s.facts }
@@ -125,7 +137,7 @@ theorem init_safe : SystemSafe Init := by
   · intro w hw; simp [Init] at hw
   · intro e he; simp [Init] at he
   · simp [Init]
-  · intro k; simp [activeCount, emptyRegistry, Init]
+  · exact emptyRegistry_unique
   · intro f hf; simp [Init] at hf
 
 theorem step_preserves_safe (s : SysState) (a : SysStep) (h : SystemSafe s) :
@@ -158,7 +170,7 @@ theorem step_preserves_safe (s : SysState) (a : SysStep) (h : SystemSafe s) :
     · simp only [step, if_neg hg]
       exact ⟨h1, h2, h3, h4, h5, h6⟩
   | advanceDelivery e =>
-    by_cases hg : CanAdvance e = true
+    by_cases hg : CanAdvance s.authority e = true
     · simp only [step, if_pos hg]
       refine ⟨h1, h2, ?_, h4, h5, h6⟩
       intro e' he'
@@ -177,28 +189,13 @@ theorem step_preserves_safe (s : SysState) (a : SysStep) (h : SystemSafe s) :
       refine ⟨h1, h2, h3, ?_, ?_, h6⟩
       · show s.created + 1 ≤ s.createBudget
         omega
-      · intro k
-        by_cases hk : k = i.key
-        · subst hk
-          exact activeCount_admit_self s.registry i
-        · rw [activeCount_admit_other s.registry i k hk]
-          exact h5 k
+      · exact admitInstance_unique s.registry i h5
     · simp only [step, if_neg hg]
       exact ⟨h1, h2, h3, h4, h5, h6⟩
   | supersedeRoot k v =>
-    cases hslot : s.registry k with
-    | none =>
-      simp [step, hslot]
-      exact ⟨h1, h2, h3, h4, h5, h6⟩
-    | some old =>
-      simp only [step, hslot]
-      refine ⟨h1, h2, h3, h4, ?_, h6⟩
-      intro k'
-      by_cases hk : k' = k
-      · rw [hk]
-        exact activeCount_updReg_self s.registry k (fun _ => some (supersede old v))
-      · rw [activeCount_updReg_ne s.registry k k' (fun _ => some (supersede old v)) hk]
-        exact h5 k'
+    simp only [step]
+    refine ⟨h1, h2, h3, h4, ?_, h6⟩
+    exact supersedeAt_unique s.registry k v h5
   | recordFact f =>
     by_cases hg : f.kind = ObsKind.verified && f.src = EvidenceSource.authoritative
     · simp only [step, if_pos hg]
@@ -228,18 +225,17 @@ theorem pos_reachable_disclosure :
   refine ⟨[SysStep.tick 3 1, SysStep.disclose goodProj], ?_⟩
   simp [step, hguard, Init]
 
-def goodWait : EscalationWitness := { decisionId := 9, epoch := 4, hasPayload := true }
-
 theorem pos_reachable_human_wait :
-    Reachable { Init with waits := [goodWait] } := by
-  have hwf : WellFormed goodWait = true := by decide
-  have hnh : NeedsHuman goodWait = true := by decide
-  refine ⟨[SysStep.openWait goodWait], ?_⟩
+    Reachable { Init with waits := [goodWitness] } := by
+  have hwf : WellFormed goodWitness = true := by decide
+  have hnh : NeedsHuman goodWitness = true := by decide
+  refine ⟨[SysStep.openWait goodWitness], ?_⟩
   simp [step, hwf, hnh, Init]
 
 theorem pos_reachable_anchored_advance :
     Reachable { Init with deliveries := [posAnchoredDelivery] } := by
-  have hcan : CanAdvance posAnchoredDelivery = true := pos_anchored_delivery_advances
+  have hcan : CanAdvance demoAuthority posAnchoredDelivery = true :=
+    pos_anchored_delivery_advances
   refine ⟨[SysStep.advanceDelivery posAnchoredDelivery], ?_⟩
   simp [step, hcan, Init]
 
@@ -251,10 +247,9 @@ theorem pos_reachable_fair_create :
   refine ⟨[SysStep.createGovernance v9Inst], ?_⟩
   simp [step, hlt, hzero, Init]
 
-/-! ## System-level counterexample witness -/
+/-! ## System-level counterexample witnesses -/
 
-/-- A budget-violating state is not `SystemSafe`: the invariant really
-    excludes the unsafe region (it is not a vacuous `valid : Bool` shell). -/
+/-- A budget-violating state is not `SystemSafe`. -/
 def badState : SysState := { Init with created := 5, createBudget := 1 }
 
 theorem ce_bad_state_not_safe : ¬ SystemSafe badState := by
@@ -263,32 +258,54 @@ theorem ce_bad_state_not_safe : ¬ SystemSafe badState := by
   simp only [badState] at h4
   omega
 
+/-- Counterexample state with two active entries for the same root: the fifth
+    conjunct is genuinely violable, not a keyed-map tautology. -/
+def dupKey : ObligationKey := ⟨"r", "dup"⟩
+
+def dupA : GovInstance :=
+  { key := dupKey, generation := 1, ver := ⟨"v9", 9⟩, active := true, rootBudget := 1 }
+
+def dupB : GovInstance :=
+  { key := dupKey, generation := 2, ver := ⟨"v9", 9⟩, active := true, rootBudget := 1 }
+
+def dupState : SysState := { Init with registry := [dupA, dupB] }
+
+theorem ce_dup_active_not_safe : ¬ SystemSafe dupState := by
+  intro h
+  rcases h with ⟨_, _, _, _, h5, _⟩
+  have hc : activeCount [dupA, dupB] dupKey = 2 := by decide
+  have := h5 dupKey
+  simp only [dupState, Init] at this
+  omega
+
 /-! ## The nine counterexample classes and their positives -/
 
 /-- (1) unauthorized delegated read vs. non-participant auditor. -/
 theorem ce1_unauthorized_delegated_read :
     Allowed reqCapDelegatedRead (effectiveCap Principal.outsider) = false ∧
     Allowed reqCapDelegatedRead (effectiveCap Principal.globalAuditor) = true := by
-  exact ⟨outsider_cannot_read, non_participant_auditor_may_read⟩
+  exact ⟨by decide, by decide⟩
 
-/-- (2) expected 404 misjudged as fault. -/
+/-- (2) expected 404 misjudged as fault (negative pass). -/
 theorem ce2_expected_404_misjudged_as_fault :
     naiveFaultAlways TestIntent.mustReject ObservedOutcome.verifiedRejection
       ≠ polarityVerdict TestIntent.mustReject ObservedOutcome.verifiedRejection ∧
-    polarityVerdict TestIntent.mustReject ObservedOutcome.verifiedRejection = Verdict.pass :=
+    polarityVerdict TestIntent.mustReject ObservedOutcome.verifiedRejection
+      = Verdict.negativePass :=
   ce_naive_classifier_misjudges_expected_rejection
 
-/-- (3) empty decision wait cannot open a human transition; a well-formed
-    witness can. -/
+/-- (3) empty decision wait cannot open a human transition; the structured
+    good witness can. -/
 theorem ce3_empty_decision_wait :
-    (∀ e : Nat, ∀ hp : Bool, HumanTransition ⟨0, e, hp⟩ → False) ∧
-    Nonempty (HumanTransition ⟨7, 3, true⟩) :=
+    (∀ w : EscalationWitness, w.questionDigest = 0 → HumanTransition w → False) ∧
+    Nonempty (HumanTransition goodWitness) :=
   ⟨no_vacuum_human_wait, well_formed_witness_has_transition⟩
 
-/-- (4) old-baseline false green vs. anchored advance. -/
+/-- (4) forged chain / old-baseline false green vs. authoritative advance. -/
 theorem ce4_old_baseline_false_green :
-    CanAdvance ceOldBaseline = false ∧ CanAdvance posAnchoredDelivery = true :=
-  ⟨ce_old_baseline_false_green, pos_anchored_delivery_advances⟩
+    CanAdvance { ancestor := fun _ _ => false } ceOldBaseline = false ∧
+    CanAdvance demoAuthority posAnchoredDelivery = true :=
+  ⟨ce_forged_chain_rejected, pos_anchored_delivery_advances⟩
 
 /-- (5) concurrent create with lost ACK. -/
 theorem ce5_concurrent_lost_ack :
@@ -298,11 +315,9 @@ theorem ce5_concurrent_lost_ack :
 
 /-- (6) head-of-queue infinite `reused` starvation. -/
 theorem ce6_head_infinite_reused :
-    scanTruncated [⟨"h", Outcome.reused⟩, ⟨"b", Outcome.created⟩] 1 =
-      { scanned := 1, created := 0, reused := 1, resolved := 0, boundary := 0, reserved := 0, deferred := 0, cursor := some "h" } ∧
-    scan [⟨"h", Outcome.reused⟩, ⟨"b", Outcome.created⟩] 1 {} =
-      { scanned := 2, created := 1, reused := 1, resolved := 0, boundary := 0, reserved := 0, deferred := 0, cursor := some "b" } :=
-  fixed_head_starvation_counterexample
+    (scanTruncated [⟨"h", Outcome.reused⟩, ⟨"b", Outcome.created⟩] 1).created = 0 ∧
+    (scan [⟨"h", Outcome.reused⟩, ⟨"b", Outcome.created⟩] none 2 1 1 {}).created = 1 :=
+  ⟨fixed_head_starvation_counterexample.1, fixed_head_starvation_counterexample.2.2.1⟩
 
 /-- (7) old v4 hijack vs. compatible reuse. -/
 theorem ce7_old_version_hijack :
@@ -316,10 +331,15 @@ theorem ce8_cancel_recreate_budget_reset :
       naiveResetBudget old fullCap ≠ supersede old old.ver :=
   ce_cancel_recreate_resets_budget
 
-/-- (9) no service opportunity stalls; bounded budget drains. -/
+/-- (9) no service opportunity stalls; bounded budget drains at the scheduler
+    level. -/
 theorem ce9_no_service_opportunity :
     (∀ (u0 : Nat), 0 < u0 → ∀ n : Nat, remainingAfter n 0 u0 = u0) ∧
-    (∀ (u0 b : Nat), 0 < b → remainingAfter ((u0 + b - 1) / b) b u0 = 0) :=
-  ⟨ce_no_service_opportunity_stalls, finite_backlog_bounded_admission⟩
+    (∀ (u0 b : Nat), 0 < b → remainingAfter ((u0 + b - 1) / b) b u0 = 0) ∧
+    (∀ (u0 b : Nat), 0 < b →
+      (runCycles ((u0 + b - 1) / b) (fairStart u0 b)).backlog = 0) :=
+  ⟨ce_no_service_opportunity_stalls,
+   fun u0 b hb => remainingAfter_zero_of_le _ b u0 hb (ceil_admission_bound u0 b hb),
+   fun u0 b hb => finite_backlog_bounded_admission u0 b hb⟩
 
 end AgentWorkflow.M5SystemSafe

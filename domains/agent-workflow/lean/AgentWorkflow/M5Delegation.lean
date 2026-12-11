@@ -1,18 +1,29 @@
 /-
-M5-A delegation capability and result polarity (GOAL-M5-01 spec slice).
+M5-A delegation capability and result polarity (GOAL-M5-01 spec slice,
+audit-fixed).
 
-Authority is modeled as capability containment (`Allowed req have`), never as
+Audit fixes on top of ded2443b:
+* `Verdict` distinguishes `positivePass` (a `mustAllow` probe was allowed)
+  from `negativePass` (a `mustReject` probe was verifiably rejected); only a
+  genuine polarity failure creates an assistance order.
+* `GateState` carries the assistance-order list *and* its counter, and
+  `negative_pass_creates_no_assistance` proves both are unchanged by a
+  negative pass.
+* Unauthorized capability requests are classified through the existing
+  `ReflexiveAutonomy.InvestigationVerdict.authOrObsBoundary` verdict instead
+  of a parallel taxonomy.
+
+Authority is modeled as capability containment (`Allowed req held`), never as
 participation status: a non-participant global auditor holds `read` while a
 plain outsider holds nothing, which forbids the buggy encoding
 `¬Participant → ¬Visible`. A delegated read is a *restricted projection*
 bound to root / instance / visit / digest / recipient / purpose / epoch /
-expiry, and probe results are judged by an explicit polarity table that keeps
-an expected verified rejection a pass — with the state-transition side
-effects pinned down, not just the verdict enumeration.
+expiry.
 
 Model-level only: no claim of code refinement or runtime verification.
 -/
 import AgentWorkflow.M5Evidence
+import AgentWorkflow.ReflexiveAutonomy
 
 namespace AgentWorkflow.M5
 
@@ -24,7 +35,7 @@ deriving DecidableEq, Repr
 
 abbrev CapSet := List CapToken
 
-/-- `Allowed req have`: every required capability is held. -/
+/-- `Allowed req held`: every required capability is held. -/
 def Allowed (req held : CapSet) : Bool :=
   req.all (fun t => decide (t ∈ held))
 
@@ -51,6 +62,17 @@ theorem non_participant_auditor_may_read :
 /-- Counterexample witness: an outsider cannot obtain the delegated read. -/
 theorem outsider_cannot_read :
     Allowed reqCapDelegatedRead (effectiveCap .outsider) = false := rfl
+
+/-- Reuse of `ReflexiveAutonomy`: a denied capability check is exactly an
+    `authOrObsBoundary` finding, not a new failure taxonomy. -/
+def capabilityBoundary (req held : CapSet) :
+    Option ReflexiveAutonomy.InvestigationVerdict :=
+  if Allowed req held then none else some .authOrObsBoundary
+
+theorem unauthorized_read_is_auth_or_obs_boundary :
+    capabilityBoundary reqCapDelegatedRead (effectiveCap .outsider)
+      = some ReflexiveAutonomy.InvestigationVerdict.authOrObsBoundary := by
+  simp [capabilityBoundary, outsider_cannot_read]
 
 /-! ## Restricted read-only projection -/
 
@@ -113,63 +135,89 @@ inductive ObservedOutcome where
   | allowed | verifiedRejection | unknown
 deriving DecidableEq, Repr
 
+/-- Probe verdict with separate positive and negative passes. -/
 inductive Verdict where
-  | pass | fail | inconclusive
+  | positivePass | negativePass | fail | inconclusive
 deriving DecidableEq, Repr
 
-/-- Polarity oracle: a verified rejection satisfies a `mustReject` intent. -/
+/-- Polarity oracle: an expected rejection that is verifiably rejected is a
+    *negative pass*; an allowed `mustAllow` probe is a *positive pass*. -/
 def polarityVerdict : TestIntent → ObservedOutcome → Verdict
-  | .mustAllow, .allowed => .pass
+  | .mustAllow, .allowed => .positivePass
   | .mustAllow, .verifiedRejection => .fail
   | .mustAllow, .unknown => .inconclusive
   | .mustReject, .allowed => .fail
-  | .mustReject, .verifiedRejection => .pass
+  | .mustReject, .verifiedRejection => .negativePass
   | .mustReject, .unknown => .inconclusive
 
-/-- Gate state whose transitions pin the side effects of each verdict. -/
+/-- Gate state with the assistance-order list, its counter and the escalation
+    bit, so a verdict's side effects are checked over the whole state. -/
 structure GateState where
   created : Nat
+  assistanceCases : List Nat := []
   escalated : Bool
   scanned : Nat
 deriving DecidableEq, Repr
 
-/-- Complete gate-transition function: only a genuine polarity failure
-    creates assistance or escalates; passes and inconclusives never do. -/
+/-- Complete gate-transition function: only a genuine polarity failure creates
+    an assistance order (append + counter) and escalates; both pass kinds and
+    inconclusives never do. -/
 def applyOutcome (s : GateState) (i : TestIntent) (o : ObservedOutcome) : GateState :=
   match polarityVerdict i o with
-  | .pass => { s with scanned := s.scanned + 1 }
-  | .fail => { s with created := s.created + 1, escalated := true, scanned := s.scanned + 1 }
+  | .positivePass => { s with scanned := s.scanned + 1 }
+  | .negativePass => { s with scanned := s.scanned + 1 }
+  | .fail =>
+    { s with created := s.created + 1,
+             assistanceCases := s.assistanceCases ++ [s.created],
+             escalated := true, scanned := s.scanned + 1 }
   | .inconclusive => { s with scanned := s.scanned + 1 }
 
-theorem expected_rejection_is_not_fault :
-    polarityVerdict .mustReject .verifiedRejection = .pass ∧
+theorem expected_rejection_is_negative_pass :
+    polarityVerdict .mustReject .verifiedRejection = .negativePass ∧
     polarityVerdict .mustReject .verifiedRejection ≠ .fail := by
   constructor <;> decide
 
-/-- An expected rejection that is actually observed as a verified rejection
-    passes the gate and — as a *complete state transition* — creates no
-    assistance order and changes no escalation bit. -/
+theorem expected_rejection_is_not_fault :
+    polarityVerdict .mustReject .verifiedRejection = .negativePass ∧
+    polarityVerdict .mustReject .verifiedRejection ≠ .fail :=
+  expected_rejection_is_negative_pass
+
+/-- A negative pass — as a *complete state transition* — leaves the assistance
+    list and its counter untouched and raises no escalation. -/
 theorem negative_pass_creates_no_assistance (s : GateState) :
+    (applyOutcome s .mustReject .verifiedRejection).assistanceCases = s.assistanceCases ∧
     (applyOutcome s .mustReject .verifiedRejection).created = s.created ∧
     (applyOutcome s .mustReject .verifiedRejection).escalated = s.escalated ∧
     (applyOutcome s .mustReject .verifiedRejection).scanned = s.scanned + 1 := by
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+/-- A positive pass likewise creates nothing. -/
+theorem positive_pass_creates_no_assistance (s : GateState) :
+    (applyOutcome s .mustAllow .allowed).assistanceCases = s.assistanceCases ∧
+    (applyOutcome s .mustAllow .allowed).created = s.created ∧
+    (applyOutcome s .mustAllow .allowed).scanned = s.scanned + 1 := by
   exact ⟨rfl, rfl, rfl⟩
 
-/-- Counterexample witness (class: expected 404 misjudged as fault): a naive
-    classifier that treats every rejection as a fault disagrees with the
-    polarity oracle exactly where it matters. -/
+/-- A genuine failure does append exactly one assistance case. -/
+theorem failure_creates_one_assistance_case (s : GateState) :
+    (applyOutcome s .mustAllow .verifiedRejection).created = s.created + 1 ∧
+    (applyOutcome s .mustAllow .verifiedRejection).assistanceCases
+      = s.assistanceCases ++ [s.created] := by
+  exact ⟨rfl, rfl⟩
+
+/-- Counterexample witness (class: expected 404 misjudged as fault). -/
 def naiveFaultAlways : TestIntent → ObservedOutcome → Verdict := fun _ _ => .fail
 
 theorem ce_naive_classifier_misjudges_expected_rejection :
     naiveFaultAlways .mustReject .verifiedRejection
       ≠ polarityVerdict .mustReject .verifiedRejection ∧
-    polarityVerdict .mustReject .verifiedRejection = .pass := by
+    polarityVerdict .mustReject .verifiedRejection = .negativePass := by
   constructor <;> decide
 
 theorem ce_naive_classifier_fails_allowed_probe :
     naiveFaultAlways .mustAllow .allowed
       ≠ polarityVerdict .mustAllow .allowed ∧
-    polarityVerdict .mustAllow .allowed = .pass := by
+    polarityVerdict .mustAllow .allowed = .positivePass := by
   constructor <;> decide
 
 end AgentWorkflow.M5
