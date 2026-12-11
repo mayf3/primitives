@@ -97,6 +97,21 @@ lake env lean --run domains/agent-workflow/lean/AgentWorkflow/ExecutionRecoveryD
 
 这修复的是返回合同过弱的问题，不是 Lean 推导错误。具体轨迹提升原本还独立要求 `realizesFinish` 与 `realizesObservation`，因此旧模型也不能把该非法首次返回当作有效边界来证明实际成功。真实程序与协议之间的精化义务仍然保留。
 
+## M5 规格切片（2026-12-11，GOAL-M5-01）
+
+本切片在 c3311d5 基线上按复用优先增量补建（Reuse-vs-New 映射见 PR 描述）：
+
+- `M5Evidence`（4 定理）：统一 `Binding`、五值 `Observation`（`confirmedAbsent ≠ unavailable`）、`ProposedEvidence → VerifiedEvidence` 仅经权威+已验证+非空载荷晋级；复用 `Evidence.untrustedEmission` 的不可信报告纪律。
+- `M5Delegation`（11）：`Allowed` 能力包含（非参与者全局审计员可读、外部者拒绝，杜绝 `¬Participant → ¬Visible`）、受限只读投影（root/instance/visit/digest/recipient/purpose/epoch/expiry）、`mustAllow/mustReject × allowed/verifiedRejection/unknown` 极性表与完整状态转移副作用（`negative_pass_creates_no_assistance`）。
+- `DecisionEligibility`（12；基线与任务清单中的同名模块在本仓缺失，按增量新建）：`StallKind` 三分类复用 `GovernanceRecovery.Blocker`，依赖类型 `HumanTransition` 强制 `WellFormed ∧ NeedsHuman`（空见证无构造）、epoch 绑定回复、重复回复全状态零增量。
+- `M5AnchoredDelivery`（12）：`DeliveryEvidence` 绑定 repo/base/head/remoteHead/PR/gatePolicy/digest/testReceipt/testedHead/chain；`CanAdvance` 六门（祖先、远端头一致、PR 存在、准入策略关系而非版本号、摘要一致、测试头一致）；`merged_is_not_deployed`。以域内增量定义镜像 workbench 域 `HostingAndOps` 的 `CommitId`/`Digest` 与台账准入纪律（仓库布局校验器禁止跨域 import，不做直接导入；消费侧桥接另列实现义务）。
+- `WpbB3FairReconcile`（18；按任务清单增量新建）：`scanBudget`/`createBudget` 分离（`reused`/`alreadyResolved`/`permanentBoundary` cost 0，`outcomeUnknown` 预订并计风险）、陈旧观测零建单、`U_⌈U0/B⌉ = 0` 有界受理、复用 `Progress.reaches_within` 的公平旋转可达性、固定队首饿死与无服务机会两类反例。
+- `M5Dedup`（18）：`ObligationKey/RecoveryGeneration/DefinitionVersion` 分离、旧 v4 不兼容不重用（进 `needsReconciliation`）、`supersede` 保留 rootBudget、按键单槽 registry（每 root 至多一个 active）、丢 ACK 只建一次、分域权威事实不被不可信记忆覆盖。
+- `M5SystemSafe`（17）：6 项合取 `SystemSafe`，`Init` 与全部受控单步保持；4 条正例可达见证；9 类系统级反例与正例（无权委派读单、预期 404 误判、空决策等待、旧基线假绿、并发丢 ACK、队首无限 reused、旧 v4 劫持、取消重建刷预算、无服务机会停滞）；`badState` 非空洞反例。
+- `M5Oracle`（2 定理）：纯函数导出 11 条 JSON 差分向量（`AgentWorkflow/m5-oracle-vectors.json`）；运行 `lake env lean --run <emit>.lean` 或调用 `AgentWorkflow.M5Oracle.exportVectors`。
+
+官方验证入口（`python3 tools/verify_lean.py`，全选择）审计全部注册定理的传递公理并生成 `lean-verification.json`；本次重建回执中全部定理公理均为 `[]` 或允许集，`sorryAx`/`admit`/`unsafe` 零命中。`lake build` 全绿（warningAsError）。
+
 ## 公理与可信边界
 
 本地证明没有 `sorry`、`admit`、自定义 `axiom` 或 `native_decide`。允许的传递公理仅为 Lean 标准的 `propext`、`Classical.choice`、`Quot.sound`；无依赖的定理在回执中记为 `[]`。审计覆盖所有本地 `theorem` 声明，其引用的定义和证书会被传递检查。
