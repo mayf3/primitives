@@ -52,9 +52,18 @@ def lean_input(record):
     require(source["media_accessed"] is False and source["source_range_seconds"] is None,
             "source media/time claims require a separate model binding")
     presentation = record["presentation"]
-    require(not presentation.get("event_axis_unit"), "separate diagram axes need an explicit adapter")
+    require("event_axis_unit" not in presentation, "separate diagram axes need an explicit adapter")
     require(presentation["event_layout"] == "lanes", "reference example uses named lanes")
     require(record["semantic"]["event_readout"] == "individual", "reference example reads individual events")
+    require(record["semantic"]["relations"] == [
+        {"from": "queue", "to": "reader", "type": "awaits-reading", "label": "新段生成完毕后计入，读完移出"}
+    ], "queue membership must follow writer and reader completions")
+    # Pin the reviewed text: the numeric fields alone cannot distinguish
+    # one paragraph per completion from two under a changed narration.
+    require(record["semantic"]["assumptions"] == [
+        "五项事件共用一把局部秒尺。每个窗口写完同一工作量的一段；这里只计算完成事件，不计滚动像素。",
+        "第 2 秒已有一段写完未读。示意读者一次读一段，读完用 6 秒。实际节目未测定这些工时。",
+    ], "synthetic clock and work-unit assumptions changed; review the binding")
     require("video.temporal-relations" in presentation["primitives"], "temporal primitive is missing")
     events = presentation["event_schedule"]
     require(isinstance(events, list), "event_schedule must be a list")
@@ -127,6 +136,14 @@ theorem parsed_final_remaining :
     remaining {initial} (completedCount ({lo} : Int) ({hi} : Int) parsedWriters)
       (completedCount ({lo} : Int) ({hi} : Int) parsedReaders) = {final} := by decide
 
+theorem parsed_replay :
+    Video.Prefix.replayWindow ({lo} : Int) ({hi} : Int) {initial} parsedWriters parsedReaders =
+      some {final} := by decide
+
+theorem parsed_prefixes :
+    Video.Prefix.NoOverdraft ({lo} : Int) ({hi} : Int) {initial} parsedWriters parsedReaders :=
+  ((Video.Prefix.replay_window_iff ..).mp parsed_replay).2.1
+
 theorem parsed_intervals_fit :
     ∀ i ∈ parsedWriters ++ parsedReaders, valid i ∧ 0 ≤ i.start ∧ i.finish ≤ {planned} := by
   simp [parsedWriters, parsedReaders, valid] <;> omega
@@ -156,7 +173,8 @@ def run(args):
             sys.stderr.write(checked.stdout + checked.stderr)
             return checked.returncode
     print("PASS video example: current JSON checked by Lean; five named synthetic events, "
-          "common interval [4,5), counts 4/1, remaining 4. No source-media or viewer claim.")
+          "common interval [4,5), counts 4/1, all prefixes feasible, remaining 4. "
+          "No source-media or viewer claim.")
     return 0
 
 

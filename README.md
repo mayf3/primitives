@@ -82,7 +82,9 @@ python3 tools/verify_lean.py
 
 ## 本次来源与状态
 
-2026-12-12 更新。注册表 `0.6.4`，工作台模块 `0.1.3`。工作台技术门逐条核验指定证据，并用相同的合成案例对照 Lean 与 Python。元层、设计、学习新增任务相对的删除与成本下界，工作流保留身份投影和历史重试反例。原语 ID 与各域的现实验证状态保持不变。[当前数学切片与复现](LEAN.md) · [历史独立复核](LEAN_REVIEW.md)
+2026-12-12 更新至 `0.6.5`。[写作](domains/writing/lean/README.md)检查补写的事实能否从所引材料推出，[视频](domains/video/lean/README.md)检查积压是否逐刻成立、变速取整会丢失哪些信息，[人生](domains/life/lean/README.md)区分有历史依据和当前仍适用的决定。原语 ID、领域模块版本和现实验证状态保持不变。
+
+`0.6.4` 更新了工作台模块 `0.1.3`。工作台技术门逐条核验指定证据，并用相同的合成案例对照 Lean 与 Python。元层、设计、学习新增任务相对的删除与成本下界，工作流保留身份投影和历史重试反例。[当前数学切片与复现](LEAN.md) · [历史独立复核](LEAN_REVIEW.md)
 
 - 元层：以四域工作定义的固定提交为基线，新编构造方法和推导案例，并查阅 SICP 与 Parnas 原始文献。区分相对最小性、职责分工与数学独立性；没有证明当前集合最少或完成真实使用验证。详见[来源与边界](meta/SOURCES.md)。
 - 人生：Life State 自带定义来自 `personal-cognition-data` 的固定提交；PCA V0 文档来自 `personal-cognition-audit` 的固定提交。两者差异在[人生兼容说明](domains/life/COMPATIBILITY.md)中保留。没有迁移真实人生记录。
