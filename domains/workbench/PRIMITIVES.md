@@ -31,7 +31,7 @@
 
 **定义**：验收拆为六个独立门禁：
 
-1. `TECHNICAL_VERIFICATION`：内容摘要现在可复算；提供的技术证据 PASS 且级别 ≥ TEST。
+1. `TECHNICAL_VERIFICATION` 要求当下复核内容和摘要。每个指定 ID 唯一解析为本制品同版本、同摘要的 PASS，记录摘要和依赖快照通过，级别至少 TEST，调用者可提高门槛。空列表只核验内容，不能把缺失 ID 当成空列表。
 2. `CONTENT_REVIEW`：已认证人工对确切版本记录 APPROVE。
 3. `BUSINESS_ACCEPTANCE`：独立业务验收记录（`scope=business_acceptance`）。
 4. `AUTHORIZATION`：ACTIVE Grant 绑定到命令级 ActionDigest。
@@ -42,7 +42,7 @@
 
 **前提**：审核者身份可认证；Grant 由可信边界签发；Release 与 Delivery 是独立记录。
 
-**反例**：review 通过但无 Grant；技术校验通过但无人工审核；旧版本审核用于新版本；Release 未批准；证据只有 DOC 级；资产内容被篡改；审核者身份无法确认。七类反例由 `reference/artifact_kernel.py::compute_gates` 与外部回归测试回执固定；本域不包含测试文件。
+**反例**：review 通过但无 Grant；技术校验通过但无人工审核；旧版本审核用于新版本；Release 未批准；证据只有 DOC 级；资产内容被篡改；审核者身份无法确认。六门由 `reference/artifact_kernel.py::compute_gates` 分别计算。模块 0.1.3 在 2026-12-12 修正了技术门的错版、缺失和混合证据误判，保留[技术门反例与验证边界](lean/README.md)。
 
 ## Trace Properties
 

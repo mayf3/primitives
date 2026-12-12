@@ -414,4 +414,10 @@ theorem ce_unverified_commit_refused (u : DeployedUnit) (commits : List Commit)
     rw [hv] at hbad
     simp at hbad
 
+/-- With the same expected digest and expiry, the gate alone cannot distinguish versions. -/
+theorem exchange_version_unobserved (req : ExchangeRequest)
+    (body : ExchangeBody) (now expiry ver : Nat) :
+    exchangeGate { req with version := ver } body now expiry =
+      exchangeGate req body now expiry := rfl
+
 end WorkbenchArtifact.Provisioning

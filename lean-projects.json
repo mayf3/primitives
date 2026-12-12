@@ -10,7 +10,8 @@
         "PrimitiveCore",
         "PrimitiveCore.Abstraction",
         "PrimitiveCore.Contracts",
-        "PrimitiveCore.Refinement"
+        "PrimitiveCore.Refinement",
+        "PrimitiveCore.TaskBasis"
       ]
     },
     {
@@ -48,7 +49,8 @@
         "AgentWorkflow.M5GateCases",
         "AgentWorkflow.M5LedgerCases",
         "AgentWorkflow.M5SensorCases",
-        "AgentWorkflow.M5DistributedOracle"
+        "AgentWorkflow.M5DistributedOracle",
+        "AgentWorkflow.WorkflowBoundary"
       ]
     },
     {
@@ -57,7 +59,8 @@
       "directory": "domains/design/lean",
       "modules": [
         "Design",
-        "Design.Disclosure"
+        "Design.Disclosure",
+        "Design.Basis"
       ]
     },
     {
@@ -66,7 +69,8 @@
       "directory": "domains/learning/lean",
       "modules": [
         "Learning",
-        "Learning.Identifiability"
+        "Learning.Identifiability",
+        "Learning.Minimum"
       ]
     },
     {
@@ -112,6 +116,14 @@
         "WorkbenchArtifact",
         "WorkbenchArtifact.Provisioning",
         "WorkbenchArtifact.HostingAndOps"
+      ],
+      "checks": [
+        {
+          "script": "domains/workbench/lean/check_technical.py",
+          "inputs": [
+            "domains/workbench/reference/artifact_kernel.py"
+          ]
+        }
       ]
     }
   ]

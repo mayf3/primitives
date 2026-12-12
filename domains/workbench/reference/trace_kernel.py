@@ -6,6 +6,7 @@ recomputation) can be checked over real executions, not only unit tests.
 """
 from __future__ import annotations
 
+import inspect
 import json
 from datetime import datetime, timezone
 from typing import Any, Dict, Optional
@@ -39,6 +40,17 @@ class TraceKernel(ArtifactKernel):
     def _wrap(self, op_name: str, call, *args, **kwargs):
         clean = {k: v for k, v in kwargs.items() if v is not None}
         try:
+            if op_name == "record_acceptance":
+                # Snapshot even positional generators before the call. Do not keep
+                # an unserializable iterator in the trace if iteration fails.
+                clean.pop("evidence_ids", None)
+                bound = inspect.signature(call).bind(*args, **kwargs)
+                clean = {k: v for k, v in bound.arguments.items()
+                         if k != "evidence_ids" and v is not None}
+                ids = list(bound.arguments["evidence_ids"])
+                clean["evidence_ids"] = ids
+                bound.arguments["evidence_ids"] = ids
+                args, kwargs = bound.args, bound.kwargs
             result = call(*args, **kwargs)
             self._trace(op_name, clean, result)
             return result
@@ -76,8 +88,7 @@ class TraceKernel(ArtifactKernel):
         return self._wrap("record_delivery", super().record_delivery, *a, **kw)
 
     def record_acceptance(self, *a, **kw):
-        acc = self._wrap("record_acceptance", super().record_acceptance, *a, **kw)
-        return acc
+        return self._wrap("record_acceptance", super().record_acceptance, *a, **kw)
 
     def release(self, *a, **kw):
         return self._wrap("release", super().release, *a, **kw)

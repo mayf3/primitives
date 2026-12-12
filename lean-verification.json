@@ -34,12 +34,15 @@
     "domains/agent-workflow/lean/AgentWorkflow/Outbox.lean": "39e58ab895c95b4e6d3299a38ccc09b21787b1b4b9d528a3c6340f41a83e0698",
     "domains/agent-workflow/lean/AgentWorkflow/Progress.lean": "09305a88c52b27ce311701a5896307be9b43808ecab8e4dfab1fd69bb857ed7a",
     "domains/agent-workflow/lean/AgentWorkflow/ReflexiveAutonomy.lean": "b7f4b421d439fd4cc8714ee82fd73473cfdabab1b7d380fce4aa0d398fe53d04",
+    "domains/agent-workflow/lean/AgentWorkflow/WorkflowBoundary.lean": "9a634be0c67e97d1b9568943046fdeea9247902c21822fcc64263e2d6fa2a9ec",
     "domains/agent-workflow/lean/AgentWorkflow/WpbB3FairReconcile.lean": "11e931e367ee581095c9b04f5d159f034c60a2e046b281d591976c2cd1c76620",
-    "domains/agent-workflow/lean/AgentWorkflow.lean": "282d704f3bb0e2a5168c5a76d80002a502fc5bb43037ecaca04e4fb20c051643",
+    "domains/agent-workflow/lean/AgentWorkflow.lean": "a2a61ac336998ba1d122de9d4ab83b1713094a54c1a3af6082c7e19543a0032d",
+    "domains/design/lean/Design/Basis.lean": "8d289f5a1908ddc48ac51a9356362e0d82a0c3f56d7a528113baa2fe5255cb8a",
     "domains/design/lean/Design/Disclosure.lean": "25f99287edc8d86d97d30203befad89d2c37899f1af6487bcbae7d1e62ee9789",
-    "domains/design/lean/Design.lean": "bacecb862dc737183f95af70ceedf5ece903194c5ff0b2ed42ac9c4bac812a3f",
+    "domains/design/lean/Design.lean": "c0c189e305d2950ee655c7cb9a0108383bfea43d6d325801a594d2709d2d190d",
     "domains/learning/lean/Learning/Identifiability.lean": "5d3473611828d4128d1cd376b904ff8cd4a42708e3c379362974fdb8e6428c10",
-    "domains/learning/lean/Learning.lean": "3c68217714ea68364663b4a6e7fa701e2867536731d14ec4c41a2c3f355f0007",
+    "domains/learning/lean/Learning/Minimum.lean": "7e7e4bf933961fd9ff650ec5fd8d94b24094cd5aba2383d4501fc0d8192ceed9",
+    "domains/learning/lean/Learning.lean": "682ecdb819fd2a381b726b2a8214d353a30cc0e777b765f67ef772db5232c550",
     "domains/life/lean/Life/Commitments.lean": "773896440aff98a68d9ebbfcb0375a5ad7e3efaa34b074ae826e11fa04a9f16b",
     "domains/life/lean/Life.lean": "ef2c1de4f2dcc004ae731e6766f9db9263d8021cd6d9668a09bf83d5c1e771c9",
     "domains/video/examples/concurrent-replies.json": "2594c3a78c67dfa013822b5192a4ce41682015f0c699dca0e36febb8fa57a297",
@@ -47,23 +50,26 @@
     "domains/video/lean/Video.lean": "617cdc8e3d42841fea7bfcb9f4a9baeb7c30fd50738bc68a39edbc23fb8138a1",
     "domains/video/lean/check_example.py": "ae7e2c0adc6280cc9a2dc62649366391b2595cc211d3ec80c7047e4ad4fb8082",
     "domains/workbench/lean/WorkbenchArtifact/HostingAndOps.lean": "fe0aaff3513e8fea6eaaaad2b183ffe3f7c9d45728e0f585277ad764d3d9ed04",
-    "domains/workbench/lean/WorkbenchArtifact/Provisioning.lean": "5bdc685463636956c22fd698f96524f18a60afcc6d110f4361a07f1f25c762f5",
-    "domains/workbench/lean/WorkbenchArtifact.lean": "d6915e7d0e429a9eea353ff6b0a958b1b28be373216b4b69dc24836abd1baba0",
+    "domains/workbench/lean/WorkbenchArtifact/Provisioning.lean": "977932b82a3b0966ecf6c1dcdc741b347fdc34698d55cd0014d87eb44f384a2e",
+    "domains/workbench/lean/WorkbenchArtifact.lean": "40eac91a3965459c4f6c70b8eaf81310d5ed4a845c4dd88f10955a831f9a9bec",
+    "domains/workbench/lean/check_technical.py": "54a28c610f75fea075c9ca7abd1fc8f94d3ff98ad87a7196e335049babec0c23",
+    "domains/workbench/reference/artifact_kernel.py": "0ef49ad214c52c48dbb22a6801ec119129975507a3bd716135cff00d084bdd73",
     "domains/writing/lean/Writing/Revision.lean": "2a7c84edc9ce995bd48103804a754f7c897136fe36760f8587ee6a05cd014dcf",
     "domains/writing/lean/Writing.lean": "30daeb6c10ee864ac70cf9243ab5994ebe641be115adadf5d370ee4bb366f705",
     "lake-manifest.json": "00d6cf90b0de4a988e7c2ebc39e675fa69aa73c11553a343ef483cbe6a2edab8",
-    "lakefile.toml": "bda10cf08d3154224d8436382ca21ccfc89184075fb288af3b6d4a0c1b23c191",
-    "lean-projects.json": "caa0802e4126af2fe515b5478216983d2da8b124a52065ecadf7d3e5845b1237",
+    "lakefile.toml": "d308a09ecfc310989c1985239d3e3ebba25c0f2acf163b5aa1b77809a3ce99f2",
+    "lean-projects.json": "8aa1862c810205a7cb7cd52b8321ec9b40502d7fba4f162e88898d3a1477b551",
     "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "meta/lean/PrimitiveCore/Abstraction.lean": "e9dd5a196a2f7c1749aa1f5e251639ed9fa199cfd6fdbb5cfe1970fd7f02c12a",
     "meta/lean/PrimitiveCore/Contracts.lean": "28a30d31f90e4e3642e8c06ff156ceddf031f84011680ed2ebe21e7a41a28945",
     "meta/lean/PrimitiveCore/Refinement.lean": "62e6df895f2989cd7e23066a84d69e4d6d3557af36df466b4eb0fed8c8ad9745",
-    "meta/lean/PrimitiveCore.lean": "bc12a09d635876e9fe2f7efbd19c63e3d72a7983f31a98bb447697b395e1bf0d",
-    "registry.json": "513c3e77a1313863db7798b0813754954403e3c9fa317296a57214d7039047c2",
+    "meta/lean/PrimitiveCore/TaskBasis.lean": "2cf4c6a853ba38c90e0eeafe44fa5bd9098f179f07b17ff1fec54f1bda183163",
+    "meta/lean/PrimitiveCore.lean": "5aa9ef9dd0c74ba9279443a55dc4af6bbe33a6687899786d1fecbab8c579f1da",
+    "registry.json": "ca6f1857067d838466575cc23987cb0868f2a1c97edb003f63b9ae83341f734e",
     "tools/verify_lean.py": "c74ec450fafb5b1f633223886272017a84e1bad689574e7dedc73c8ad202a326"
   },
   "input_hashes_match_before_after": true,
-  "generated_axiom_audit_sha256": "8fdceb2eb7065f3b99a194afde280aeb61395c23947018dca5a9ebee1a9fc0c2",
+  "generated_axiom_audit_sha256": "45cd0d59a07ac150c231ca32573f316b62c5e7bbcc098ea1467176b015287939",
   "commands": [
     {
       "command": [
@@ -105,13 +111,35 @@
         "lake"
       ],
       "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "domains/workbench/lean/check_technical.py",
+        "--lake",
+        "lake"
+      ],
+      "exit_code": 0
     }
   ],
-  "theorems_audited": 447,
-  "compiled_declarations_audited": 5503,
-  "compiled_theorems_audited": 2110,
+  "theorems_audited": 474,
+  "compiled_declarations_audited": 5664,
+  "compiled_theorems_audited": 2192,
   "compiled_audit_scope": "Every safe logical declaration in the registered modules",
   "unsafe_compiler_declarations_excluded": [
+    "AgentWorkflow.AuditBoundary.checkedBinding._cstage1",
+    "AgentWorkflow.AuditBoundary.checkedBinding._cstage2",
+    "AgentWorkflow.AuditBoundary.claimed._closed_1._cstage2",
+    "AgentWorkflow.AuditBoundary.claimed._cstage1",
+    "AgentWorkflow.AuditBoundary.claimed._cstage2",
+    "AgentWorkflow.AuditBoundary.original._closed_1._cstage2",
+    "AgentWorkflow.AuditBoundary.original._cstage1",
+    "AgentWorkflow.AuditBoundary.original._cstage2",
+    "AgentWorkflow.AuditBoundary.pending._cstage1",
+    "AgentWorkflow.AuditBoundary.pending._cstage2",
+    "AgentWorkflow.AuditBoundary.visit._closed_1._cstage2",
+    "AgentWorkflow.AuditBoundary.visit._cstage1",
+    "AgentWorkflow.AuditBoundary.visit._cstage2",
     "AgentWorkflow.DecisionEligibility.HumanReason.noConfusion._cstage1",
     "AgentWorkflow.DecisionEligibility.HumanReason.noConfusion._cstage2",
     "AgentWorkflow.DecisionEligibility.HumanReason.noConfusion._rarg._cstage2",
@@ -2297,6 +2325,30 @@
     "AgentWorkflow.WpbB3FairReconcile.scanTruncated._cstage2",
     "AgentWorkflow.WpbB3FairReconcile.stepRemaining._cstage1",
     "AgentWorkflow.WpbB3FairReconcile.stepRemaining._cstage2",
+    "Design.Basis.Field.noConfusion._cstage1",
+    "Design.Basis.Field.noConfusion._cstage2",
+    "Design.Basis.Field.noConfusion._rarg._closed_1._cstage2",
+    "Design.Basis.Field.noConfusion._rarg._cstage2",
+    "Design.Basis.Field.noConfusion._rarg._lambda_1._cstage2",
+    "Design.Basis.Field.ofNat._cstage1",
+    "Design.Basis.Field.ofNat._cstage2",
+    "Design.Basis.Field.toCtorIdx._cstage1",
+    "Design.Basis.Field.toCtorIdx._cstage2",
+    "Design.Basis.instDecidableEqField._cstage1",
+    "Design.Basis.instDecidableEqField._cstage2",
+    "Design.Basis.queryCount._cstage1",
+    "Design.Basis.queryCount._cstage2",
+    "Design.Basis.queryCount.match_1._cstage1",
+    "Design.Basis.read._cstage1",
+    "Design.Basis.read._cstage2",
+    "Design.Basis.read.match_1._cstage1",
+    "Design.Basis.solve._closed_1._cstage2",
+    "Design.Basis.solve._closed_2._cstage2",
+    "Design.Basis.solve._closed_3._cstage2",
+    "Design.Basis.solve._closed_4._cstage2",
+    "Design.Basis.solve._closed_5._cstage2",
+    "Design.Basis.solve._cstage1",
+    "Design.Basis.solve._cstage2",
     "Design.Disclosure.NextAction.noConfusion._cstage1",
     "Design.Disclosure.NextAction.noConfusion._cstage2",
     "Design.Disclosure.NextAction.noConfusion._rarg._closed_1._cstage2",
@@ -2360,6 +2412,8 @@
     "Learning.Identifiability.instReprStrategyModel._closed_1._cstage2",
     "Learning.Identifiability.instReprStrategyModel._cstage1",
     "Learning.Identifiability.instReprStrategyModel._cstage2",
+    "Learning.Minimum.scales._cstage1",
+    "Learning.Minimum.scales._cstage2",
     "Life.Commitments.empty._closed_1._cstage2",
     "Life.Commitments.empty._cstage1",
     "Life.Commitments.empty._cstage2",
@@ -2638,6 +2692,13 @@
     "PrimitiveCore.Abstraction.observed._cstage1",
     "PrimitiveCore.Abstraction.observed._cstage2",
     "PrimitiveCore.Abstraction.observed._rarg._cstage2",
+    "PrimitiveCore.TaskBasis.depth._cstage1",
+    "PrimitiveCore.TaskBasis.depth._cstage2",
+    "PrimitiveCore.TaskBasis.depth._rarg._cstage2",
+    "PrimitiveCore.TaskBasis.run._cstage1",
+    "PrimitiveCore.TaskBasis.run._cstage2",
+    "PrimitiveCore.TaskBasis.run._rarg._cstage2",
+    "PrimitiveCore.TaskBasis.run.match_1._cstage1",
     "Prod.repr._at._private.AgentWorkflow.M5Remote.0.AgentWorkflow.M5Remote.reprPair.«_@».AgentWorkflow.M5Remote._hyg.1378._spec_2",
     "Prod.repr._at._private.AgentWorkflow.M5Remote.0.AgentWorkflow.M5Remote.reprPair.«_@».AgentWorkflow.M5Remote._hyg.1378._spec_2._closed_1._cstage2",
     "Prod.repr._at._private.AgentWorkflow.M5Remote.0.AgentWorkflow.M5Remote.reprPair.«_@».AgentWorkflow.M5Remote._hyg.1378._spec_2._closed_2._cstage2",
@@ -2914,6 +2975,11 @@
     "WorkbenchArtifact.instReprLocator._closed_1._cstage2",
     "WorkbenchArtifact.instReprLocator._cstage1",
     "WorkbenchArtifact.instReprLocator._cstage2",
+    "WorkbenchArtifact.techCheck._cstage1",
+    "WorkbenchArtifact.techCheck._cstage2",
+    "WorkbenchArtifact.techCheckOne._cstage1",
+    "WorkbenchArtifact.techCheckOne._cstage2",
+    "WorkbenchArtifact.techCheckOne.match_1._cstage1",
     "WorkbenchArtifact.versionRef._cstage1",
     "WorkbenchArtifact.versionRef._cstage2",
     "_private.AgentWorkflow.DecisionEligibility.0.AgentWorkflow.DecisionEligibility.decEqEscalationWitness.match_1.«_@».AgentWorkflow.DecisionEligibility._hyg.583._cstage1",
@@ -5224,6 +5290,15 @@
     "_private.AgentWorkflow.WpbB3FairReconcile.0.AgentWorkflow.WpbB3FairReconcile.scanRange.match_1.splitter._cstage1",
     "_private.AgentWorkflow.WpbB3FairReconcile.0.AgentWorkflow.WpbB3FairReconcile.scanRange.match_1.splitter._cstage2",
     "_private.AgentWorkflow.WpbB3FairReconcile.0.AgentWorkflow.WpbB3FairReconcile.scanRange.match_1.splitter._rarg._cstage2",
+    "_private.Design.Basis.0.Design.Basis.queryCount.match_1.splitter._cstage1",
+    "_private.Design.Basis.0.Design.Basis.queryCount.match_1.splitter._cstage2",
+    "_private.Design.Basis.0.Design.Basis.queryCount.match_1.splitter._rarg._cstage2",
+    "_private.Design.Basis.0.Design.Basis.read.match_1.splitter._cstage1",
+    "_private.Design.Basis.0.Design.Basis.read.match_1.splitter._cstage2",
+    "_private.Design.Basis.0.Design.Basis.read.match_1.splitter._rarg._cstage2",
+    "_private.Design.Basis.0.PrimitiveCore.TaskBasis.run.match_1.splitter._cstage1",
+    "_private.Design.Basis.0.PrimitiveCore.TaskBasis.run.match_1.splitter._cstage2",
+    "_private.Design.Basis.0.PrimitiveCore.TaskBasis.run.match_1.splitter._rarg._cstage2",
     "_private.Design.Disclosure.0.Design.Disclosure.decEqPageState.match_1.«_@».Design.Disclosure._hyg.39._cstage1",
     "_private.Design.Disclosure.0.Design.Disclosure.decEqPageState.«_@».Design.Disclosure._hyg.39._cstage1",
     "_private.Design.Disclosure.0.Design.Disclosure.decEqPageState.«_@».Design.Disclosure._hyg.39._cstage2",
@@ -5424,6 +5499,9 @@
     "_private.Life.Commitments.0.Life.Commitments.run.match_1.splitter._cstage1",
     "_private.Life.Commitments.0.Life.Commitments.run.match_1.splitter._cstage2",
     "_private.Life.Commitments.0.Life.Commitments.run.match_1.splitter._rarg._cstage2",
+    "_private.PrimitiveCore.TaskBasis.0.PrimitiveCore.TaskBasis.run.match_1.splitter._cstage1",
+    "_private.PrimitiveCore.TaskBasis.0.PrimitiveCore.TaskBasis.run.match_1.splitter._cstage2",
+    "_private.PrimitiveCore.TaskBasis.0.PrimitiveCore.TaskBasis.run.match_1.splitter._rarg._cstage2",
     "_private.Video.Temporal.0.Video.Temporal.completedCount.match_1.splitter._cstage1",
     "_private.Video.Temporal.0.Video.Temporal.completedCount.match_1.splitter._cstage2",
     "_private.Video.Temporal.0.Video.Temporal.completedCount.match_1.splitter._rarg._cstage2",
@@ -5564,6 +5642,9 @@
     "_private.WorkbenchArtifact.0.WorkbenchArtifact.reprLocator.«_@».WorkbenchArtifact._hyg.385._closed_5._cstage2",
     "_private.WorkbenchArtifact.0.WorkbenchArtifact.reprLocator.«_@».WorkbenchArtifact._hyg.385._cstage1",
     "_private.WorkbenchArtifact.0.WorkbenchArtifact.reprLocator.«_@».WorkbenchArtifact._hyg.385._cstage2",
+    "_private.WorkbenchArtifact.0.WorkbenchArtifact.techCheckOne.match_1.splitter._cstage1",
+    "_private.WorkbenchArtifact.0.WorkbenchArtifact.techCheckOne.match_1.splitter._cstage2",
+    "_private.WorkbenchArtifact.0.WorkbenchArtifact.techCheckOne.match_1.splitter._rarg._cstage2",
     "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqDomainBusinessKey.match_1.«_@».WorkbenchArtifact.HostingAndOps._hyg.3171._cstage1",
     "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqDomainBusinessKey.«_@».WorkbenchArtifact.HostingAndOps._hyg.3171._cstage1",
     "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqDomainBusinessKey.«_@».WorkbenchArtifact.HostingAndOps._hyg.3171._cstage2",
@@ -5889,29 +5970,33 @@
     "AgentWorkflow.WpbB3FairReconcile.remainingAfter._unsafe_rec",
     "AgentWorkflow.WpbB3FairReconcile.runCycles._unsafe_rec",
     "AgentWorkflow.WpbB3FairReconcile.scanRange._unsafe_rec",
+    "Design.Basis.queryCount._unsafe_rec",
     "Life.Commitments.run._unsafe_rec",
+    "PrimitiveCore.TaskBasis.depth._unsafe_rec",
+    "PrimitiveCore.TaskBasis.run._unsafe_rec",
+    "PrimitiveCore.TaskBasis.uses._unsafe_rec",
     "Video.Temporal.completedCount._unsafe_rec"
   ],
   "domains": {
     "meta": {
       "library": "PrimitiveCore",
       "directory": "meta/lean",
-      "theorems_audited": 9
+      "theorems_audited": 15
     },
     "agent-workflow": {
       "library": "AgentWorkflow",
       "directory": "domains/agent-workflow/lean",
-      "theorems_audited": 332
+      "theorems_audited": 338
     },
     "design": {
       "library": "Design",
       "directory": "domains/design/lean",
-      "theorems_audited": 9
+      "theorems_audited": 16
     },
     "learning": {
       "library": "Learning",
       "directory": "domains/learning/lean",
-      "theorems_audited": 8
+      "theorems_audited": 11
     },
     "video": {
       "library": "Video",
@@ -5931,10 +6016,20 @@
     "workbench": {
       "library": "WorkbenchArtifact",
       "directory": "domains/workbench/lean",
-      "theorems_audited": 53
+      "theorems_audited": 58
     }
   },
   "theorem_axioms": {
+    "AgentWorkflow.AuditBoundary.binding_controls": [],
+    "AgentWorkflow.AuditBoundary.checked_binding_iff": [
+      "propext"
+    ],
+    "AgentWorkflow.AuditBoundary.legacy_all_pending": [],
+    "AgentWorkflow.AuditBoundary.legacy_claim_after_cap": [],
+    "AgentWorkflow.AuditBoundary.no_instance_decision": [
+      "Classical.choice"
+    ],
+    "AgentWorkflow.AuditBoundary.twelfth_outcome_controls": [],
     "AgentWorkflow.DecisionEligibility.automatic_recovery_suppresses_human_decision": [
       "propext"
     ],
@@ -6750,6 +6845,25 @@
     "AgentWorkflow.WpbB3FairReconcile.stale_observation_cannot_create": [
       "propext"
     ],
+    "Design.Basis.acceptance_necessary": [
+      "propext"
+    ],
+    "Design.Basis.every_solution_needs_two": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Design.Basis.no_single_bit": [
+      "propext"
+    ],
+    "Design.Basis.permission_necessary": [
+      "propext"
+    ],
+    "Design.Basis.solve_cost_at_most_two": [],
+    "Design.Basis.some_input_needs_two": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Design.Basis.two_tests_suffice": [],
     "Design.Disclosure.changing_hidden_detail_preserves_view": [],
     "Design.Disclosure.collapsed_page_hides_only_detail": [],
     "Design.Disclosure.expanded_page_shows_detail": [],
@@ -6785,6 +6899,17 @@
     "Learning.Identifiability.three_questions_distinguish_declared_models": [
       "Quot.sound",
       "propext"
+    ],
+    "Learning.Minimum.frame_exact": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Learning.Minimum.min_two": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Learning.Minimum.scale_only_one": [
+      "Classical.choice"
     ],
     "Life.Commitments.commitment_does_not_support_another_version": [
       "propext"
@@ -6831,6 +6956,24 @@
     "PrimitiveCore.Refinement.finite_trace_refinement": [],
     "PrimitiveCore.Refinement.probe_establishes_assumption": [],
     "PrimitiveCore.Refinement.snapshot_evidence_establishes_assumption": [],
+    "PrimitiveCore.TaskBasis.common_choice_iff_policy": [
+      "Classical.choice"
+    ],
+    "PrimitiveCore.TaskBasis.no_plan_after_deletion": [
+      "propext"
+    ],
+    "PrimitiveCore.TaskBasis.no_repair_by_recoding": [
+      "Classical.choice"
+    ],
+    "PrimitiveCore.TaskBasis.pairwise_not_enough": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PrimitiveCore.TaskBasis.same_tests_same_output": [
+      "propext"
+    ],
+    "PrimitiveCore.TaskBasis.transfer_safety": [],
     "Video.Temporal.affine_completed_count": [
       "Classical.choice",
       "Quot.sound",
@@ -6995,6 +7138,7 @@
     "WorkbenchArtifact.Provisioning.deploy_main_verified_witness": [],
     "WorkbenchArtifact.Provisioning.derive_binds_domain": [],
     "WorkbenchArtifact.Provisioning.derive_binds_owner": [],
+    "WorkbenchArtifact.Provisioning.exchange_version_unobserved": [],
     "WorkbenchArtifact.Provisioning.git_backed_deployment": [
       "Quot.sound",
       "propext"
@@ -7021,6 +7165,9 @@
     "WorkbenchArtifact.action_digest_mismatch_not_applicable": [],
     "WorkbenchArtifact.applied_decision_matches_subject": [],
     "WorkbenchArtifact.applied_evidence_matches_subject": [],
+    "WorkbenchArtifact.current_evidence_positive": [
+      "propext"
+    ],
     "WorkbenchArtifact.decision_version_bound": [],
     "WorkbenchArtifact.digest_mismatch_blocks_acceptance": [],
     "WorkbenchArtifact.nonhuman_decision_not_applicable": [
@@ -7029,7 +7176,19 @@
     "WorkbenchArtifact.rename_preserves_artifact_id": [],
     "WorkbenchArtifact.rename_preserves_digest": [],
     "WorkbenchArtifact.same_digest_two_artifacts": [],
+    "WorkbenchArtifact.stale_blocks_even_with_other_passes": [
+      "Quot.sound",
+      "propext"
+    ],
     "WorkbenchArtifact.stale_evidence_not_applicable": [],
+    "WorkbenchArtifact.tech_check_exact": [
+      "Quot.sound",
+      "propext"
+    ],
+    "WorkbenchArtifact.tech_check_one_exact": [
+      "Quot.sound",
+      "propext"
+    ],
     "WorkbenchArtifact.version_ref_exact": [],
     "Writing.Revision.deleting_required_information_is_not_faithful": [],
     "Writing.Revision.entails_transitive": [],
@@ -7041,6 +7200,112 @@
     "Writing.Revision.unchanged_supported_meaning_is_faithful": []
   },
   "compiled_declarations": {
+    "AgentWorkflow.AuditBoundary.LegacyKickStep": {
+      "module": "AgentWorkflow.WorkflowBoundary",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "AgentWorkflow.AuditBoundary.LegacyKickStep.casesOn": {
+      "module": "AgentWorkflow.WorkflowBoundary",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.AuditBoundary.LegacyKickStep.claim": {
+      "module": "AgentWorkflow.WorkflowBoundary",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.AuditBoundary.LegacyKickStep.rec": {
+      "module": "AgentWorkflow.WorkflowBoundary",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "AgentWorkflow.AuditBoundary.LegacyKickStep.recOn": {
+      "module": "AgentWorkflow.WorkflowBoundary",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.AuditBoundary.LegacyKickStep.retry": {
+      "module": "AgentWorkflow.WorkflowBoundary",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "AgentWorkflow.AuditBoundary.binding_controls": {
+      "module": "AgentWorkflow.WorkflowBoundary",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.AuditBoundary.checkedBinding": {
+      "module": "AgentWorkflow.WorkflowBoundary",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.AuditBoundary.checkedBinding.eq_1": {
+      "module": "AgentWorkflow.WorkflowBoundary",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.AuditBoundary.checked_binding_iff": {
+      "module": "AgentWorkflow.WorkflowBoundary",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "AgentWorkflow.AuditBoundary.checked_binding_iff._proof_1": {
+      "module": "AgentWorkflow.WorkflowBoundary",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "AgentWorkflow.AuditBoundary.claimed": {
+      "module": "AgentWorkflow.WorkflowBoundary",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.AuditBoundary.legacyRowStep": {
+      "module": "AgentWorkflow.WorkflowBoundary",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.AuditBoundary.legacy_all_pending": {
+      "module": "AgentWorkflow.WorkflowBoundary",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.AuditBoundary.legacy_claim_after_cap": {
+      "module": "AgentWorkflow.WorkflowBoundary",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.AuditBoundary.no_instance_decision": {
+      "module": "AgentWorkflow.WorkflowBoundary",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice"
+      ]
+    },
+    "AgentWorkflow.AuditBoundary.original": {
+      "module": "AgentWorkflow.WorkflowBoundary",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.AuditBoundary.pending": {
+      "module": "AgentWorkflow.WorkflowBoundary",
+      "kind": "definition",
+      "axioms": []
+    },
+    "AgentWorkflow.AuditBoundary.twelfth_outcome_controls": {
+      "module": "AgentWorkflow.WorkflowBoundary",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "AgentWorkflow.AuditBoundary.visit": {
+      "module": "AgentWorkflow.WorkflowBoundary",
+      "kind": "definition",
+      "axioms": []
+    },
     "AgentWorkflow.DecisionEligibility.EscalationWitness": {
       "module": "AgentWorkflow.DecisionEligibility",
       "kind": "inductive",
@@ -25511,6 +25776,245 @@
       "kind": "theorem",
       "axioms": []
     },
+    "Design.Basis.Field": {
+      "module": "Design.Basis",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "Design.Basis.Field._sizeOf_1": {
+      "module": "Design.Basis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Design.Basis.Field._sizeOf_inst": {
+      "module": "Design.Basis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Design.Basis.Field.accepted": {
+      "module": "Design.Basis",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "Design.Basis.Field.accepted.sizeOf_spec": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Design.Basis.Field.casesOn": {
+      "module": "Design.Basis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Design.Basis.Field.expanded": {
+      "module": "Design.Basis",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "Design.Basis.Field.expanded.sizeOf_spec": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Design.Basis.Field.noConfusion": {
+      "module": "Design.Basis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Design.Basis.Field.noConfusionType": {
+      "module": "Design.Basis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Design.Basis.Field.ofNat": {
+      "module": "Design.Basis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Design.Basis.Field.ofNat_toCtorIdx": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Design.Basis.Field.permission": {
+      "module": "Design.Basis",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "Design.Basis.Field.permission.sizeOf_spec": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Design.Basis.Field.rec": {
+      "module": "Design.Basis",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "Design.Basis.Field.recOn": {
+      "module": "Design.Basis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Design.Basis.Field.toCtorIdx": {
+      "module": "Design.Basis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Design.Basis.acceptance_necessary": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Design.Basis.every_solution_needs_two": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Design.Basis.every_solution_needs_two._proof_3": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Design.Basis.every_solution_needs_two._proof_4": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Design.Basis.instDecidableEqField": {
+      "module": "Design.Basis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Design.Basis.instDecidableEqField._proof_1": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Design.Basis.instDecidableEqField._proof_2": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Design.Basis.no_single_bit": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Design.Basis.permission_necessary": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Design.Basis.queryCount": {
+      "module": "Design.Basis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Design.Basis.queryCount._sunfold": {
+      "module": "Design.Basis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Design.Basis.queryCount.eq_1": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Design.Basis.queryCount.eq_2": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Design.Basis.queryCount.match_1": {
+      "module": "Design.Basis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Design.Basis.read": {
+      "module": "Design.Basis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Design.Basis.read.eq_1": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Design.Basis.read.eq_2": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Design.Basis.read.eq_3": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Design.Basis.read.match_1": {
+      "module": "Design.Basis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Design.Basis.solve": {
+      "module": "Design.Basis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Design.Basis.solve.eq_1": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Design.Basis.solve_cost_at_most_two": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Design.Basis.some_input_needs_two": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Design.Basis.some_input_needs_two._proof_3": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Design.Basis.some_input_needs_two._proof_4": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Design.Basis.two_tests_suffice": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": []
+    },
     "Design.Disclosure.NextAction": {
       "module": "Design.Disclosure",
       "kind": "inductive",
@@ -26078,6 +26582,55 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "Learning.Minimum.frame_exact": {
+      "module": "Learning.Minimum",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Learning.Minimum.frame_exact._proof_1": {
+      "module": "Learning.Minimum",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Learning.Minimum.frame_exact._proof_2": {
+      "module": "Learning.Minimum",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Learning.Minimum.min_two": {
+      "module": "Learning.Minimum",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Learning.Minimum.min_two.match_1": {
+      "module": "Learning.Minimum",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Learning.Minimum.scale_only_one": {
+      "module": "Learning.Minimum",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice"
+      ]
+    },
+    "Learning.Minimum.scales": {
+      "module": "Learning.Minimum",
+      "kind": "definition",
+      "axioms": []
     },
     "Life.Commitments.Event": {
       "module": "Life.Commitments",
@@ -26848,6 +27401,230 @@
     "PrimitiveCore.Refinement.snapshot_evidence_establishes_assumption": {
       "module": "PrimitiveCore.Refinement",
       "kind": "theorem",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.CommonChoice": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.Plan": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.Plan._sizeOf_1": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.Plan._sizeOf_inst": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.Plan.ask": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.Plan.ask.inj": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.Plan.ask.injEq": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "PrimitiveCore.TaskBasis.Plan.ask.sizeOf_spec": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.Plan.below": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.Plan.binductionOn": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.Plan.brecOn": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.Plan.casesOn": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.Plan.done": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.Plan.done.inj": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.Plan.done.injEq": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "PrimitiveCore.TaskBasis.Plan.done.sizeOf_spec": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.Plan.ibelow": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.Plan.noConfusion": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.Plan.noConfusionType": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.Plan.rec": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.Plan.recOn": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.common_choice_iff_policy": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice"
+      ]
+    },
+    "PrimitiveCore.TaskBasis.depth": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.depth._sunfold": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.depth.eq_1": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.depth.eq_2": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.no_plan_after_deletion": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "PrimitiveCore.TaskBasis.no_repair_by_recoding": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice"
+      ]
+    },
+    "PrimitiveCore.TaskBasis.pairwise_not_enough": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PrimitiveCore.TaskBasis.pairwise_not_enough._proof_1": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PrimitiveCore.TaskBasis.pairwise_not_enough._proof_2": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PrimitiveCore.TaskBasis.run": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.run._sunfold": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.run.eq_1": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.run.eq_2": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.run.match_1": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.same_tests_same_output": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "PrimitiveCore.TaskBasis.transfer_safety": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.uses": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.TaskBasis.uses._sunfold": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "definition",
       "axioms": []
     },
     "Video.Temporal.Affine": {
@@ -30135,6 +30912,11 @@
       "kind": "theorem",
       "axioms": []
     },
+    "WorkbenchArtifact.Provisioning.exchange_version_unobserved": {
+      "module": "WorkbenchArtifact.Provisioning",
+      "kind": "theorem",
+      "axioms": []
+    },
     "WorkbenchArtifact.Provisioning.git_backed_deployment": {
       "module": "WorkbenchArtifact.Provisioning",
       "kind": "theorem",
@@ -30313,6 +31095,93 @@
         "propext"
       ]
     },
+    "WorkbenchArtifact.TechSample": {
+      "module": "WorkbenchArtifact",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "WorkbenchArtifact.TechSample._sizeOf_1": {
+      "module": "WorkbenchArtifact",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.TechSample._sizeOf_inst": {
+      "module": "WorkbenchArtifact",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.TechSample.casesOn": {
+      "module": "WorkbenchArtifact",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.TechSample.dependenciesOK": {
+      "module": "WorkbenchArtifact",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.TechSample.digestOK": {
+      "module": "WorkbenchArtifact",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.TechSample.ev": {
+      "module": "WorkbenchArtifact",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.TechSample.levelOK": {
+      "module": "WorkbenchArtifact",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.TechSample.mk": {
+      "module": "WorkbenchArtifact",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.TechSample.mk._flat_ctor": {
+      "module": "WorkbenchArtifact",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.TechSample.mk.inj": {
+      "module": "WorkbenchArtifact",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.TechSample.mk.injEq": {
+      "module": "WorkbenchArtifact",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.TechSample.mk.sizeOf_spec": {
+      "module": "WorkbenchArtifact",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.TechSample.noConfusion": {
+      "module": "WorkbenchArtifact",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.TechSample.noConfusionType": {
+      "module": "WorkbenchArtifact",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.TechSample.rec": {
+      "module": "WorkbenchArtifact",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "WorkbenchArtifact.TechSample.recOn": {
+      "module": "WorkbenchArtifact",
+      "kind": "definition",
+      "axioms": []
+    },
     "WorkbenchArtifact.action_digest_mismatch_not_applicable": {
       "module": "WorkbenchArtifact",
       "kind": "theorem",
@@ -30327,6 +31196,13 @@
       "module": "WorkbenchArtifact",
       "kind": "theorem",
       "axioms": []
+    },
+    "WorkbenchArtifact.current_evidence_positive": {
+      "module": "WorkbenchArtifact",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
     },
     "WorkbenchArtifact.decisionApplies": {
       "module": "WorkbenchArtifact",
@@ -30356,6 +31232,11 @@
     "WorkbenchArtifact.evidenceApplies": {
       "module": "WorkbenchArtifact",
       "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.evidenceApplies.eq_1": {
+      "module": "WorkbenchArtifact",
+      "kind": "theorem",
       "axioms": []
     },
     "WorkbenchArtifact.instDecidableEqArtifactId": {
@@ -30448,10 +31329,104 @@
       "kind": "theorem",
       "axioms": []
     },
+    "WorkbenchArtifact.stale_blocks_even_with_other_passes": {
+      "module": "WorkbenchArtifact",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "WorkbenchArtifact.stale_evidence_not_applicable": {
       "module": "WorkbenchArtifact",
       "kind": "theorem",
       "axioms": []
+    },
+    "WorkbenchArtifact.techAcceptable": {
+      "module": "WorkbenchArtifact",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.techAcceptable.eq_1": {
+      "module": "WorkbenchArtifact",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.techCheck": {
+      "module": "WorkbenchArtifact",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.techCheck.eq_1": {
+      "module": "WorkbenchArtifact",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.techCheckOne": {
+      "module": "WorkbenchArtifact",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.techCheckOne.eq_1": {
+      "module": "WorkbenchArtifact",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.techCheckOne.eq_2": {
+      "module": "WorkbenchArtifact",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "WorkbenchArtifact.techCheckOne.match_1": {
+      "module": "WorkbenchArtifact",
+      "kind": "definition",
+      "axioms": []
+    },
+    "WorkbenchArtifact.tech_check_exact": {
+      "module": "WorkbenchArtifact",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.tech_check_exact._proof_20": {
+      "module": "WorkbenchArtifact",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.tech_check_exact._proof_21": {
+      "module": "WorkbenchArtifact",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.tech_check_exact._proof_22": {
+      "module": "WorkbenchArtifact",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.tech_check_one_exact": {
+      "module": "WorkbenchArtifact",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "WorkbenchArtifact.tech_check_one_exact._proof_20": {
+      "module": "WorkbenchArtifact",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
     },
     "WorkbenchArtifact.versionRef": {
       "module": "WorkbenchArtifact",
@@ -34805,6 +35780,56 @@
       "kind": "definition",
       "axioms": []
     },
+    "_private.Design.Basis.0.Design.Basis.queryCount.match_1.eq_1": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.Design.Basis.0.Design.Basis.queryCount.match_1.eq_2": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.Design.Basis.0.Design.Basis.queryCount.match_1.splitter": {
+      "module": "Design.Basis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.Design.Basis.0.Design.Basis.read.match_1.eq_1": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.Design.Basis.0.Design.Basis.read.match_1.eq_2": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.Design.Basis.0.Design.Basis.read.match_1.eq_3": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.Design.Basis.0.Design.Basis.read.match_1.splitter": {
+      "module": "Design.Basis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.Design.Basis.0.PrimitiveCore.TaskBasis.run.match_1.eq_1": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.Design.Basis.0.PrimitiveCore.TaskBasis.run.match_1.eq_2": {
+      "module": "Design.Basis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.Design.Basis.0.PrimitiveCore.TaskBasis.run.match_1.splitter": {
+      "module": "Design.Basis",
+      "kind": "definition",
+      "axioms": []
+    },
     "_private.Design.Disclosure.0.Design.Disclosure.decEqPageState._@.Design.Disclosure._hyg.39": {
       "module": "Design.Disclosure",
       "kind": "definition",
@@ -35130,6 +36155,21 @@
       "kind": "definition",
       "axioms": []
     },
+    "_private.PrimitiveCore.TaskBasis.0.PrimitiveCore.TaskBasis.run.match_1.eq_1": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.PrimitiveCore.TaskBasis.0.PrimitiveCore.TaskBasis.run.match_1.eq_2": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.PrimitiveCore.TaskBasis.0.PrimitiveCore.TaskBasis.run.match_1.splitter": {
+      "module": "PrimitiveCore.TaskBasis",
+      "kind": "definition",
+      "axioms": []
+    },
     "_private.Video.Temporal.0.Video.Temporal.completedCount.match_1.eq_1": {
       "module": "Video.Temporal",
       "kind": "theorem",
@@ -35377,6 +36417,21 @@
       "axioms": [
         "propext"
       ]
+    },
+    "_private.WorkbenchArtifact.0.WorkbenchArtifact.techCheckOne.match_1.eq_1": {
+      "module": "WorkbenchArtifact",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.0.WorkbenchArtifact.techCheckOne.match_1.eq_2": {
+      "module": "WorkbenchArtifact",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.WorkbenchArtifact.0.WorkbenchArtifact.techCheckOne.match_1.splitter": {
+      "module": "WorkbenchArtifact",
+      "kind": "definition",
+      "axioms": []
     },
     "_private.WorkbenchArtifact.HostingAndOps.0.WorkbenchArtifact.HostingAndOps.decEqDomainBusinessKey._@.WorkbenchArtifact.HostingAndOps._hyg.3171": {
       "module": "WorkbenchArtifact.HostingAndOps",

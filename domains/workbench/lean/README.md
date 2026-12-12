@@ -1,8 +1,8 @@
 # WorkbenchArtifact — 有限模型
 
-`WorkbenchArtifact.lean` 在 namespace `WorkbenchArtifact` 中定义 `Digest`、`ArtifactId`、`Locator`、`ArtifactVersion`、`Evidence`、`Decision` 与 11 条定理，全部为有限模型性质，无 `sorry`/`axiom`。
+`WorkbenchArtifact.lean` 在 namespace `WorkbenchArtifact` 中定义 `Digest`、`ArtifactId`、`Locator`、`ArtifactVersion`、`Evidence`、`Decision` 与技术门判定，共 15 条定理，全部为有限模型性质，无 `sorry`/`axiom`。
 
-`WorkbenchArtifact/Provisioning.lean` 在 namespace `WorkbenchArtifact.Provisioning` 中定义 Workflow 迁移载荷、按域派生工作台、内核不变量、按引用制品交换与 git 底座部署的有限模型，含 23 条定理（含辅助引理、正控与反例），同样无 `sorry`/`axiom`。两模块由库根 `WorkbenchArtifact.lean` 汇总。
+`WorkbenchArtifact/Provisioning.lean` 在 namespace `WorkbenchArtifact.Provisioning` 中定义 Workflow 迁移载荷、按域派生工作台、内核不变量、按引用制品交换与 git 底座部署的有限模型，含 24 条定理（含辅助引理、正控与反例），同样无 `sorry`/`axiom`。两模块由库根 `WorkbenchArtifact.lean` 汇总。
 
 `WorkbenchArtifact/HostingAndOps.lean` 在 namespace `WorkbenchArtifact.HostingAndOps` 中定义托管形态（`embeddedRoute`/`standaloneService`）、仓储落位（`baseSubdir`/`externalRepo`）、IT 运维账本（`ItOpsLedger`）与受保护 `CorePorts` 的有限模型，含 19 条定理（4 条核心 + 正控 + 反例），同样无 `sorry`/`axiom`。
 
@@ -24,6 +24,21 @@
 | `applied_decision_matches_subject` | Acceptance Gates | 适用决策的 digest 与 subject 一致 |
 | `action_digest_mismatch_not_applicable` | Action Digest | 动作摘要不匹配则不适用于该动作 |
 
+### 技术门与参考实现（模块 0.1.3，2026-12-12）
+
+在 `5a389dc` 的 `compute_gates` 中，只提供旧版的一条 TEST PASS 就能让新版技术门通过。提供一个不存在的 ID 会被当成未提供证据。单遍输入还可能在旧检查后丢失。`record_acceptance` 现冻结输入，技术门使用每条证据的确切版本和检查结果。其余五门继续单独计算。
+
+| 定理 | 性质 |
+|---|---|
+| `tech_check_one_exact` | 单项布尔判定等价于证据适用于本制品版本，且记录、等级与依赖检查均通过。丢失或歧义 ID 映射为 `none` |
+| `tech_check_exact` | 任意有限列表通过当且仅当内容核验成功、满足显式非空策略且每一项合格 |
+| `stale_blocks_even_with_other_passes` | 只要包含旧版本，就算其他项全通过也无法通过技术门 |
+| `current_evidence_positive` | 当前版本有一条合格记录且内容通过，要求非空时也能通过 |
+
+[适配器](check_technical.py)通过根验证入口运行 14 个合成案例。它用独立预期检查 [Python 参考内核](../reference/artifact_kernel.py) 的技术门、六门聚合、首个阻塞门和 ID 留存，并把版本、摘要等价类和每个输入槽映射到 Lean 实例。`requireEvidence=false` 保留内容通过时空列表可过的原有口径。明确请求一个缺失 ID 必须失败。
+
+模型把内容、记录摘要、等级与依赖核验结果作为输入。样例假设字节及记录摘要正确、无依赖，版本仅比较身份与摘要。Python 的摘要计算、快照真实性、持久化、时效与真实上游授权未获精化证明。其他来源或不同最低门槛需单独检查。
+
 ### `WorkbenchArtifact.Provisioning`（派生供给层）
 
 模型对象：`MigrationPayload`（迁移载荷 = 引用 + 摘要 + 受限元数据，类型上无正文字段）、`DomainSpec`/`Workbench`/`ProvisionState`（按域派生）、`BaseImage`/`WorkbenchPolicy`（底座与策略）、`ExchangeRequest`/`ExchangeBody`/`ExchangeVerdict`（按引用交换）、`Commit`/`DeployedUnit`（git 底座部署）。
@@ -42,6 +57,7 @@
 | `kernel_invariant_preservation` | Provisioning Contract | 内核不变量（跨区隔离 + Fail-Closed + 能力受限）在良类型派生下保持 |
 | `ce_illtyped_derive_violates_kernel` | Provisioning Contract | 反例：越权能力请求破坏内核不变量，良类型前提不可省 |
 | `artifact_exchange_soundness` | Provisioning Contract | Ok 蕴含非空 + 同源根 + 未过期 + 摘要一致 |
+| `exchange_version_unobserved` | Provisioning Contract | 仅改变请求版本不改变判定。若需核验确切版本，须另证上游把版本绑定到权威摘要和有效期 |
 | `artifact_exchange_completeness` | Provisioning Contract | 四前提齐备必过闸（闸门精确） |
 | `ce_empty_body_rejected` 等 4 条 `ce_*_rejected` | Provisioning Contract | 四类负例（空正文/根不符/已过期/摘要不符）逐类必拒 |
 | `git_backed_deployment` | Provisioning Contract | 准入蕴含 digest 解析到已合入 main 且构建验证通过的提交 |
@@ -76,8 +92,8 @@
 
 ## 边界
 
-- 模型没有存储、时间、并发或文件系统；不证明 Python 实现。
-- 六态门禁的运行时语义在 `reference/artifact_kernel.py` 与测试中定义，尚未进入 Lean；不得声称已机器证明。
+- 模型没有真实存储、时钟、并发或文件系统，不证明 Python 实现。
+- 技术门已有条件模型证明。完整六门的运行时语义仍由 `reference/artifact_kernel.py` 定义，未证明整体正确。
 - 代码符合性是外部 `contract-v0.2/tools/trace_check.py` 执行的 R1 轨迹检查；本域提供 `reference/trace_kernel.py` 作为轨迹记录器，不是 R3。
 - Provisioning 层是纯模型切片：`thin_control_plane`/`provision_idempotent_unique`/`kernel_invariant_preservation`/`artifact_exchange_soundness`/`git_backed_deployment` 五条核心定理均未映射到任何真实实现的精化证明；反例（正文内联、重复扣费、越权派生、四类交换拒绝、孤儿部署）保留在模型中作为边界证据。
 - HostingAndOps 层同为纯模型切片：`zero_rogue_process`/`route_and_subdir_injective`/`it_registry_complete`/`hosting_promotion_preserves_kernel` 四条核心定理不映射到任何具体部署/调度器/反向代理实现；端口、摘要与提交为抽象占位；反例（core 端口、无审批、未分配端口、businessKey 碰撞、第二 owner、账本重复、未合入提交、三类升级拒绝）保留为边界证据。
