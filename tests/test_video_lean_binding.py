@@ -39,6 +39,17 @@ class VideoLeanBindingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "queue membership"):
             lean_input(self.record)
 
+    def test_text_cannot_redefine_one_completion_or_opening_stock(self):
+        assumptions = self.record["semantic"]["assumptions"]
+        for index, old, new in ((0, "同一工作量的一段", "同一工作量的两段"),
+                                (1, "已有一段", "已有两段")):
+            with self.subTest(index=index):
+                original = assumptions[index]
+                assumptions[index] = original.replace(old, new)
+                with self.assertRaisesRegex(ValueError, "work-unit assumptions"):
+                    lean_input(self.record)
+                assumptions[index] = original
+
     def test_no_implicit_clock_fallback(self):
         for unit in (None, "", "milliseconds"):
             with self.subTest(unit=unit), self.assertRaisesRegex(ValueError, "diagram axes"):

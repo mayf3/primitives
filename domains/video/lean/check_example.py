@@ -58,6 +58,12 @@ def lean_input(record):
     require(record["semantic"]["relations"] == [
         {"from": "queue", "to": "reader", "type": "awaits-reading", "label": "新段生成完毕后计入，读完移出"}
     ], "queue membership must follow writer and reader completions")
+    # Pin the reviewed text: the numeric fields alone cannot distinguish
+    # one paragraph per completion from two under a changed narration.
+    require(record["semantic"]["assumptions"] == [
+        "五项事件共用一把局部秒尺。每个窗口写完同一工作量的一段；这里只计算完成事件，不计滚动像素。",
+        "第 2 秒已有一段写完未读。示意读者一次读一段，读完用 6 秒。实际节目未测定这些工时。",
+    ], "synthetic clock and work-unit assumptions changed; review the binding")
     require("video.temporal-relations" in presentation["primitives"], "temporal primitive is missing")
     events = presentation["event_schedule"]
     require(isinstance(events, list), "event_schedule must be a list")

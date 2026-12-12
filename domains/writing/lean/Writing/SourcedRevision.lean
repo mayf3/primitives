@@ -129,7 +129,25 @@ theorem trace_preserves_nonvacuous_faithfulness {packet : Packet World} {require
   have faithful := certification_implies_faithfulness final
   exact ⟨faithful, supported_draft_has_a_world faithful final.1⟩
 
-/-- Independent rechecking can start even if the discarded draft was false. -/
+/-- A full recheck may discard an arbitrary prior draft. It need not
+pretend that any old claim, or a previous attribution, was used. -/
+theorem edit_by_rechecking {packet : Packet World} {required : Meaning World}
+    (before : Draft World) {after : Draft World} (valid : Certified packet required after) :
+    Edit packet required before after := by
+  obtain ⟨_, grounded, notes, keeps⟩ := valid
+  refine ⟨?_, notes, keeps⟩
+  intro c hc
+  exact ⟨[], c.refs, List.nil_subset _, (grounded c hc).1, rfl,
+    fun w h => (grounded c hc).2 w h.2⟩
+
+/-- Edit certifies that a justification exists. It cannot identify the
+historical edits that led to the result. -/
+theorem edit_iff_certified {packet : Packet World} {required : Meaning World}
+    {before after : Draft World} (initial : Certified packet required before) :
+    Edit packet required before after ↔ Certified packet required after :=
+  ⟨fun edit => trace_preserves_certification initial (.cons edit (.nil after)),
+    edit_by_rechecking before⟩
+
 theorem recheck_iff_certified (packet : Packet World) (required : Meaning World)
     (draft : Draft World) :
     ((∃ w, Evidence packet w) ∧ Edit packet required ⟨[], []⟩ draft) ↔
@@ -138,11 +156,7 @@ theorem recheck_iff_certified (packet : Packet World) (required : Meaning World)
   · rintro ⟨consistent, derived, notes, keeps⟩
     exact ⟨consistent, fun c hc =>
       derived_claim_is_grounded (by simp [Grounded]) (derived c hc), notes, keeps⟩
-  · rintro ⟨consistent, grounded, notes, keeps⟩
-    refine ⟨consistent, ?_, notes, keeps⟩
-    intro c hc
-    exact ⟨[], c.refs, List.Subset.refl _, (grounded c hc).1, rfl,
-      fun w h => (grounded c hc).2 w h.2⟩
+  · exact fun valid => ⟨valid.1, edit_by_rechecking _ valid⟩
 
 /-- Exact feasibility for arbitrary packets and finite drafts. The constructed
 draft says only the required meaning. This is not a search procedure. -/
@@ -168,6 +182,62 @@ theorem certified_draft_exists_iff (packet : Packet World) (required : Meaning W
       obtain rfl := List.mem_singleton.mp hc
       exact ⟨known, supports⟩
     · exact fun w h => h ⟨refs, required⟩ (List.mem_singleton_self _)
+
+/-- A finite inventory suffices to replace the finite support obligation
+by entailment from the whole packet. Missing entries are excluded explicitly. -/
+theorem finite_packet_iff {packet : Packet World} (required : Meaning World)
+    (refs : List SourceRef) (known : Resolved packet refs)
+    (covers : ∀ r p, packet r = some p → r ∈ refs) :
+    (∃ draft, Certified packet required draft) ↔
+      (∃ w, Evidence packet w) ∧ Entails (Evidence packet) required := by
+  constructor
+  · rintro ⟨draft, valid⟩
+    have h := certification_implies_faithfulness valid
+    exact ⟨valid.1, entails_transitive _ _ _ h.1 h.2⟩
+  · rintro ⟨consistent, supported⟩
+    apply (certified_draft_exists_iff ..).mpr
+    refine ⟨consistent, refs, known, ?_⟩
+    exact fun w hw => supported w (fun r p hr => hw r (covers r p hr) p hr)
+
+/-- At location k the packet records just the k-th fact. The whole packet
+entails their universal conjunction, while any finite citation list misses
+some location. The allowed meanings are arbitrary predicates on worlds. -/
+def indexedFacts : Packet (Nat → Prop) :=
+  fun r => some (fun w => w r.location)
+
+theorem whole_packet_need_not_have_finite_support :
+    let allFacts : Meaning (Nat → Prop) := fun w => ∀ k, w k
+    (∃ w, Evidence indexedFacts w) ∧ Entails (Evidence indexedFacts) allFacts ∧
+      ¬ ∃ draft, Certified indexedFacts allFacts draft := by
+  intro allFacts
+  refine ⟨⟨fun _ => True, ?_⟩, ?_, ?_⟩
+  · intro r p hr
+    unfold indexedFacts at hr
+    obtain rfl := Option.some.inj hr
+    trivial
+  · exact fun w evidence k => evidence ⟨0, 0, k⟩ _ rfl
+  · intro existsDraft
+    obtain ⟨_, refs, known, supports⟩ := (certified_draft_exists_iff ..).mp existsDraft
+    have bounded : ∃ k, ∀ r ∈ refs, r.location < k := by
+      clear supports known
+      induction refs with
+      | nil => exact ⟨0, by simp⟩
+      | cons r tail ih =>
+          obtain ⟨k, hk⟩ := ih
+          refine ⟨max (r.location + 1) k, ?_⟩
+          intro a ha
+          rcases List.mem_cons.mp ha with rfl | h
+          · omega
+          · have := hk a h
+            omega
+    obtain ⟨k, bound⟩ := bounded
+    have h : allFacts (fun n => n < k) := by
+      apply supports
+      intro r hr p hp
+      unfold indexedFacts at hp
+      obtain rfl := Option.some.inj hp
+      exact bound r hr
+    exact Nat.lt_irrefl k (h k)
 
 /-- An interpretation unsupported in even one compatible world cannot be
 promoted to a factual consequence in any certified continuation. -/

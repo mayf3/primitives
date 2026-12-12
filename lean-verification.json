@@ -44,21 +44,21 @@
     "domains/learning/lean/Learning/Minimum.lean": "7e7e4bf933961fd9ff650ec5fd8d94b24094cd5aba2383d4501fc0d8192ceed9",
     "domains/learning/lean/Learning.lean": "682ecdb819fd2a381b726b2a8214d353a30cc0e777b765f67ef772db5232c550",
     "domains/life/lean/Life/Commitments.lean": "773896440aff98a68d9ebbfcb0375a5ad7e3efaa34b074ae826e11fa04a9f16b",
-    "domains/life/lean/Life/Current.lean": "969aa419aaf782715d36310537328498022388c20f6f9660247c29ddaa028093",
+    "domains/life/lean/Life/Current.lean": "92f2612f2a136618f7549ebd4de0cb65bb44ad9d355f2154fb6cdd1154fe1d55",
     "domains/life/lean/Life.lean": "b01bd87bb87eab99a18eebbae7c6c71117c5d8e9e878f96934f1f38ae60762d0",
     "domains/video/examples/concurrent-replies.json": "2594c3a78c67dfa013822b5192a4ce41682015f0c699dca0e36febb8fa57a297",
     "domains/video/lean/Video/Prefix.lean": "40253b562a61433063b247ead1da5b62a99c783e75d8b230063f307954ed5a52",
     "domains/video/lean/Video/Quantized.lean": "071ff26905dbd2e7628e9c6ed1258b01c9aa1570ae5f1647dc4e0e0b1409aa25",
     "domains/video/lean/Video/Temporal.lean": "1f4f6392ef4e24a22473a52fcc7a114be417150ad6587aa17f6e46a490b53673",
     "domains/video/lean/Video.lean": "80b3ffa0a26d828dfa2ee6bf89f34d637356a968b8c79570982fb43f84d93ecc",
-    "domains/video/lean/check_example.py": "bd6150f9ecc2560e73a15f875b2c6fa0e41d1ad85b4fbb17801a38df77f64c6a",
+    "domains/video/lean/check_example.py": "2b94118eefc72725c4b7f4baf2b3c6ba15809048d4c11268ee73e62405b761bd",
     "domains/workbench/lean/WorkbenchArtifact/HostingAndOps.lean": "fe0aaff3513e8fea6eaaaad2b183ffe3f7c9d45728e0f585277ad764d3d9ed04",
     "domains/workbench/lean/WorkbenchArtifact/Provisioning.lean": "977932b82a3b0966ecf6c1dcdc741b347fdc34698d55cd0014d87eb44f384a2e",
     "domains/workbench/lean/WorkbenchArtifact.lean": "40eac91a3965459c4f6c70b8eaf81310d5ed4a845c4dd88f10955a831f9a9bec",
     "domains/workbench/lean/check_technical.py": "54a28c610f75fea075c9ca7abd1fc8f94d3ff98ad87a7196e335049babec0c23",
     "domains/workbench/reference/artifact_kernel.py": "0ef49ad214c52c48dbb22a6801ec119129975507a3bd716135cff00d084bdd73",
     "domains/writing/lean/Writing/Revision.lean": "2a7c84edc9ce995bd48103804a754f7c897136fe36760f8587ee6a05cd014dcf",
-    "domains/writing/lean/Writing/SourcedRevision.lean": "bfb334ac39ed4e3d04b02def3a736beee3016fc605d954c1af27dc8292b7182e",
+    "domains/writing/lean/Writing/SourcedRevision.lean": "b35d32a3a4ca69b4553548921ae80388ca76cdbc129b8545215c6b9fa3dbcd2b",
     "domains/writing/lean/Writing.lean": "49005fb623f59b7149f1e9788bfc1d19a56c58f131016557807f81f84f0fc77c",
     "lake-manifest.json": "00d6cf90b0de4a988e7c2ebc39e675fa69aa73c11553a343ef483cbe6a2edab8",
     "lakefile.toml": "8a58cdf578dcfeef36b3320897770374e87dbf6c569403b91e3758b72fe54f88",
@@ -73,7 +73,7 @@
     "tools/verify_lean.py": "c74ec450fafb5b1f633223886272017a84e1bad689574e7dedc73c8ad202a326"
   },
   "input_hashes_match_before_after": true,
-  "generated_axiom_audit_sha256": "f4be55740f5c6f6f3bff16cbf2c7ebf5901ddcfb93b18e21cb4c55648690fbbf",
+  "generated_axiom_audit_sha256": "dd2d21b35858dfc5fd3efa6be5a65edb1813e9b49708621e37c9e2fbe1d1edc8",
   "commands": [
     {
       "command": [
@@ -126,9 +126,9 @@
       "exit_code": 0
     }
   ],
-  "theorems_audited": 536,
-  "compiled_declarations_audited": 6050,
-  "compiled_theorems_audited": 2387,
+  "theorems_audited": 540,
+  "compiled_declarations_audited": 6057,
+  "compiled_theorems_audited": 2393,
   "compiled_audit_scope": "Every safe logical declaration in the registered modules",
   "unsafe_compiler_declarations_excluded": [
     "AgentWorkflow.AuditBoundary.checkedBinding._cstage1",
@@ -2467,7 +2467,6 @@
     "Life.Current.current._closed_2._cstage2",
     "Life.Current.current._cstage1",
     "Life.Current.current._cstage2",
-    "Life.Current.initial._closed_1._cstage2",
     "Life.Current.initial._cstage1",
     "Life.Current.initial._cstage2",
     "Life.Current.instDecidableEqEntry._cstage1",
@@ -2478,6 +2477,7 @@
     "Life.Current.instDecidableEqScope._cstage2",
     "Life.Current.instDecidableEqView._cstage1",
     "Life.Current.instDecidableEqView._cstage2",
+    "Life.Current.instDecidableEqView._rarg._cstage2",
     "Life.Current.instReprEntry._closed_1._cstage2",
     "Life.Current.instReprEntry._cstage1",
     "Life.Current.instReprEntry._cstage2",
@@ -3073,6 +3073,8 @@
     "Writing.SourcedRevision.expanded._closed_6._cstage2",
     "Writing.SourcedRevision.expanded._cstage1",
     "Writing.SourcedRevision.expanded._cstage2",
+    "Writing.SourcedRevision.indexedFacts._cstage1",
+    "Writing.SourcedRevision.indexedFacts._cstage2",
     "Writing.SourcedRevision.instDecidableEqSourceRef._cstage1",
     "Writing.SourcedRevision.instDecidableEqSourceRef._cstage2",
     "Writing.SourcedRevision.material._cstage1",
@@ -5613,9 +5615,10 @@
     "_private.Life.Current.0.Life.Current.decEqScope.match_1.«_@».Life.Current._hyg.26._cstage1",
     "_private.Life.Current.0.Life.Current.decEqScope.«_@».Life.Current._hyg.26._cstage1",
     "_private.Life.Current.0.Life.Current.decEqScope.«_@».Life.Current._hyg.26._cstage2",
-    "_private.Life.Current.0.Life.Current.decEqView.match_1.«_@».Life.Current._hyg.810._cstage1",
-    "_private.Life.Current.0.Life.Current.decEqView.«_@».Life.Current._hyg.810._cstage1",
-    "_private.Life.Current.0.Life.Current.decEqView.«_@».Life.Current._hyg.810._cstage2",
+    "_private.Life.Current.0.Life.Current.decEqView.match_1.«_@».Life.Current._hyg.811._cstage1",
+    "_private.Life.Current.0.Life.Current.decEqView.«_@».Life.Current._hyg.811._cstage1",
+    "_private.Life.Current.0.Life.Current.decEqView.«_@».Life.Current._hyg.811._cstage2",
+    "_private.Life.Current.0.Life.Current.decEqView.«_@».Life.Current._hyg.811._rarg._cstage2",
     "_private.Life.Current.0.Life.Current.reprEntry.«_@».Life.Current._hyg.712._closed_1._cstage2",
     "_private.Life.Current.0.Life.Current.reprEntry.«_@».Life.Current._hyg.712._closed_10._cstage2",
     "_private.Life.Current.0.Life.Current.reprEntry.«_@».Life.Current._hyg.712._closed_2._cstage2",
@@ -5677,14 +5680,15 @@
     "_private.Life.Current.0.Life.Current.reprScope.«_@».Life.Current._hyg.171._closed_9._cstage2",
     "_private.Life.Current.0.Life.Current.reprScope.«_@».Life.Current._hyg.171._cstage1",
     "_private.Life.Current.0.Life.Current.reprScope.«_@».Life.Current._hyg.171._cstage2",
-    "_private.Life.Current.0.Life.Current.reprView.«_@».Life.Current._hyg.955._closed_1._cstage2",
-    "_private.Life.Current.0.Life.Current.reprView.«_@».Life.Current._hyg.955._closed_2._cstage2",
-    "_private.Life.Current.0.Life.Current.reprView.«_@».Life.Current._hyg.955._closed_3._cstage2",
-    "_private.Life.Current.0.Life.Current.reprView.«_@».Life.Current._hyg.955._closed_4._cstage2",
-    "_private.Life.Current.0.Life.Current.reprView.«_@».Life.Current._hyg.955._closed_5._cstage2",
-    "_private.Life.Current.0.Life.Current.reprView.«_@».Life.Current._hyg.955._closed_6._cstage2",
-    "_private.Life.Current.0.Life.Current.reprView.«_@».Life.Current._hyg.955._cstage1",
-    "_private.Life.Current.0.Life.Current.reprView.«_@».Life.Current._hyg.955._cstage2",
+    "_private.Life.Current.0.Life.Current.reprView.«_@».Life.Current._hyg.965._cstage1",
+    "_private.Life.Current.0.Life.Current.reprView.«_@».Life.Current._hyg.965._cstage2",
+    "_private.Life.Current.0.Life.Current.reprView.«_@».Life.Current._hyg.965._rarg._closed_1._cstage2",
+    "_private.Life.Current.0.Life.Current.reprView.«_@».Life.Current._hyg.965._rarg._closed_2._cstage2",
+    "_private.Life.Current.0.Life.Current.reprView.«_@».Life.Current._hyg.965._rarg._closed_3._cstage2",
+    "_private.Life.Current.0.Life.Current.reprView.«_@».Life.Current._hyg.965._rarg._closed_4._cstage2",
+    "_private.Life.Current.0.Life.Current.reprView.«_@».Life.Current._hyg.965._rarg._closed_5._cstage2",
+    "_private.Life.Current.0.Life.Current.reprView.«_@».Life.Current._hyg.965._rarg._closed_6._cstage2",
+    "_private.Life.Current.0.Life.Current.reprView.«_@».Life.Current._hyg.965._rarg._cstage2",
     "_private.PrimitiveCore.TaskBasis.0.PrimitiveCore.TaskBasis.run.match_1.splitter._cstage1",
     "_private.PrimitiveCore.TaskBasis.0.PrimitiveCore.TaskBasis.run.match_1.splitter._cstage2",
     "_private.PrimitiveCore.TaskBasis.0.PrimitiveCore.TaskBasis.run.match_1.splitter._rarg._cstage2",
@@ -6204,7 +6208,7 @@
     "writing": {
       "library": "Writing",
       "directory": "domains/writing/lean",
-      "theorems_audited": 22
+      "theorems_audited": 26
     },
     "workbench": {
       "library": "WorkbenchArtifact",
@@ -7588,6 +7592,15 @@
       "Quot.sound",
       "propext"
     ],
+    "Writing.SourcedRevision.edit_by_rechecking": [],
+    "Writing.SourcedRevision.edit_iff_certified": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Writing.SourcedRevision.finite_packet_iff": [
+      "Quot.sound",
+      "propext"
+    ],
     "Writing.SourcedRevision.inconsistency_rejected": [],
     "Writing.SourcedRevision.lift_conservative_revision": [
       "Quot.sound",
@@ -7614,6 +7627,10 @@
       "propext"
     ],
     "Writing.SourcedRevision.trace_preserves_nonvacuous_faithfulness": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Writing.SourcedRevision.whole_packet_need_not_have_finite_support": [
       "Quot.sound",
       "propext"
     ],
@@ -33980,6 +33997,19 @@
         "propext"
       ]
     },
+    "Writing.SourcedRevision.edit_by_rechecking": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.edit_iff_certified": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "Writing.SourcedRevision.expanded": {
       "module": "Writing.SourcedRevision",
       "kind": "definition",
@@ -33990,12 +34020,25 @@
       "kind": "theorem",
       "axioms": []
     },
+    "Writing.SourcedRevision.finite_packet_iff": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "Writing.SourcedRevision.inconsistency_rejected": {
       "module": "Writing.SourcedRevision",
       "kind": "theorem",
       "axioms": []
     },
     "Writing.SourcedRevision.inconsistency_rejected.match_1": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.indexedFacts": {
       "module": "Writing.SourcedRevision",
       "kind": "definition",
       "axioms": []
@@ -34089,6 +34132,30 @@
       ]
     },
     "Writing.SourcedRevision.trace_preserves_nonvacuous_faithfulness": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Writing.SourcedRevision.whole_packet_need_not_have_finite_support": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Writing.SourcedRevision.whole_packet_need_not_have_finite_support._proof_5": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Writing.SourcedRevision.whole_packet_need_not_have_finite_support._proof_6": {
       "module": "Writing.SourcedRevision",
       "kind": "theorem",
       "axioms": [
@@ -38760,27 +38827,27 @@
       "kind": "definition",
       "axioms": []
     },
-    "_private.Life.Current.0.Life.Current.decEqView._@.Life.Current._hyg.810": {
+    "_private.Life.Current.0.Life.Current.decEqView._@.Life.Current._hyg.811": {
       "module": "Life.Current",
       "kind": "definition",
       "axioms": []
     },
-    "_private.Life.Current.0.Life.Current.decEqView._proof_10._@.Life.Current._hyg.810": {
+    "_private.Life.Current.0.Life.Current.decEqView._proof_10._@.Life.Current._hyg.811": {
       "module": "Life.Current",
       "kind": "theorem",
       "axioms": []
     },
-    "_private.Life.Current.0.Life.Current.decEqView._proof_11._@.Life.Current._hyg.810": {
+    "_private.Life.Current.0.Life.Current.decEqView._proof_11._@.Life.Current._hyg.811": {
       "module": "Life.Current",
       "kind": "theorem",
       "axioms": []
     },
-    "_private.Life.Current.0.Life.Current.decEqView._proof_12._@.Life.Current._hyg.810": {
+    "_private.Life.Current.0.Life.Current.decEqView._proof_12._@.Life.Current._hyg.811": {
       "module": "Life.Current",
       "kind": "theorem",
       "axioms": []
     },
-    "_private.Life.Current.0.Life.Current.decEqView.match_1._@.Life.Current._hyg.810": {
+    "_private.Life.Current.0.Life.Current.decEqView.match_1._@.Life.Current._hyg.811": {
       "module": "Life.Current",
       "kind": "definition",
       "axioms": []
@@ -38805,7 +38872,7 @@
       "kind": "definition",
       "axioms": []
     },
-    "_private.Life.Current.0.Life.Current.reprView._@.Life.Current._hyg.955": {
+    "_private.Life.Current.0.Life.Current.reprView._@.Life.Current._hyg.965": {
       "module": "Life.Current",
       "kind": "definition",
       "axioms": []

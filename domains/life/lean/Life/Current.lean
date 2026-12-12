@@ -31,12 +31,12 @@ structure Entry where
 
 /-- One view per person and subject. The floor is inclusive. It does not
 establish a commitment or say that a decision has already been recorded. -/
-structure View where
+structure View (q : Scope) where
   history : State
   floor : Nat
   deriving DecidableEq, Repr
 
-def initial : View := ⟨empty, 0⟩
+def initial (q : Scope) : View q := ⟨empty, 0⟩
 
 /-- Historical registration remains possible even for a retired version. -/
 def project (q : Scope) (e : Entry) : Option Event :=
@@ -59,13 +59,13 @@ def bound (q : Scope) (e : Entry) : Nat :=
     | _ => 0
   else 0
 
-def advance (q : Scope) (s : View) (e : Entry) : View :=
+def advance (q : Scope) (s : View q) (e : Entry) : View q :=
   let h := match project q e with
     | some event => step s.history event
     | none => s.history
   ⟨h, max s.floor (bound q e)⟩
 
-def replay (q : Scope) (es : List Entry) : View := es.foldl (advance q) initial
+def replay (q : Scope) (es : List Entry) : View q := es.foldl (advance q) (initial q)
 
 def current (q : Scope) (v : Nat) (es : List Entry) : Bool :=
   let s := replay q es
@@ -80,7 +80,7 @@ def Unretired (q : Scope) (v : Nat) (es : List Entry) : Prop :=
   ∀ e ∈ es, e.scope = q →
     (e.kind = .confirm → e.version ≤ v) ∧ (e.kind = .withdraw → e.version < v)
 
-theorem fold_projects (q : Scope) (es : List Entry) (s : View) :
+theorem fold_projects (q : Scope) (es : List Entry) (s : View q) :
     (es.foldl (advance q) s).history = run s.history (es.filterMap (project q)) := by
   induction es generalizing s with
   | nil => rfl
@@ -113,7 +113,7 @@ theorem earlier_cons (a b e : Entry) (es : List Entry) :
       exact ⟨a :: xs, ys, rfl, List.mem_cons_self⟩
     · exact ⟨e :: xs, ys, rfl, List.mem_cons_of_mem e old⟩
 
-theorem commitment_step (q : Scope) (v : Nat) (s : View) (e : Entry) :
+theorem commitment_step (q : Scope) (v : Nat) (s : View q) (e : Entry) :
     ⟨q.subject, v⟩ ∈ (advance q s e).history.commitments ↔
       ⟨q.subject, v⟩ ∈ s.history.commitments ∨ (⟨q, v, .confirm⟩ : Entry) = e := by
   rcases e with ⟨scope, w, kind⟩
@@ -122,7 +122,7 @@ theorem commitment_step (q : Scope) (v : Nat) (s : View) (e : Entry) :
     cases kind <;> simp [advance, project, step, or_comm] <;> split <;> simp
   · simp [advance, project, same, Ne.symm same]
 
-theorem decision_step (q : Scope) (v : Nat) (s : View) (e : Entry) :
+theorem decision_step (q : Scope) (v : Nat) (s : View q) (e : Entry) :
     ⟨q.subject, v⟩ ∈ (advance q s e).history.decisions ↔
       ⟨q.subject, v⟩ ∈ s.history.decisions ∨
         (⟨q.subject, v⟩ ∈ s.history.commitments ∧ (⟨q, v, .adopt⟩ : Entry) = e) := by
@@ -136,7 +136,7 @@ theorem decision_step (q : Scope) (v : Nat) (s : View) (e : Entry) :
     · split <;> simp [eq]
   · simp [advance, project, same, Ne.symm same]
 
-theorem fold_decision (q : Scope) (v : Nat) (es : List Entry) (s : View) :
+theorem fold_decision (q : Scope) (v : Nat) (es : List Entry) (s : View q) :
     ⟨q.subject, v⟩ ∈ (es.foldl (advance q) s).history.decisions ↔
       ⟨q.subject, v⟩ ∈ s.history.decisions ∨
       (⟨q.subject, v⟩ ∈ s.history.commitments ∧ ⟨q, v, .adopt⟩ ∈ es) ∨
@@ -147,7 +147,7 @@ theorem fold_decision (q : Scope) (v : Nat) (es : List Entry) (s : View) :
       rw [List.foldl_cons, ih, decision_step, commitment_step, earlier_cons, List.mem_cons]
       simp only [or_and_right, and_or_left, or_assoc, or_comm, or_left_comm]
 
-theorem fold_floor (q : Scope) (v : Nat) (es : List Entry) (s : View) :
+theorem fold_floor (q : Scope) (v : Nat) (es : List Entry) (s : View q) :
     (es.foldl (advance q) s).floor ≤ v ↔ s.floor ≤ v ∧ Unretired q v es := by
   induction es generalizing s with
   | nil => simp [Unretired]
