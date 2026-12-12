@@ -16,6 +16,12 @@
 | 原请求能再发吗 | [AbsenceFence](../domains/agent-workflow/lean/AgentWorkflow/AbsenceFence.lean) 的 `verified_absence_iff`、`late_write_example` | 查无记录时，一种接收方还能应用迟到的旧尝试，另一种已将旧尝试全部关闭。单次尝试内的去重拦不住两代各写一次。重发还要核对权限 |
 | 原义务能关闭吗 | [DirectedAcceptance](../domains/agent-workflow/lean/AgentWorkflow/DirectedAcceptance.lean) 的 `accepted_run`、`refines_runs` | 保留同一交付和审核编号，换受益人、实际结果或验收人。原凭证不能挪用。新增条件也不能绕过原业务要求 |
 
+## 各自通过，为什么合起来仍会错
+
+制作凭证指向第 42 版，效果账本也能查到第 42 版。验收人确实批准了第 43 版。三个查询都可能返回“通过”，却没有一版同时满足三项要求。
+
+按[证据关联条件](../meta/lean/PrimitiveCore/EvidenceJoin.lean)，先选同一委托下的一个产物，再让每一项检查围绕它查证。对每个可省略的字段，只改变这个字段，问该项检查会不会翻转。会翻转就要保留或重新查询。只改位置不会改变这里的技术判定。只改委托就可能改变“这单必须新制”的判定。
+
 ## 怎样把高层概念变成工程问题
 
 | 方向 | 只保留会改变当前决定的区别 | 验证方式 |

@@ -12,7 +12,8 @@
         "PrimitiveCore.Contracts",
         "PrimitiveCore.Refinement",
         "PrimitiveCore.TaskBasis",
-        "PrimitiveCore.Justification"
+        "PrimitiveCore.Justification",
+        "PrimitiveCore.EvidenceJoin"
       ]
     },
     {

@@ -1,6 +1,6 @@
 # WorkbenchArtifact — 有限模型
 
-`WorkbenchArtifact.lean` 在 namespace `WorkbenchArtifact` 中定义 `Digest`、`ArtifactId`、`Locator`、`ArtifactVersion`、`Evidence`、`Decision` 与技术门判定，共 18 条定理，全部为有限模型性质，无 `sorry`/`axiom`。
+`WorkbenchArtifact.lean` 在 namespace `WorkbenchArtifact` 中定义 `Digest`、`ArtifactId`、`Locator`、`ArtifactVersion`、`Evidence`、`Decision` 与技术门判定，共 20 条定理，全部为有限模型性质，无 `sorry`/`axiom`。
 
 `WorkbenchArtifact/Provisioning.lean` 在 namespace `WorkbenchArtifact.Provisioning` 中定义 Workflow 迁移载荷、按域派生工作台、内核不变量、按引用制品交换与 git 底座部署的有限模型，含 24 条定理（含辅助引理、正控与反例），同样无 `sorry`/`axiom`。这些模块由库根 `WorkbenchArtifact.lean` 汇总。
 
@@ -92,7 +92,7 @@
 
 ## 同一输出和同一委托
 
-[Production.lean](WorkbenchArtifact/Production.lean) 是 `workbench.artifact-contract` 与 `workbench.acceptance-gates` 的补充模型 v1（2026-12-12）。当验收标准要求区分重新制作和授权复用时才采用。制品版本键 `pin` 由逻辑 ID、版次和摘要组成，位置变化不影响该键。
+[Production.lean](WorkbenchArtifact/Production.lean) 是 `workbench.artifact-contract` 与 `workbench.acceptance-gates` 的补充模型 v1（2026-12-12）。当验收标准要求区分重新制作和授权复用时才采用。制品版本键 `pin` 由逻辑 ID、版次和摘要组成，位置变化不影响该键。`pin_join_exact` 证明对技术证据的适用性，按这个键关联与按原对象核对等价。`digest_join_not_exact` 展示两份制品字节相同、ID 不同，单靠摘要会误收证据。
 
 1. `check_iff` 与 `commission_exact` 分别核对生产依据，以及它与原技术检查的合取。同一个成功执行须匹配实际输入、方案和输出，正面审核绑定该执行、原委托、标准和审核人。
 2. `fresh_acceptance_has_bound_producer` 对必须新制的委托推出本次执行。`approval_without_production_iff` 在本次未生产时要求允许复用、同输入同方案、明确批准复用那次执行、并按本次约定验收。

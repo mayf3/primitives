@@ -58,7 +58,7 @@
     "domains/workbench/lean/WorkbenchArtifact/HostingAndOps.lean": "fe0aaff3513e8fea6eaaaad2b183ffe3f7c9d45728e0f585277ad764d3d9ed04",
     "domains/workbench/lean/WorkbenchArtifact/Production.lean": "4d0ea325c1bd1d51cc37f44ffa4ef31b34bd8855ef49db2cef676c080eddcb74",
     "domains/workbench/lean/WorkbenchArtifact/Provisioning.lean": "977932b82a3b0966ecf6c1dcdc741b347fdc34698d55cd0014d87eb44f384a2e",
-    "domains/workbench/lean/WorkbenchArtifact.lean": "da4e859759b0087169b84523fd3b271a6d4e97e0cb0aeb81c4e96f0417a4d47e",
+    "domains/workbench/lean/WorkbenchArtifact.lean": "69c73da5cc3687480258c8099eab771fa386b11743f7cebb0d362a4af505ec1a",
     "domains/workbench/lean/check_technical.py": "54a28c610f75fea075c9ca7abd1fc8f94d3ff98ad87a7196e335049babec0c23",
     "domains/workbench/reference/artifact_kernel.py": "0ef49ad214c52c48dbb22a6801ec119129975507a3bd716135cff00d084bdd73",
     "domains/writing/lean/Writing/Revision.lean": "2a7c84edc9ce995bd48103804a754f7c897136fe36760f8587ee6a05cd014dcf",
@@ -66,19 +66,20 @@
     "domains/writing/lean/Writing.lean": "49005fb623f59b7149f1e9788bfc1d19a56c58f131016557807f81f84f0fc77c",
     "lake-manifest.json": "00d6cf90b0de4a988e7c2ebc39e675fa69aa73c11553a343ef483cbe6a2edab8",
     "lakefile.toml": "8a58cdf578dcfeef36b3320897770374e87dbf6c569403b91e3758b72fe54f88",
-    "lean-projects.json": "50364730ffc305ab61ed501060df59d16fd3086d1dd9060dccf7655eb3246cd7",
+    "lean-projects.json": "2c825598e500ae20c8c59d10dc369767be022ade5f3fdef0600f5d95280f14c3",
     "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "meta/lean/PrimitiveCore/Abstraction.lean": "e9dd5a196a2f7c1749aa1f5e251639ed9fa199cfd6fdbb5cfe1970fd7f02c12a",
     "meta/lean/PrimitiveCore/Contracts.lean": "28a30d31f90e4e3642e8c06ff156ceddf031f84011680ed2ebe21e7a41a28945",
+    "meta/lean/PrimitiveCore/EvidenceJoin.lean": "56931b490f5c805dcd5ae583d4008dfdc086f8a5c2b557bbc8da6fbbd4dda32d",
     "meta/lean/PrimitiveCore/Justification.lean": "c63a7ecc69296fc865ee8fec58126f4f7c119dcad1710e3c577f1c18d30b4b8a",
     "meta/lean/PrimitiveCore/Refinement.lean": "62e6df895f2989cd7e23066a84d69e4d6d3557af36df466b4eb0fed8c8ad9745",
     "meta/lean/PrimitiveCore/TaskBasis.lean": "2cf4c6a853ba38c90e0eeafe44fa5bd9098f179f07b17ff1fec54f1bda183163",
-    "meta/lean/PrimitiveCore.lean": "944c9d377c3ef0aab368118505a3525e9196f90ca0ae70dc168c7521cb5be110",
+    "meta/lean/PrimitiveCore.lean": "0c8658c578ad6fe653d98391aeb21d30c5835811bf918efcc67b830187004158",
     "registry.json": "442562fc6b819f8dac4f98df9a37d509314da738d4db77273db1c95ec49b8008",
     "tools/verify_lean.py": "c74ec450fafb5b1f633223886272017a84e1bad689574e7dedc73c8ad202a326"
   },
   "input_hashes_match_before_after": true,
-  "generated_axiom_audit_sha256": "a01bb0c440429ad2345e3e01f3d83890c7ed3e1cf7804b20932e702456225754",
+  "generated_axiom_audit_sha256": "49642ea133c5086c729ee793880f3c60bb1704d176caae64112ebee20d8f13a2",
   "commands": [
     {
       "command": [
@@ -131,9 +132,9 @@
       "exit_code": 0
     }
   ],
-  "theorems_audited": 590,
-  "compiled_declarations_audited": 6670,
-  "compiled_theorems_audited": 2635,
+  "theorems_audited": 596,
+  "compiled_declarations_audited": 6679,
+  "compiled_theorems_audited": 2642,
   "compiled_audit_scope": "Every safe logical declaration in the registered modules",
   "unsafe_compiler_declarations_excluded": [
     "AgentWorkflow.AbsenceFence.initial._cstage1",
@@ -6824,7 +6825,7 @@
     "meta": {
       "library": "PrimitiveCore",
       "directory": "meta/lean",
-      "theorems_audited": 28
+      "theorems_audited": 32
     },
     "agent-workflow": {
       "library": "AgentWorkflow",
@@ -6859,7 +6860,7 @@
     "workbench": {
       "library": "WorkbenchArtifact",
       "directory": "domains/workbench/lean",
-      "theorems_audited": 67
+      "theorems_audited": 69
     }
   },
   "theorem_axioms": {
@@ -7982,6 +7983,16 @@
     ],
     "PrimitiveCore.Contracts.hoare_sequence": [],
     "PrimitiveCore.Contracts.trace_preserves_invariant": [],
+    "PrimitiveCore.EvidenceJoin.anchored_iff": [],
+    "PrimitiveCore.EvidenceJoin.exact_iff": [
+      "Classical.choice",
+      "propext"
+    ],
+    "PrimitiveCore.EvidenceJoin.separate_passes_insufficient": [],
+    "PrimitiveCore.EvidenceJoin.universal_iff": [
+      "Classical.choice",
+      "propext"
+    ],
     "PrimitiveCore.Justification.alternatives_example": [],
     "PrimitiveCore.Justification.check_iff": [
       "Quot.sound",
@@ -8366,11 +8377,16 @@
       "propext"
     ],
     "WorkbenchArtifact.decision_version_bound": [],
+    "WorkbenchArtifact.digest_join_not_exact": [],
     "WorkbenchArtifact.digest_mismatch_blocks_acceptance": [],
     "WorkbenchArtifact.nonhuman_decision_not_applicable": [
       "propext"
     ],
     "WorkbenchArtifact.pin_ignores_rename": [],
+    "WorkbenchArtifact.pin_join_exact": [
+      "Classical.choice",
+      "propext"
+    ],
     "WorkbenchArtifact.rename_preserves_artifact_id": [],
     "WorkbenchArtifact.rename_preserves_digest": [],
     "WorkbenchArtifact.same_digest_two_artifacts": [],
@@ -31051,6 +31067,42 @@
       "kind": "theorem",
       "axioms": []
     },
+    "PrimitiveCore.EvidenceJoin.ByKey": {
+      "module": "PrimitiveCore.EvidenceJoin",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.EvidenceJoin.Same": {
+      "module": "PrimitiveCore.EvidenceJoin",
+      "kind": "definition",
+      "axioms": []
+    },
+    "PrimitiveCore.EvidenceJoin.anchored_iff": {
+      "module": "PrimitiveCore.EvidenceJoin",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "PrimitiveCore.EvidenceJoin.exact_iff": {
+      "module": "PrimitiveCore.EvidenceJoin",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "propext"
+      ]
+    },
+    "PrimitiveCore.EvidenceJoin.separate_passes_insufficient": {
+      "module": "PrimitiveCore.EvidenceJoin",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "PrimitiveCore.EvidenceJoin.universal_iff": {
+      "module": "PrimitiveCore.EvidenceJoin",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "propext"
+      ]
+    },
     "PrimitiveCore.Justification.Backs": {
       "module": "PrimitiveCore.Justification",
       "kind": "definition",
@@ -36571,6 +36623,11 @@
       "kind": "theorem",
       "axioms": []
     },
+    "WorkbenchArtifact.digest_join_not_exact": {
+      "module": "WorkbenchArtifact",
+      "kind": "theorem",
+      "axioms": []
+    },
     "WorkbenchArtifact.digest_mismatch_blocks_acceptance": {
       "module": "WorkbenchArtifact",
       "kind": "theorem",
@@ -36666,10 +36723,23 @@
       "kind": "definition",
       "axioms": []
     },
+    "WorkbenchArtifact.pin.eq_1": {
+      "module": "WorkbenchArtifact",
+      "kind": "theorem",
+      "axioms": []
+    },
     "WorkbenchArtifact.pin_ignores_rename": {
       "module": "WorkbenchArtifact",
       "kind": "theorem",
       "axioms": []
+    },
+    "WorkbenchArtifact.pin_join_exact": {
+      "module": "WorkbenchArtifact",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "propext"
+      ]
     },
     "WorkbenchArtifact.rename_preserves_artifact_id": {
       "module": "WorkbenchArtifact",

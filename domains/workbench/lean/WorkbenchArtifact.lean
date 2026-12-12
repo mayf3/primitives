@@ -1,3 +1,4 @@
+import PrimitiveCore.EvidenceJoin
 import WorkbenchArtifact.Provisioning
 import WorkbenchArtifact.HostingAndOps
 import WorkbenchArtifact.Production
@@ -159,6 +160,28 @@ def pin (v : ArtifactVersion) : Pin := (v.artifact, v.version, v.digest)
 
 theorem pin_ignores_rename (v : ArtifactVersion) (loc : Locator) :
     pin { v with locator := loc } = pin v := rfl
+
+/-- For this technical predicate it is safe to join on the version pin,
+regardless of how the candidate was selected. The locator can change. -/
+theorem pin_join_exact (candidate : ArtifactVersion → Prop) (e : Evidence) :
+    PrimitiveCore.EvidenceJoin.ByKey pin candidate (evidenceApplies e) ↔
+      PrimitiveCore.EvidenceJoin.Same candidate (evidenceApplies e) := by
+  apply (PrimitiveCore.EvidenceJoin.exact_iff pin (evidenceApplies e)).mpr _ candidate
+  apply (PrimitiveCore.Abstraction.fiberConstant_iff_factorsThrough ..).mp
+  intro a b same
+  simp only [pin, Prod.mk.injEq] at same
+  simp only [evidenceApplies, same.1, same.2.1, same.2.2]
+
+/-- A byte-identical artifact from another commission can have another ID.
+Using just the digest for this technical predicate permits a false match. -/
+theorem digest_join_not_exact (a b : ArtifactVersion) (same : a.digest = b.digest)
+    (different : a.artifact ≠ b.artifact) :
+    PrimitiveCore.EvidenceJoin.ByKey ArtifactVersion.digest (fun v => v = a)
+        (evidenceApplies ⟨b, true⟩) ∧
+    ¬ PrimitiveCore.EvidenceJoin.Same (fun v => v = a) (evidenceApplies ⟨b, true⟩) := by
+  refine ⟨⟨a, rfl, b, same.symm, rfl, rfl, rfl, rfl⟩, ?_⟩
+  rintro ⟨v, rfl, applies⟩
+  exact different applies.1.symm
 
 /-- Optional composite gate for a commissioned production. Existing technical
 users still call techCheck alone. No release permission follows. -/
