@@ -4,6 +4,15 @@
 
 本工程将 [后续评审说明](../FORMALIZATION.md) 中的三组命题交给 Lean 内核检查：固定策略的条件进展、历史压缩与不确定性、任意不可信报告与验收门。它不导入私有运行数据，也没有对接生产系统。
 
+## 从接手到原任务验收
+
+**补充模型 v1 · 2026-12-12**　适用于有指定受益人和验收方的交付、以及允许在确认无迟到效果后重试的操作。两项可以分别使用。原有流程和定义继续适用。
+
+- [DirectedAcceptance](AgentWorkflow/DirectedAcceptance.lean) 细化 `agent-workflow.freeze-goal`、`agent-workflow.bind-identity` 与 `agent-workflow.verify-handoff`。固定原义务、承担者、受益人、操作和指定验收人。验收人可以不同于执行者。`check_iff` 要求原终点、受益人、实际结果和同一交付的验收记录全部匹配。相同回读允许重复，同一凭证下有冲突则停止。只存审核编号会遗漏结果错配。
+- `refines_runs` 证明加入检查后仍是原流程允许的路径。`accepted_run` 从任意有限工作路径的验收终点反推出原验收条件、持久终点和匹配交付。`final_path` 在最后两步都可用时构造实际路径。账本须真实完整，原终点、操作与结果引用须能唯一解析。固定快照不处理未来撤销，不保证流程最终会走到终点。
+- [AbsenceFence](AgentWorkflow/AbsenceFence.lean) 细化 `agent-workflow.observe-effect` 与 `agent-workflow.reconcile-unknown`。同一操作下，接收方按尝试去重，在同一持久状态上将检查未生效、关闭旧尝试与应用效果串行化。`verified_absence_iff` 给出空且全部旧尝试永远不能再生效的充要条件。`gate_excludes_late_writes` 在没有独立重放保证时衔接既有 `writeGate`。`at_most_once` 涵盖重启、任意迟到和重复到达的有限序列。
+- `late_write_example` 固定两次尝试和同一个到达顺序。若接收方只记下当时查无结果，却不拒绝已关闭的尝试，新旧两次分别生效。租约变更、单次查询和本地标记均无法单独提供模型所需的接收方保证。能否重发还要另验当前权限、操作范围与业务政策。
+
 ## 复现
 
 使用 [Lean 官方安装方法](https://lean-lang.org/install/) 准备 `leanprover/lean4:v4.19.0`。从**仓库根目录**运行统一验证入口：

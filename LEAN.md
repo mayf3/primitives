@@ -31,14 +31,16 @@
 
 | 范围 | 说明 | 证明入口 |
 |---|---|---|
-| 元层 | 查询保真、共同行动、有限决策树删除下界、契约串联、有限轨迹不变量、实现精化与快照级探针 soundness | [元层](meta/lean/README.md) |
-| Agent Workflow | 关系观察与证据更新接缝、初态到逐边界真值包含、条件进展、验收门、身份投影碰撞与历史重试反例 | [工作流](domains/agent-workflow/lean/README.md) |
+| 元层 | 查询保真、共同行动、支持组合的撤回与循环、有限决策树删除下界、契约串联、有限轨迹不变量、实现精化与快照级探针 soundness | [元层](meta/lean/README.md) |
+| Agent Workflow | 关系观察与证据更新接缝、初态到逐边界真值包含、条件进展、原受益人与交付验收、迟到效果与重试反例 | [工作流](domains/agent-workflow/lean/README.md) |
 | 设计 | 展开与隐藏保留正确后继，三种动作的最坏布尔查询成本 | [设计](domains/design/lean/README.md) |
 | 学习 | 指定模型的回答签名、可辨识性与最少题数 | [学习](domains/learning/lean/README.md) |
 | 视频 | 正整数仿射映射、有理倍速向下取整、重叠与计数边界、前缀回放和四窗样例 | [视频](domains/video/lean/README.md) |
-| 人生 | 版本绑定的历史承诺与根来源集合、单条替代链上当前决定的判定与撤回 | [人生](domains/life/lean/README.md) |
+| 人生 | 版本绑定的历史承诺与根来源集合、单条替代链上的本人决定、依据与动作授权 | [人生](domains/life/lean/README.md) |
 | 写作 | 保守修订、逐项引证的增补与纠错、有限依据的充要条件和解释越界反例 | [写作](domains/writing/lean/README.md) |
-| 工作台 | 制品版本、技术证据判定与 Python 对照、派生供给、托管与运维 | [工作台](domains/workbench/lean/README.md) |
+| 工作台 | 制品版本、技术证据判定与 Python 对照、新制与显式复用、派生供给、托管与运维 | [工作台](domains/workbench/lean/README.md) |
+
+跨域组合见[从本人决定到委托验收](bridges/commission-evidence.md)。每段分别列出需要的外部证据。仅在业务要求相应判断时采用。
 
 游戏仍是提案。证明数量包含辅助引理、正控及反例，不代表同等数量的现实保障。
 

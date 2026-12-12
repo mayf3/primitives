@@ -56,6 +56,11 @@
       "id": "bridge.learning-to-experience",
       "path": "bridges/learning-to-experience.md",
       "record": "bridges/learning-to-experience.json"
+    },
+    {
+      "id": "bridge.commission-evidence",
+      "path": "bridges/commission-evidence.md",
+      "record": "bridges/commission-evidence.json"
     }
   ]
 }

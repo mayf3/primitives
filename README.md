@@ -23,6 +23,7 @@
 | 学习者不知道工具是什么，只能照做，或换个条件就不会？ | [学习使用指南](domains/learning/GUIDE.md) | 从目标与起点选择概念、示范、练习及反馈，记录指定条件下的表现 |
 | 要把课程目标变成清楚可用的学习网站？ | [学习体验交接](bridges/learning-to-experience.md) | 区分学习与界面责任；[Remotion 首条样板](bridges/remotion-learning-pilot.md)给出有限实施方案 |
 | Agent 工作流卡在人工门、重复退回或执行失败以后没人继续？ | [Agent Workflow 原语](domains/agent-workflow/README.md) | 任务/效果/尝试分离、责任连续、真实验收、治理恢复的数学模型与有限反例 |
+| 产品检查通过了，受托工作也完成了吗？ | [从本人决定到委托验收](bridges/commission-evidence.md) | 按任务需要区分依据、授权、接手、生产来源和原业务验收，附合成对照 |
 | 一件事同时涉及判断、表达与页面交互？ | [跨领域组合示例](bridges/explain-and-guide.md) | 看三个领域怎样交接材料，而不互相替代判断 |
 | 要把讲稿做成视频，并提供清楚的观看入口？ | [讲稿到视频的交接](bridges/script-to-video.md) | 区分讲稿事实、视频呈现、发布入口及各自验证 |
 

@@ -1,5 +1,7 @@
+import PrimitiveCore.EvidenceJoin
 import WorkbenchArtifact.Provisioning
 import WorkbenchArtifact.HostingAndOps
+import WorkbenchArtifact.Production
 
 namespace WorkbenchArtifact
 
@@ -149,5 +151,55 @@ theorem stale_blocks_even_with_other_passes (v : ArtifactVersion) (s : TechSampl
 theorem current_evidence_positive (v : ArtifactVersion) :
     techCheck v true true [some ⟨⟨v, true⟩, true, true, true⟩] = true := by
   simp [techCheck, techCheckOne]
+
+/-- A location-independent version key. Canonical bytes, identifier uniqueness
+and immutable version storage are duties of the adopting system. -/
+abbrev Pin := ArtifactId × Nat × Digest
+
+def pin (v : ArtifactVersion) : Pin := (v.artifact, v.version, v.digest)
+
+theorem pin_ignores_rename (v : ArtifactVersion) (loc : Locator) :
+    pin { v with locator := loc } = pin v := rfl
+
+/-- For this technical predicate it is safe to join on the version pin,
+regardless of how the candidate was selected. The locator can change. -/
+theorem pin_join_exact (candidate : ArtifactVersion → Prop) (e : Evidence) :
+    PrimitiveCore.EvidenceJoin.ByKey pin candidate (evidenceApplies e) ↔
+      PrimitiveCore.EvidenceJoin.Same candidate (evidenceApplies e) := by
+  apply (PrimitiveCore.EvidenceJoin.exact_iff pin (evidenceApplies e)).mpr _ candidate
+  apply (PrimitiveCore.Abstraction.fiberConstant_iff_factorsThrough ..).mp
+  intro a b same
+  simp only [pin, Prod.mk.injEq] at same
+  simp only [evidenceApplies, same.1, same.2.1, same.2.2]
+
+/-- A byte-identical artifact from another commission can have another ID.
+Using just the digest for this technical predicate permits a false match. -/
+theorem digest_join_not_exact (a b : ArtifactVersion) (same : a.digest = b.digest)
+    (different : a.artifact ≠ b.artifact) :
+    PrimitiveCore.EvidenceJoin.ByKey ArtifactVersion.digest (fun v => v = a)
+        (evidenceApplies ⟨b, true⟩) ∧
+    ¬ PrimitiveCore.EvidenceJoin.Same (fun v => v = a) (evidenceApplies ⟨b, true⟩) := by
+  refine ⟨⟨a, rfl, b, same.symm, rfl, rfl, rfl, rfl⟩, ?_⟩
+  rintro ⟨v, rfl, applies⟩
+  exact different applies.1.symm
+
+/-- Optional composite gate for a commissioned production. Existing technical
+users still call techCheck alone. No release permission follows. -/
+def commissionCheck (v : ArtifactVersion) (ok req : Bool) (xs : List (Option TechSample))
+    (w : Production.Work Pin) (log : Production.Records Pin) : Bool :=
+  techCheck v ok req xs && Production.check w (pin v) log
+
+theorem commission_exact (v : ArtifactVersion) (ok req : Bool) (xs : List (Option TechSample))
+    (w : Production.Work Pin) (log : Production.Records Pin) :
+    commissionCheck v ok req xs w log = true ↔
+      (ok = true ∧ (req = true → xs ≠ []) ∧ ∀ x ∈ xs, techAcceptable v x) ∧
+      Production.Approved w (pin v) log := by
+  rw [commissionCheck, Bool.and_eq_true, tech_check_exact, Production.check_iff]
+
+theorem technical_pass_without_producer (v : ArtifactVersion) (w : Production.Work Pin) :
+    let xs := [some (TechSample.mk ⟨v, true⟩ true true true)]
+    techCheck v true true xs = true ∧
+      commissionCheck v true true xs w ⟨[], [], []⟩ = false := by
+  exact ⟨current_evidence_positive v, by simp [commissionCheck, Production.check]⟩
 
 end WorkbenchArtifact
