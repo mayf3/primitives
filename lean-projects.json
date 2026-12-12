@@ -79,7 +79,9 @@
       "directory": "domains/video/lean",
       "modules": [
         "Video",
-        "Video.Temporal"
+        "Video.Temporal",
+        "Video.Prefix",
+        "Video.Quantized"
       ],
       "checks": [
         {
@@ -96,7 +98,8 @@
       "directory": "domains/life/lean",
       "modules": [
         "Life",
-        "Life.Commitments"
+        "Life.Commitments",
+        "Life.Current"
       ]
     },
     {
@@ -105,7 +108,8 @@
       "directory": "domains/writing/lean",
       "modules": [
         "Writing",
-        "Writing.Revision"
+        "Writing.Revision",
+        "Writing.SourcedRevision"
       ]
     },
     {

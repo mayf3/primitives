@@ -44,32 +44,36 @@
     "domains/learning/lean/Learning/Minimum.lean": "7e7e4bf933961fd9ff650ec5fd8d94b24094cd5aba2383d4501fc0d8192ceed9",
     "domains/learning/lean/Learning.lean": "682ecdb819fd2a381b726b2a8214d353a30cc0e777b765f67ef772db5232c550",
     "domains/life/lean/Life/Commitments.lean": "773896440aff98a68d9ebbfcb0375a5ad7e3efaa34b074ae826e11fa04a9f16b",
-    "domains/life/lean/Life.lean": "ef2c1de4f2dcc004ae731e6766f9db9263d8021cd6d9668a09bf83d5c1e771c9",
+    "domains/life/lean/Life/Current.lean": "969aa419aaf782715d36310537328498022388c20f6f9660247c29ddaa028093",
+    "domains/life/lean/Life.lean": "b01bd87bb87eab99a18eebbae7c6c71117c5d8e9e878f96934f1f38ae60762d0",
     "domains/video/examples/concurrent-replies.json": "2594c3a78c67dfa013822b5192a4ce41682015f0c699dca0e36febb8fa57a297",
-    "domains/video/lean/Video/Temporal.lean": "a24c61bcca5f4b671ac18bc6c19c30b2136df798297613ad31e2441b712ef698",
-    "domains/video/lean/Video.lean": "617cdc8e3d42841fea7bfcb9f4a9baeb7c30fd50738bc68a39edbc23fb8138a1",
-    "domains/video/lean/check_example.py": "ae7e2c0adc6280cc9a2dc62649366391b2595cc211d3ec80c7047e4ad4fb8082",
+    "domains/video/lean/Video/Prefix.lean": "40253b562a61433063b247ead1da5b62a99c783e75d8b230063f307954ed5a52",
+    "domains/video/lean/Video/Quantized.lean": "071ff26905dbd2e7628e9c6ed1258b01c9aa1570ae5f1647dc4e0e0b1409aa25",
+    "domains/video/lean/Video/Temporal.lean": "1f4f6392ef4e24a22473a52fcc7a114be417150ad6587aa17f6e46a490b53673",
+    "domains/video/lean/Video.lean": "80b3ffa0a26d828dfa2ee6bf89f34d637356a968b8c79570982fb43f84d93ecc",
+    "domains/video/lean/check_example.py": "bd6150f9ecc2560e73a15f875b2c6fa0e41d1ad85b4fbb17801a38df77f64c6a",
     "domains/workbench/lean/WorkbenchArtifact/HostingAndOps.lean": "fe0aaff3513e8fea6eaaaad2b183ffe3f7c9d45728e0f585277ad764d3d9ed04",
     "domains/workbench/lean/WorkbenchArtifact/Provisioning.lean": "977932b82a3b0966ecf6c1dcdc741b347fdc34698d55cd0014d87eb44f384a2e",
     "domains/workbench/lean/WorkbenchArtifact.lean": "40eac91a3965459c4f6c70b8eaf81310d5ed4a845c4dd88f10955a831f9a9bec",
     "domains/workbench/lean/check_technical.py": "54a28c610f75fea075c9ca7abd1fc8f94d3ff98ad87a7196e335049babec0c23",
     "domains/workbench/reference/artifact_kernel.py": "0ef49ad214c52c48dbb22a6801ec119129975507a3bd716135cff00d084bdd73",
     "domains/writing/lean/Writing/Revision.lean": "2a7c84edc9ce995bd48103804a754f7c897136fe36760f8587ee6a05cd014dcf",
-    "domains/writing/lean/Writing.lean": "30daeb6c10ee864ac70cf9243ab5994ebe641be115adadf5d370ee4bb366f705",
+    "domains/writing/lean/Writing/SourcedRevision.lean": "bfb334ac39ed4e3d04b02def3a736beee3016fc605d954c1af27dc8292b7182e",
+    "domains/writing/lean/Writing.lean": "49005fb623f59b7149f1e9788bfc1d19a56c58f131016557807f81f84f0fc77c",
     "lake-manifest.json": "00d6cf90b0de4a988e7c2ebc39e675fa69aa73c11553a343ef483cbe6a2edab8",
-    "lakefile.toml": "d308a09ecfc310989c1985239d3e3ebba25c0f2acf163b5aa1b77809a3ce99f2",
-    "lean-projects.json": "8aa1862c810205a7cb7cd52b8321ec9b40502d7fba4f162e88898d3a1477b551",
+    "lakefile.toml": "8a58cdf578dcfeef36b3320897770374e87dbf6c569403b91e3758b72fe54f88",
+    "lean-projects.json": "c6e96b485c1411d88e6564f7622e7d8bd8a4e7a127151cbbb6ab4f978f10d0a8",
     "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "meta/lean/PrimitiveCore/Abstraction.lean": "e9dd5a196a2f7c1749aa1f5e251639ed9fa199cfd6fdbb5cfe1970fd7f02c12a",
     "meta/lean/PrimitiveCore/Contracts.lean": "28a30d31f90e4e3642e8c06ff156ceddf031f84011680ed2ebe21e7a41a28945",
     "meta/lean/PrimitiveCore/Refinement.lean": "62e6df895f2989cd7e23066a84d69e4d6d3557af36df466b4eb0fed8c8ad9745",
     "meta/lean/PrimitiveCore/TaskBasis.lean": "2cf4c6a853ba38c90e0eeafe44fa5bd9098f179f07b17ff1fec54f1bda183163",
     "meta/lean/PrimitiveCore.lean": "5aa9ef9dd0c74ba9279443a55dc4af6bbe33a6687899786d1fecbab8c579f1da",
-    "registry.json": "ca6f1857067d838466575cc23987cb0868f2a1c97edb003f63b9ae83341f734e",
+    "registry.json": "06f52136a9c6a488743843896b39279acd17c55df5273bded20ab2634f544dad",
     "tools/verify_lean.py": "c74ec450fafb5b1f633223886272017a84e1bad689574e7dedc73c8ad202a326"
   },
   "input_hashes_match_before_after": true,
-  "generated_axiom_audit_sha256": "45cd0d59a07ac150c231ca32573f316b62c5e7bbcc098ea1467176b015287939",
+  "generated_axiom_audit_sha256": "f4be55740f5c6f6f3bff16cbf2c7ebf5901ddcfb93b18e21cb4c55648690fbbf",
   "commands": [
     {
       "command": [
@@ -122,9 +126,9 @@
       "exit_code": 0
     }
   ],
-  "theorems_audited": 474,
-  "compiled_declarations_audited": 5664,
-  "compiled_theorems_audited": 2192,
+  "theorems_audited": 536,
+  "compiled_declarations_audited": 6050,
+  "compiled_theorems_audited": 2387,
   "compiled_audit_scope": "Every safe logical declaration in the registered modules",
   "unsafe_compiler_declarations_excluded": [
     "AgentWorkflow.AuditBoundary.checkedBinding._cstage1",
@@ -2444,6 +2448,52 @@
     "Life.Commitments.step._closed_2._cstage2",
     "Life.Commitments.step._cstage1",
     "Life.Commitments.step._cstage2",
+    "Life.Current.Kind.noConfusion._cstage1",
+    "Life.Current.Kind.noConfusion._cstage2",
+    "Life.Current.Kind.noConfusion._rarg._closed_1._cstage2",
+    "Life.Current.Kind.noConfusion._rarg._cstage2",
+    "Life.Current.Kind.noConfusion._rarg._lambda_1._cstage2",
+    "Life.Current.Kind.ofNat._cstage1",
+    "Life.Current.Kind.ofNat._cstage2",
+    "Life.Current.Kind.toCtorIdx._cstage1",
+    "Life.Current.Kind.toCtorIdx._cstage2",
+    "Life.Current.advance._cstage1",
+    "Life.Current.advance._cstage2",
+    "Life.Current.advance.match_1._cstage1",
+    "Life.Current.bound._cstage1",
+    "Life.Current.bound._cstage2",
+    "Life.Current.bound.match_1._cstage1",
+    "Life.Current.current._closed_1._cstage2",
+    "Life.Current.current._closed_2._cstage2",
+    "Life.Current.current._cstage1",
+    "Life.Current.current._cstage2",
+    "Life.Current.initial._closed_1._cstage2",
+    "Life.Current.initial._cstage1",
+    "Life.Current.initial._cstage2",
+    "Life.Current.instDecidableEqEntry._cstage1",
+    "Life.Current.instDecidableEqEntry._cstage2",
+    "Life.Current.instDecidableEqKind._cstage1",
+    "Life.Current.instDecidableEqKind._cstage2",
+    "Life.Current.instDecidableEqScope._cstage1",
+    "Life.Current.instDecidableEqScope._cstage2",
+    "Life.Current.instDecidableEqView._cstage1",
+    "Life.Current.instDecidableEqView._cstage2",
+    "Life.Current.instReprEntry._closed_1._cstage2",
+    "Life.Current.instReprEntry._cstage1",
+    "Life.Current.instReprEntry._cstage2",
+    "Life.Current.instReprKind._closed_1._cstage2",
+    "Life.Current.instReprKind._cstage1",
+    "Life.Current.instReprKind._cstage2",
+    "Life.Current.instReprScope._closed_1._cstage2",
+    "Life.Current.instReprScope._cstage1",
+    "Life.Current.instReprScope._cstage2",
+    "Life.Current.instReprView._closed_1._cstage2",
+    "Life.Current.instReprView._cstage1",
+    "Life.Current.instReprView._cstage2",
+    "Life.Current.project._cstage1",
+    "Life.Current.project._cstage2",
+    "Life.Current.replay._cstage1",
+    "Life.Current.replay._cstage2",
     "List.countP.go._at.AgentWorkflow.M5Dedup.naiveAckCount._spec_1",
     "List.countP.go._at.AgentWorkflow.M5Dedup.naiveAckCount._spec_1._cstage2",
     "List.countP.go._at.AgentWorkflow.M5SensorCases.queueVector._spec_2",
@@ -2475,6 +2525,8 @@
     "List.foldl._at.AgentWorkflow.M5SensorCases.budgetVector._spec_2",
     "List.foldl._at.AgentWorkflow.M5SensorCases.budgetVector._spec_2._closed_1._cstage2",
     "List.foldl._at.AgentWorkflow.M5SensorCases.budgetVector._spec_2._cstage2",
+    "List.foldl._at.Life.Current.replay._spec_1",
+    "List.foldl._at.Life.Current.replay._spec_1._cstage2",
     "List.foldl._at._private.AgentWorkflow.DecisionEligibility.0.AgentWorkflow.DecisionEligibility.reprWaitState.«_@».AgentWorkflow.DecisionEligibility._hyg.3389._spec_4",
     "List.foldl._at._private.AgentWorkflow.DecisionEligibility.0.AgentWorkflow.DecisionEligibility.reprWaitState.«_@».AgentWorkflow.DecisionEligibility._hyg.3389._spec_4._cstage2",
     "List.foldl._at._private.AgentWorkflow.M5AnchoredDelivery.0.AgentWorkflow.M5AnchoredDelivery.reprDeliveryEvidence.«_@».AgentWorkflow.M5AnchoredDelivery._hyg.934._spec_4",
@@ -2726,6 +2778,32 @@
     "Std.Format.joinSep._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_3._cstage2",
     "Std.Format.joinSep._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_7",
     "Std.Format.joinSep._at._private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprMigrationPayload.«_@».WorkbenchArtifact.Provisioning._hyg.253._spec_7._cstage2",
+    "Video.Prefix.pullback._cstage1",
+    "Video.Prefix.pullback._cstage2",
+    "Video.Prefix.pullback._rarg._cstage2",
+    "Video.Prefix.replayTicks._closed_1._cstage2",
+    "Video.Prefix.replayTicks._cstage1",
+    "Video.Prefix.replayTicks._cstage2",
+    "Video.Prefix.replayTicks.match_1._cstage1",
+    "Video.Prefix.replayWindow._cstage1",
+    "Video.Prefix.replayWindow._cstage2",
+    "Video.Quantized.Grid.lastInput._cstage1",
+    "Video.Quantized.Grid.lastInput._cstage2",
+    "Video.Quantized.Grid.lastInput._rarg._cstage2",
+    "Video.Quantized.Grid.mapInterval._cstage1",
+    "Video.Quantized.Grid.mapInterval._cstage2",
+    "Video.Quantized.Grid.mapInterval._rarg._cstage2",
+    "Video.Quantized.Grid.tick._cstage1",
+    "Video.Quantized.Grid.tick._cstage2",
+    "Video.Quantized.Grid.tick._rarg._cstage2",
+    "Video.Quantized.exactGrid._closed_1._cstage2",
+    "Video.Quantized.exactGrid._cstage1",
+    "Video.Quantized.exactGrid._cstage2",
+    "Video.Quantized.half._closed_1._cstage2",
+    "Video.Quantized.half._closed_2._cstage2",
+    "Video.Quantized.half._closed_3._cstage2",
+    "Video.Quantized.half._cstage1",
+    "Video.Quantized.half._cstage2",
     "Video.Temporal.Affine.at._cstage1",
     "Video.Temporal.Affine.at._cstage2",
     "Video.Temporal.Affine.at._rarg._cstage2",
@@ -2982,6 +3060,33 @@
     "WorkbenchArtifact.techCheckOne.match_1._cstage1",
     "WorkbenchArtifact.versionRef._cstage1",
     "WorkbenchArtifact.versionRef._cstage2",
+    "Writing.SourcedRevision.change._cstage1",
+    "Writing.SourcedRevision.change._cstage2",
+    "Writing.SourcedRevision.changeRef._closed_1._cstage2",
+    "Writing.SourcedRevision.changeRef._cstage1",
+    "Writing.SourcedRevision.changeRef._cstage2",
+    "Writing.SourcedRevision.expanded._closed_1._cstage2",
+    "Writing.SourcedRevision.expanded._closed_2._cstage2",
+    "Writing.SourcedRevision.expanded._closed_3._cstage2",
+    "Writing.SourcedRevision.expanded._closed_4._cstage2",
+    "Writing.SourcedRevision.expanded._closed_5._cstage2",
+    "Writing.SourcedRevision.expanded._closed_6._cstage2",
+    "Writing.SourcedRevision.expanded._cstage1",
+    "Writing.SourcedRevision.expanded._cstage2",
+    "Writing.SourcedRevision.instDecidableEqSourceRef._cstage1",
+    "Writing.SourcedRevision.instDecidableEqSourceRef._cstage2",
+    "Writing.SourcedRevision.material._cstage1",
+    "Writing.SourcedRevision.material._cstage2",
+    "Writing.SourcedRevision.report._cstage1",
+    "Writing.SourcedRevision.report._cstage2",
+    "Writing.SourcedRevision.reportOnly._closed_1._cstage2",
+    "Writing.SourcedRevision.reportOnly._closed_2._cstage2",
+    "Writing.SourcedRevision.reportOnly._closed_3._cstage2",
+    "Writing.SourcedRevision.reportOnly._cstage1",
+    "Writing.SourcedRevision.reportOnly._cstage2",
+    "Writing.SourcedRevision.reportRef._closed_1._cstage2",
+    "Writing.SourcedRevision.reportRef._cstage1",
+    "Writing.SourcedRevision.reportRef._cstage2",
     "_private.AgentWorkflow.DecisionEligibility.0.AgentWorkflow.DecisionEligibility.decEqEscalationWitness.match_1.«_@».AgentWorkflow.DecisionEligibility._hyg.583._cstage1",
     "_private.AgentWorkflow.DecisionEligibility.0.AgentWorkflow.DecisionEligibility.decEqEscalationWitness.«_@».AgentWorkflow.DecisionEligibility._hyg.583._cstage1",
     "_private.AgentWorkflow.DecisionEligibility.0.AgentWorkflow.DecisionEligibility.decEqEscalationWitness.«_@».AgentWorkflow.DecisionEligibility._hyg.583._cstage2",
@@ -5499,9 +5604,93 @@
     "_private.Life.Commitments.0.Life.Commitments.run.match_1.splitter._cstage1",
     "_private.Life.Commitments.0.Life.Commitments.run.match_1.splitter._cstage2",
     "_private.Life.Commitments.0.Life.Commitments.run.match_1.splitter._rarg._cstage2",
+    "_private.Life.Current.0.Life.Current.advance.match_1.splitter._cstage1",
+    "_private.Life.Current.0.Life.Current.advance.match_1.splitter._cstage2",
+    "_private.Life.Current.0.Life.Current.advance.match_1.splitter._rarg._cstage2",
+    "_private.Life.Current.0.Life.Current.decEqEntry.match_1.«_@».Life.Current._hyg.510._cstage1",
+    "_private.Life.Current.0.Life.Current.decEqEntry.«_@».Life.Current._hyg.510._cstage1",
+    "_private.Life.Current.0.Life.Current.decEqEntry.«_@».Life.Current._hyg.510._cstage2",
+    "_private.Life.Current.0.Life.Current.decEqScope.match_1.«_@».Life.Current._hyg.26._cstage1",
+    "_private.Life.Current.0.Life.Current.decEqScope.«_@».Life.Current._hyg.26._cstage1",
+    "_private.Life.Current.0.Life.Current.decEqScope.«_@».Life.Current._hyg.26._cstage2",
+    "_private.Life.Current.0.Life.Current.decEqView.match_1.«_@».Life.Current._hyg.810._cstage1",
+    "_private.Life.Current.0.Life.Current.decEqView.«_@».Life.Current._hyg.810._cstage1",
+    "_private.Life.Current.0.Life.Current.decEqView.«_@».Life.Current._hyg.810._cstage2",
+    "_private.Life.Current.0.Life.Current.reprEntry.«_@».Life.Current._hyg.712._closed_1._cstage2",
+    "_private.Life.Current.0.Life.Current.reprEntry.«_@».Life.Current._hyg.712._closed_10._cstage2",
+    "_private.Life.Current.0.Life.Current.reprEntry.«_@».Life.Current._hyg.712._closed_2._cstage2",
+    "_private.Life.Current.0.Life.Current.reprEntry.«_@».Life.Current._hyg.712._closed_3._cstage2",
+    "_private.Life.Current.0.Life.Current.reprEntry.«_@».Life.Current._hyg.712._closed_4._cstage2",
+    "_private.Life.Current.0.Life.Current.reprEntry.«_@».Life.Current._hyg.712._closed_5._cstage2",
+    "_private.Life.Current.0.Life.Current.reprEntry.«_@».Life.Current._hyg.712._closed_6._cstage2",
+    "_private.Life.Current.0.Life.Current.reprEntry.«_@».Life.Current._hyg.712._closed_7._cstage2",
+    "_private.Life.Current.0.Life.Current.reprEntry.«_@».Life.Current._hyg.712._closed_8._cstage2",
+    "_private.Life.Current.0.Life.Current.reprEntry.«_@».Life.Current._hyg.712._closed_9._cstage2",
+    "_private.Life.Current.0.Life.Current.reprEntry.«_@».Life.Current._hyg.712._cstage1",
+    "_private.Life.Current.0.Life.Current.reprEntry.«_@».Life.Current._hyg.712._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.match_1.«_@».Life.Current._hyg.334._cstage1",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._closed_1._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._closed_10._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._closed_11._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._closed_12._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._closed_13._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._closed_14._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._closed_15._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._closed_16._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._closed_17._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._closed_18._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._closed_19._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._closed_2._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._closed_20._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._closed_21._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._closed_22._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._closed_23._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._closed_24._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._closed_25._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._closed_26._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._closed_3._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._closed_4._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._closed_5._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._closed_6._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._closed_7._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._closed_8._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._closed_9._cstage2",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._cstage1",
+    "_private.Life.Current.0.Life.Current.reprKind.«_@».Life.Current._hyg.334._cstage2",
+    "_private.Life.Current.0.Life.Current.reprScope.«_@».Life.Current._hyg.171._closed_1._cstage2",
+    "_private.Life.Current.0.Life.Current.reprScope.«_@».Life.Current._hyg.171._closed_10._cstage2",
+    "_private.Life.Current.0.Life.Current.reprScope.«_@».Life.Current._hyg.171._closed_11._cstage2",
+    "_private.Life.Current.0.Life.Current.reprScope.«_@».Life.Current._hyg.171._closed_12._cstage2",
+    "_private.Life.Current.0.Life.Current.reprScope.«_@».Life.Current._hyg.171._closed_13._cstage2",
+    "_private.Life.Current.0.Life.Current.reprScope.«_@».Life.Current._hyg.171._closed_14._cstage2",
+    "_private.Life.Current.0.Life.Current.reprScope.«_@».Life.Current._hyg.171._closed_15._cstage2",
+    "_private.Life.Current.0.Life.Current.reprScope.«_@».Life.Current._hyg.171._closed_16._cstage2",
+    "_private.Life.Current.0.Life.Current.reprScope.«_@».Life.Current._hyg.171._closed_17._cstage2",
+    "_private.Life.Current.0.Life.Current.reprScope.«_@».Life.Current._hyg.171._closed_18._cstage2",
+    "_private.Life.Current.0.Life.Current.reprScope.«_@».Life.Current._hyg.171._closed_2._cstage2",
+    "_private.Life.Current.0.Life.Current.reprScope.«_@».Life.Current._hyg.171._closed_3._cstage2",
+    "_private.Life.Current.0.Life.Current.reprScope.«_@».Life.Current._hyg.171._closed_4._cstage2",
+    "_private.Life.Current.0.Life.Current.reprScope.«_@».Life.Current._hyg.171._closed_5._cstage2",
+    "_private.Life.Current.0.Life.Current.reprScope.«_@».Life.Current._hyg.171._closed_6._cstage2",
+    "_private.Life.Current.0.Life.Current.reprScope.«_@».Life.Current._hyg.171._closed_7._cstage2",
+    "_private.Life.Current.0.Life.Current.reprScope.«_@».Life.Current._hyg.171._closed_8._cstage2",
+    "_private.Life.Current.0.Life.Current.reprScope.«_@».Life.Current._hyg.171._closed_9._cstage2",
+    "_private.Life.Current.0.Life.Current.reprScope.«_@».Life.Current._hyg.171._cstage1",
+    "_private.Life.Current.0.Life.Current.reprScope.«_@».Life.Current._hyg.171._cstage2",
+    "_private.Life.Current.0.Life.Current.reprView.«_@».Life.Current._hyg.955._closed_1._cstage2",
+    "_private.Life.Current.0.Life.Current.reprView.«_@».Life.Current._hyg.955._closed_2._cstage2",
+    "_private.Life.Current.0.Life.Current.reprView.«_@».Life.Current._hyg.955._closed_3._cstage2",
+    "_private.Life.Current.0.Life.Current.reprView.«_@».Life.Current._hyg.955._closed_4._cstage2",
+    "_private.Life.Current.0.Life.Current.reprView.«_@».Life.Current._hyg.955._closed_5._cstage2",
+    "_private.Life.Current.0.Life.Current.reprView.«_@».Life.Current._hyg.955._closed_6._cstage2",
+    "_private.Life.Current.0.Life.Current.reprView.«_@».Life.Current._hyg.955._cstage1",
+    "_private.Life.Current.0.Life.Current.reprView.«_@».Life.Current._hyg.955._cstage2",
     "_private.PrimitiveCore.TaskBasis.0.PrimitiveCore.TaskBasis.run.match_1.splitter._cstage1",
     "_private.PrimitiveCore.TaskBasis.0.PrimitiveCore.TaskBasis.run.match_1.splitter._cstage2",
     "_private.PrimitiveCore.TaskBasis.0.PrimitiveCore.TaskBasis.run.match_1.splitter._rarg._cstage2",
+    "_private.Video.Prefix.0.Video.Prefix.replayTicks.match_1.splitter._cstage1",
+    "_private.Video.Prefix.0.Video.Prefix.replayTicks.match_1.splitter._cstage2",
+    "_private.Video.Prefix.0.Video.Prefix.replayTicks.match_1.splitter._rarg._cstage2",
     "_private.Video.Temporal.0.Video.Temporal.completedCount.match_1.splitter._cstage1",
     "_private.Video.Temporal.0.Video.Temporal.completedCount.match_1.splitter._cstage2",
     "_private.Video.Temporal.0.Video.Temporal.completedCount.match_1.splitter._rarg._cstage2",
@@ -5938,6 +6127,9 @@
     "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprWorkbench.«_@».WorkbenchArtifact.Provisioning._hyg.840._closed_5._cstage2",
     "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprWorkbench.«_@».WorkbenchArtifact.Provisioning._hyg.840._cstage1",
     "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprWorkbench.«_@».WorkbenchArtifact.Provisioning._hyg.840._cstage2",
+    "_private.Writing.SourcedRevision.0.Writing.SourcedRevision.decEqSourceRef.match_1.«_@».Writing.SourcedRevision._hyg.33._cstage1",
+    "_private.Writing.SourcedRevision.0.Writing.SourcedRevision.decEqSourceRef.«_@».Writing.SourcedRevision._hyg.33._cstage1",
+    "_private.Writing.SourcedRevision.0.Writing.SourcedRevision.decEqSourceRef.«_@».Writing.SourcedRevision._hyg.33._cstage2",
     "main._cstage1",
     "main._cstage2",
     "repr._at._private.AgentWorkflow.DecisionEligibility.0.AgentWorkflow.DecisionEligibility.reprWaitState.«_@».AgentWorkflow.DecisionEligibility._hyg.3389._spec_2",
@@ -5975,6 +6167,7 @@
     "PrimitiveCore.TaskBasis.depth._unsafe_rec",
     "PrimitiveCore.TaskBasis.run._unsafe_rec",
     "PrimitiveCore.TaskBasis.uses._unsafe_rec",
+    "Video.Prefix.replayTicks._unsafe_rec",
     "Video.Temporal.completedCount._unsafe_rec"
   ],
   "domains": {
@@ -6001,17 +6194,17 @@
     "video": {
       "library": "Video",
       "directory": "domains/video/lean",
-      "theorems_audited": 18
+      "theorems_audited": 46
     },
     "life": {
       "library": "Life",
       "directory": "domains/life/lean",
-      "theorems_audited": 10
+      "theorems_audited": 30
     },
     "writing": {
       "library": "Writing",
       "directory": "domains/writing/lean",
-      "theorems_audited": 8
+      "theorems_audited": 22
     },
     "workbench": {
       "library": "WorkbenchArtifact",
@@ -6941,6 +7134,81 @@
     "Life.Commitments.unsupported_adoption_is_unchanged": [
       "propext"
     ],
+    "Life.Current.commitment_step": [
+      "propext"
+    ],
+    "Life.Current.confirm_then_adopt_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Life.Current.current_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Life.Current.current_requires_confirmation": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Life.Current.current_unique": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Life.Current.decision_step": [
+      "propext"
+    ],
+    "Life.Current.earlier_cons": [
+      "propext"
+    ],
+    "Life.Current.early_adoption_does_not_count": [
+      "propext"
+    ],
+    "Life.Current.fold_decision": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Life.Current.fold_floor": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Life.Current.fold_projects": [
+      "propext"
+    ],
+    "Life.Current.gap_before_registration": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Life.Current.history_cannot_decide_current": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Life.Current.other_scope_ignored": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Life.Current.recorded_stays_recorded": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Life.Current.replay_supported": [
+      "propext"
+    ],
+    "Life.Current.reuse_commitment_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Life.Current.suggestions_cannot_supersede": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Life.Current.superseded_forever": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Life.Current.withdrawn_forever": [
+      "Quot.sound",
+      "propext"
+    ],
     "PrimitiveCore.Abstraction.collision_prevents_query_factorization": [
       "Classical.choice"
     ],
@@ -6974,6 +7242,114 @@
       "propext"
     ],
     "PrimitiveCore.TaskBasis.transfer_safety": [],
+    "Video.Prefix.affine_prefix_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Video.Prefix.affine_replay": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Video.Prefix.count_at_cut": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Video.Prefix.count_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Video.Prefix.empty_count": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Video.Prefix.final_budget_misses_early_read": [],
+    "Video.Prefix.four_window_replay": [],
+    "Video.Prefix.prefix_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Video.Prefix.pullback_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Video.Prefix.replay_success_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Video.Prefix.replay_ticks_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Video.Prefix.replay_window_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Video.Prefix.same_tick_batch": [],
+    "Video.Quantized.completed_count_pullback": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Video.Quantized.cut_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Video.Quantized.duration_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Video.Quantized.exact_grid_agrees": [
+      "propext"
+    ],
+    "Video.Quantized.last_input_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Video.Quantized.mapped_cuts_swap_events": [],
+    "Video.Quantized.merged_ticks_hide_overdraft": [],
+    "Video.Quantized.overlap_every_phase_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Video.Quantized.overlap_iff_ticks": [
+      "propext"
+    ],
+    "Video.Quantized.overlap_reflects": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Video.Quantized.replay_survives": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Video.Quantized.thin_overlap_lost": [],
+    "Video.Quantized.tick_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Video.Quantized.tick_mono": [
+      "propext"
+    ],
+    "Video.Quantized.tick_strict_of_span": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Video.Temporal.affine_completed_count": [
       "Classical.choice",
       "Quot.sound",
@@ -7197,7 +7573,53 @@
     "Writing.Revision.repeated_revisions_preserve_faithfulness": [],
     "Writing.Revision.revision_preserves_faithfulness": [],
     "Writing.Revision.supported_draft_has_a_world": [],
-    "Writing.Revision.unchanged_supported_meaning_is_faithful": []
+    "Writing.Revision.unchanged_supported_meaning_is_faithful": [],
+    "Writing.SourcedRevision.cannot_promote_conjecture": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Writing.SourcedRevision.certification_implies_faithfulness": [],
+    "Writing.SourcedRevision.certified_draft_exists_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Writing.SourcedRevision.compatible_trial": [],
+    "Writing.SourcedRevision.derived_claim_is_grounded": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Writing.SourcedRevision.inconsistency_rejected": [],
+    "Writing.SourcedRevision.lift_conservative_revision": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Writing.SourcedRevision.recheck_iff_certified": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Writing.SourcedRevision.reported_adjustment_does_not_generalize": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Writing.SourcedRevision.self_copy_is_not_certification": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Writing.SourcedRevision.sourced_addition_strictly_extends_revision": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Writing.SourcedRevision.trace_preserves_certification": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Writing.SourcedRevision.trace_preserves_nonvacuous_faithfulness": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Writing.SourcedRevision.wrong_location_fails": [
+      "propext"
+    ]
   },
   "compiled_declarations": {
     "AgentWorkflow.AuditBoundary.LegacyKickStep": {
@@ -27172,6 +27594,752 @@
         "propext"
       ]
     },
+    "Life.Current.Earlier": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Earlier.eq_1": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Life.Current.Entry": {
+      "module": "Life.Current",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "Life.Current.Entry._sizeOf_1": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Entry._sizeOf_inst": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Entry.casesOn": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Entry.kind": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Entry.mk": {
+      "module": "Life.Current",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "Life.Current.Entry.mk._flat_ctor": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Entry.mk.inj": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Life.Current.Entry.mk.injEq": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.Entry.mk.sizeOf_spec": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Life.Current.Entry.noConfusion": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Entry.noConfusionType": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Entry.rec": {
+      "module": "Life.Current",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "Life.Current.Entry.recOn": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Entry.scope": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Entry.version": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Kind": {
+      "module": "Life.Current",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "Life.Current.Kind._sizeOf_1": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Kind._sizeOf_inst": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Kind.adopt": {
+      "module": "Life.Current",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "Life.Current.Kind.adopt.sizeOf_spec": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Life.Current.Kind.casesOn": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Kind.confirm": {
+      "module": "Life.Current",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "Life.Current.Kind.confirm.sizeOf_spec": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Life.Current.Kind.noConfusion": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Kind.noConfusionType": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Kind.ofNat": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Kind.ofNat_toCtorIdx": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Life.Current.Kind.rec": {
+      "module": "Life.Current",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "Life.Current.Kind.recOn": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Kind.suggest": {
+      "module": "Life.Current",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "Life.Current.Kind.suggest.sizeOf_spec": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Life.Current.Kind.toCtorIdx": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Kind.withdraw": {
+      "module": "Life.Current",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "Life.Current.Kind.withdraw.sizeOf_spec": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Life.Current.Scope": {
+      "module": "Life.Current",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "Life.Current.Scope._sizeOf_1": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Scope._sizeOf_inst": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Scope.casesOn": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Scope.mk": {
+      "module": "Life.Current",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "Life.Current.Scope.mk._flat_ctor": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Scope.mk.inj": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Life.Current.Scope.mk.injEq": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.Scope.mk.sizeOf_spec": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Life.Current.Scope.noConfusion": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Scope.noConfusionType": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Scope.person": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Scope.rec": {
+      "module": "Life.Current",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "Life.Current.Scope.recOn": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Scope.subject": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Unretired": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.Unretired.eq_1": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Life.Current.View": {
+      "module": "Life.Current",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "Life.Current.View._sizeOf_1": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.View._sizeOf_inst": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.View.casesOn": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.View.floor": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.View.history": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.View.mk": {
+      "module": "Life.Current",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "Life.Current.View.mk._flat_ctor": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.View.mk.inj": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Life.Current.View.mk.injEq": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.View.mk.sizeOf_spec": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Life.Current.View.noConfusion": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.View.noConfusionType": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.View.rec": {
+      "module": "Life.Current",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "Life.Current.View.recOn": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.advance": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.advance.eq_1": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.advance.match_1": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.bound": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.bound.eq_1": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Life.Current.bound.match_1": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.commitment_step": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.commitment_step._proof_13": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.confirm_then_adopt_iff": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Life.Current.confirm_then_adopt_iff._proof_13": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.current": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.current.eq_1": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.current_iff": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Life.Current.current_iff._proof_13": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Life.Current.current_iff._proof_14": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Life.Current.current_requires_confirmation": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Life.Current.current_unique": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Life.Current.decision_step": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.decision_step._proof_13": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.earlier_cons": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.early_adoption_does_not_count": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.fold_decision": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Life.Current.fold_decision._proof_13": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.fold_decision._proof_14": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.fold_decision._proof_15": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.fold_decision._proof_16": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.fold_decision._proof_17": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.fold_floor": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Life.Current.fold_floor._proof_13": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.fold_floor._proof_14": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.fold_floor._proof_15": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.fold_projects": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.gap_before_registration": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Life.Current.gap_before_registration._proof_13": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.gap_before_registration._proof_14": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Life.Current.history_cannot_decide_current": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Life.Current.initial": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.initial.eq_1": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Life.Current.instDecidableEqEntry": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.instDecidableEqKind": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.instDecidableEqKind._proof_4": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Life.Current.instDecidableEqKind._proof_5": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Life.Current.instDecidableEqScope": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.instDecidableEqView": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.instReprEntry": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.instReprKind": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.instReprScope": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.instReprView": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.other_scope_ignored": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Life.Current.project": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Life.Current.project.eq_1": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Life.Current.recorded_stays_recorded": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Life.Current.replay": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.replay.eq_1": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.replay_supported": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Life.Current.reuse_commitment_iff": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Life.Current.suggestions_cannot_supersede": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Life.Current.superseded_forever": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Life.Current.withdrawn_forever": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "PrimitiveCore.Abstraction.FactorsThrough": {
       "module": "PrimitiveCore.Abstraction",
       "kind": "definition",
@@ -27627,6 +28795,711 @@
       "kind": "definition",
       "axioms": []
     },
+    "Video.Prefix.NoOverdraft": {
+      "module": "Video.Prefix",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Video.Prefix.affine_prefix_iff": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.affine_replay": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.count_at_cut": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.count_at_cut._proof_1": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.count_at_cut._proof_2": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.count_split": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.count_split._proof_1": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.count_split._proof_2": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.count_split._proof_3": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.count_split._proof_4": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.count_split._proof_5": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.count_split._proof_6": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.count_split._proof_7": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.empty_count": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.empty_count._proof_1": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.final_budget_misses_early_read": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Video.Prefix.four_window_replay": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Video.Prefix.prefix_step": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.prefix_step._proof_1": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.prefix_step._proof_2": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.prefix_step._proof_3": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.prefix_step._proof_4": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.prefix_step._proof_5": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.prefix_step._proof_6": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.prefix_step._proof_7": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.prefix_step._proof_8": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.prefix_step._proof_9": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.pullback": {
+      "module": "Video.Prefix",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Video.Prefix.pullback_iff": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.pullback_iff._proof_1": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.replayTicks": {
+      "module": "Video.Prefix",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Video.Prefix.replayTicks._sunfold": {
+      "module": "Video.Prefix",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Video.Prefix.replayTicks.eq_1": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Video.Prefix.replayTicks.eq_2": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Video.Prefix.replayTicks.match_1": {
+      "module": "Video.Prefix",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Video.Prefix.replayWindow": {
+      "module": "Video.Prefix",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Video.Prefix.replay_success_iff": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.replay_ticks_iff": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.replay_ticks_iff._proof_1": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.replay_ticks_iff._proof_2": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.replay_ticks_iff._proof_3": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.replay_ticks_iff._proof_4": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.replay_ticks_iff._proof_5": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.replay_ticks_iff._proof_6": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.replay_ticks_iff._proof_7": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.replay_window_iff": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.replay_window_iff._proof_1": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Prefix.same_tick_batch": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Video.Quantized.Grid": {
+      "module": "Video.Quantized",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "Video.Quantized.Grid._sizeOf_1": {
+      "module": "Video.Quantized",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Video.Quantized.Grid._sizeOf_inst": {
+      "module": "Video.Quantized",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Video.Quantized.Grid.casesOn": {
+      "module": "Video.Quantized",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Video.Quantized.Grid.den": {
+      "module": "Video.Quantized",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Video.Quantized.Grid.denPos": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Video.Quantized.Grid.lastInput": {
+      "module": "Video.Quantized",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Video.Quantized.Grid.lastInput.eq_1": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Video.Quantized.Grid.mapInterval": {
+      "module": "Video.Quantized",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Video.Quantized.Grid.mapInterval.eq_1": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Video.Quantized.Grid.mk": {
+      "module": "Video.Quantized",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "Video.Quantized.Grid.mk._flat_ctor": {
+      "module": "Video.Quantized",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Video.Quantized.Grid.mk.inj": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Video.Quantized.Grid.mk.injEq": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Video.Quantized.Grid.mk.sizeOf_spec": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Video.Quantized.Grid.noConfusion": {
+      "module": "Video.Quantized",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Video.Quantized.Grid.noConfusionType": {
+      "module": "Video.Quantized",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Video.Quantized.Grid.num": {
+      "module": "Video.Quantized",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Video.Quantized.Grid.numPos": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Video.Quantized.Grid.phase": {
+      "module": "Video.Quantized",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Video.Quantized.Grid.rec": {
+      "module": "Video.Quantized",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "Video.Quantized.Grid.recOn": {
+      "module": "Video.Quantized",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Video.Quantized.Grid.tick": {
+      "module": "Video.Quantized",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Video.Quantized.Grid.tick.eq_1": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Video.Quantized.completed_count_pullback": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Quantized.completed_count_pullback._proof_2": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Quantized.completed_count_pullback._proof_3": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Quantized.cut_iff": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Quantized.cut_iff._proof_2": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Quantized.duration_error": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Quantized.duration_error._proof_2": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Quantized.exactGrid": {
+      "module": "Video.Quantized",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Video.Quantized.exactGrid._proof_1": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Video.Quantized.exactGrid.eq_1": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Video.Quantized.exact_grid_agrees": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Video.Quantized.half": {
+      "module": "Video.Quantized",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Video.Quantized.half._proof_2": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Video.Quantized.last_input_mono": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Quantized.mapped_cuts_swap_events": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Video.Quantized.merged_ticks_hide_overdraft": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Video.Quantized.overlap_every_phase_iff": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Quantized.overlap_every_phase_iff._proof_2": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Quantized.overlap_every_phase_iff._proof_3": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Quantized.overlap_iff_ticks": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Video.Quantized.overlap_reflects": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Quantized.overlap_reflects._proof_2": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Quantized.replay_survives": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Quantized.thin_overlap_lost": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Video.Quantized.tick_bounds": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Quantized.tick_mono": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Video.Quantized.tick_strict_of_span": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Video.Quantized.tick_strict_of_span._proof_2": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "Video.Temporal.Affine": {
       "module": "Video.Temporal",
       "kind": "inductive",
@@ -27645,6 +29518,11 @@
     "Video.Temporal.Affine.at": {
       "module": "Video.Temporal",
       "kind": "definition",
+      "axioms": []
+    },
+    "Video.Temporal.Affine.at.eq_1": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
       "axioms": []
     },
     "Video.Temporal.Affine.casesOn": {
@@ -28059,6 +29937,11 @@
       "kind": "definition",
       "axioms": []
     },
+    "Video.Temporal.duration.eq_1": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
+      "axioms": []
+    },
     "Video.Temporal.earlySource": {
       "module": "Video.Temporal",
       "kind": "definition",
@@ -28193,6 +30076,11 @@
     "Video.Temporal.overlaps": {
       "module": "Video.Temporal",
       "kind": "definition",
+      "axioms": []
+    },
+    "Video.Temporal.overlaps.eq_1": {
+      "module": "Video.Quantized",
+      "kind": "theorem",
       "axioms": []
     },
     "Video.Temporal.queue_balance": {
@@ -31448,6 +33336,11 @@
       "kind": "definition",
       "axioms": []
     },
+    "Writing.Revision.Entails.eq_1": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
     "Writing.Revision.Faithful": {
       "module": "Writing.Revision",
       "kind": "definition",
@@ -31567,6 +33460,648 @@
       "module": "Writing.Revision",
       "kind": "theorem",
       "axioms": []
+    },
+    "Writing.SourcedRevision.Certified": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Cited": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Claim": {
+      "module": "Writing.SourcedRevision",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Claim._sizeOf_1": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Claim._sizeOf_inst": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Claim.body": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Claim.casesOn": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Claim.mk": {
+      "module": "Writing.SourcedRevision",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Claim.mk._flat_ctor": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Claim.mk.inj": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Claim.mk.injEq": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Writing.SourcedRevision.Claim.mk.sizeOf_spec": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Claim.noConfusion": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Claim.noConfusionType": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Claim.rec": {
+      "module": "Writing.SourcedRevision",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Claim.recOn": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Claim.refs": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Derivable": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Draft": {
+      "module": "Writing.SourcedRevision",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Draft._sizeOf_1": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Draft._sizeOf_inst": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Draft.casesOn": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Draft.claims": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Draft.mk": {
+      "module": "Writing.SourcedRevision",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Draft.mk._flat_ctor": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Draft.mk.inj": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Draft.mk.injEq": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Writing.SourcedRevision.Draft.mk.sizeOf_spec": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Draft.noConfusion": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Draft.noConfusionType": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Draft.readings": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Draft.rec": {
+      "module": "Writing.SourcedRevision",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Draft.recOn": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Edit": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Evidence": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Facts": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Facts.eq_1": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Grounded": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Grounded.eq_1": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Packet": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Reading": {
+      "module": "Writing.SourcedRevision",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Reading._sizeOf_1": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Reading._sizeOf_inst": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Reading.author": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Reading.basis": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Reading.casesOn": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Reading.conjecture": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Reading.mk": {
+      "module": "Writing.SourcedRevision",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Reading.mk._flat_ctor": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Reading.mk.inj": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Reading.mk.injEq": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Writing.SourcedRevision.Reading.mk.sizeOf_spec": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Reading.noConfusion": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Reading.noConfusionType": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Reading.rec": {
+      "module": "Writing.SourcedRevision",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Reading.recOn": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Reading.version": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.ReadingsLinked": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.ReadingsLinked.eq_1": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Resolved": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Resolved.eq_1": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.SourceRef": {
+      "module": "Writing.SourcedRevision",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.SourceRef._sizeOf_1": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.SourceRef._sizeOf_inst": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.SourceRef.casesOn": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.SourceRef.location": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.SourceRef.mk": {
+      "module": "Writing.SourcedRevision",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.SourceRef.mk._flat_ctor": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.SourceRef.mk.inj": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.SourceRef.mk.injEq": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Writing.SourcedRevision.SourceRef.mk.sizeOf_spec": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.SourceRef.noConfusion": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.SourceRef.noConfusionType": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.SourceRef.rec": {
+      "module": "Writing.SourcedRevision",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.SourceRef.recOn": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.SourceRef.source": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.SourceRef.version": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Trial": {
+      "module": "Writing.SourcedRevision",
+      "kind": "inductive",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Trial._sizeOf_1": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Trial._sizeOf_inst": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Trial.casesOn": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Trial.generalizes": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Trial.mk": {
+      "module": "Writing.SourcedRevision",
+      "kind": "constructor",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Trial.mk._flat_ctor": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Trial.mk.inj": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Trial.mk.injEq": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Writing.SourcedRevision.Trial.mk.sizeOf_spec": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Trial.noConfusion": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Trial.noConfusionType": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Trial.rec": {
+      "module": "Writing.SourcedRevision",
+      "kind": "recursor",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Trial.recOn": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Trial.reported": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.Trial.shortened": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.cannot_promote_conjecture": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Writing.SourcedRevision.certification_implies_faithfulness": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.certified_draft_exists_iff": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Writing.SourcedRevision.change": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.changeRef": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.compatible_trial": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.derived_claim_is_grounded": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Writing.SourcedRevision.expanded": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.expanded.eq_1": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.inconsistency_rejected": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.inconsistency_rejected.match_1": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.instDecidableEqSourceRef": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.lift_conservative_revision": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Writing.SourcedRevision.material": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.material.eq_1": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.recheck_iff_certified": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Writing.SourcedRevision.report": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.report.eq_1": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.reportOnly": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.reportOnly.eq_1": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.reportRef": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "Writing.SourcedRevision.reported_adjustment_does_not_generalize": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Writing.SourcedRevision.self_copy_is_not_certification": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Writing.SourcedRevision.sourced_addition_strictly_extends_revision": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Writing.SourcedRevision.trace_preserves_certification": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Writing.SourcedRevision.trace_preserves_nonvacuous_faithfulness": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Writing.SourcedRevision.wrong_location_fails": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": [
+        "propext"
+      ]
     },
     "_private.AgentWorkflow.DecisionEligibility.0.AgentWorkflow.DecisionEligibility.decEqEscalationWitness._@.AgentWorkflow.DecisionEligibility._hyg.583": {
       "module": "AgentWorkflow.DecisionEligibility",
@@ -36155,6 +38690,126 @@
       "kind": "definition",
       "axioms": []
     },
+    "_private.Life.Current.0.Life.Current.advance.match_1.eq_1": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.Life.Current.0.Life.Current.advance.match_1.eq_2": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.Life.Current.0.Life.Current.advance.match_1.splitter": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.Life.Current.0.Life.Current.decEqEntry._@.Life.Current._hyg.510": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.Life.Current.0.Life.Current.decEqEntry._proof_6._@.Life.Current._hyg.510": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.Life.Current.0.Life.Current.decEqEntry._proof_7._@.Life.Current._hyg.510": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.Life.Current.0.Life.Current.decEqEntry._proof_8._@.Life.Current._hyg.510": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.Life.Current.0.Life.Current.decEqEntry._proof_9._@.Life.Current._hyg.510": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.Life.Current.0.Life.Current.decEqEntry.match_1._@.Life.Current._hyg.510": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.Life.Current.0.Life.Current.decEqScope._@.Life.Current._hyg.26": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.Life.Current.0.Life.Current.decEqScope._proof_1._@.Life.Current._hyg.26": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.Life.Current.0.Life.Current.decEqScope._proof_2._@.Life.Current._hyg.26": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.Life.Current.0.Life.Current.decEqScope._proof_3._@.Life.Current._hyg.26": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.Life.Current.0.Life.Current.decEqScope.match_1._@.Life.Current._hyg.26": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.Life.Current.0.Life.Current.decEqView._@.Life.Current._hyg.810": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.Life.Current.0.Life.Current.decEqView._proof_10._@.Life.Current._hyg.810": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.Life.Current.0.Life.Current.decEqView._proof_11._@.Life.Current._hyg.810": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.Life.Current.0.Life.Current.decEqView._proof_12._@.Life.Current._hyg.810": {
+      "module": "Life.Current",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.Life.Current.0.Life.Current.decEqView.match_1._@.Life.Current._hyg.810": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.Life.Current.0.Life.Current.reprEntry._@.Life.Current._hyg.712": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.Life.Current.0.Life.Current.reprKind._@.Life.Current._hyg.334": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.Life.Current.0.Life.Current.reprKind.match_1._@.Life.Current._hyg.334": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.Life.Current.0.Life.Current.reprScope._@.Life.Current._hyg.171": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.Life.Current.0.Life.Current.reprView._@.Life.Current._hyg.955": {
+      "module": "Life.Current",
+      "kind": "definition",
+      "axioms": []
+    },
     "_private.PrimitiveCore.TaskBasis.0.PrimitiveCore.TaskBasis.run.match_1.eq_1": {
       "module": "PrimitiveCore.TaskBasis",
       "kind": "theorem",
@@ -36167,6 +38822,21 @@
     },
     "_private.PrimitiveCore.TaskBasis.0.PrimitiveCore.TaskBasis.run.match_1.splitter": {
       "module": "PrimitiveCore.TaskBasis",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.Video.Prefix.0.Video.Prefix.replayTicks.match_1.eq_1": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.Video.Prefix.0.Video.Prefix.replayTicks.match_1.eq_2": {
+      "module": "Video.Prefix",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.Video.Prefix.0.Video.Prefix.replayTicks.match_1.splitter": {
+      "module": "Video.Prefix",
       "kind": "definition",
       "axioms": []
     },
@@ -37045,6 +39715,36 @@
     },
     "_private.WorkbenchArtifact.Provisioning.0.WorkbenchArtifact.Provisioning.reprWorkbench._@.WorkbenchArtifact.Provisioning._hyg.840": {
       "module": "WorkbenchArtifact.Provisioning",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.Writing.SourcedRevision.0.Writing.SourcedRevision.decEqSourceRef._@.Writing.SourcedRevision._hyg.33": {
+      "module": "Writing.SourcedRevision",
+      "kind": "definition",
+      "axioms": []
+    },
+    "_private.Writing.SourcedRevision.0.Writing.SourcedRevision.decEqSourceRef._proof_1._@.Writing.SourcedRevision._hyg.33": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.Writing.SourcedRevision.0.Writing.SourcedRevision.decEqSourceRef._proof_2._@.Writing.SourcedRevision._hyg.33": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.Writing.SourcedRevision.0.Writing.SourcedRevision.decEqSourceRef._proof_3._@.Writing.SourcedRevision._hyg.33": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.Writing.SourcedRevision.0.Writing.SourcedRevision.decEqSourceRef._proof_4._@.Writing.SourcedRevision._hyg.33": {
+      "module": "Writing.SourcedRevision",
+      "kind": "theorem",
+      "axioms": []
+    },
+    "_private.Writing.SourcedRevision.0.Writing.SourcedRevision.decEqSourceRef.match_1._@.Writing.SourcedRevision._hyg.33": {
+      "module": "Writing.SourcedRevision",
       "kind": "definition",
       "axioms": []
     },

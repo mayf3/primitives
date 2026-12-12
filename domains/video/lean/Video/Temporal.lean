@@ -42,9 +42,8 @@ def duration (i : Interval c) : Int := i.finish - i.start
 /-- A single shared map is required when comparing several source events.
 The scale is a positive integer. Refining both clocks to the same finer tick
 unit does not turn a fractional slope into an integer. Fractional speeds need
-a rational-map model, or separately specified source/target tick units with a
-justified physical-time conversion; neither extension is supplied here.
-Rounded timestamps are not covered.
+a separate mapping. See Video.Quantized for a shared rational map with
+floored endpoints and explicit error bounds.
 -/
 structure Affine (inputClock outputClock : Clock) where
   scale : Int
