@@ -231,7 +231,8 @@ class ArtifactKernel:
             return False
         with open(path, "rb") as f:
             data = f.read()
-        return sha256_hex(data) == version["digest"]["value"]
+        return (version["digest"] == {"algorithm": "sha256", "value": sha256_hex(data), "bytes": len(data)}
+                and version["bytes"] == len(data))
 
     LEVEL_ORDER = {"DOC": 0, "SRC": 1, "TEST": 2, "RUNTIME": 3, "ACCEPTANCE": 4}
 
@@ -245,7 +246,8 @@ class ArtifactKernel:
             "level": ev["level"],
             "payload": ev.get("payload", {}),
         }
-        return sha256_hex(canonical_bytes(body)) == ev["evidenceDigest"]["value"]
+        data = canonical_bytes(body)
+        return ev["evidenceDigest"] == {"algorithm": "sha256", "value": sha256_hex(data), "bytes": len(data)}
 
     def record_evidence(
         self,
@@ -264,6 +266,8 @@ class ArtifactKernel:
             raise KernelError("invalid evidence level")
         deps = list(dependencies or [])
         for d in deps:
+            if d.get("digest") is None:
+                raise KernelError("evidence dependency requires an exact version digest")
             self._version_by_ref(d)
         body = {
             "subject": version_ref(subject),
@@ -400,12 +404,23 @@ class ArtifactKernel:
         self.state["deliveryReceipts"].append(dlv)
         return dlv
 
+    def _evidence_index(self) -> Dict[str, Optional[Dict[str, Any]]]:
+        # Ambiguous persisted IDs must not silently select the last record.
+        index = {}
+        for record in self.state["evidence"]:
+            eid = record["id"]
+            index[eid] = None if eid in index else record
+        return index
+
     def _dependency_current(self, dep: Dict[str, Any], current: Dict[str, Any]) -> bool:
         key = f"{dep['artifactId']}@{dep['version']}"
-        if key not in current:
-            return False
-        cur = current[key]
-        return cur.get("digest", {}).get("value") == dep["digest"]["value"]
+        snapshot = current.get(key)
+        digest = dep.get("digest")
+        return (isinstance(snapshot, dict) and isinstance(digest, dict)
+                and all(field in digest for field in ("algorithm", "value", "bytes"))
+                and snapshot.get("artifactId") == dep["artifactId"]
+                and snapshot.get("version") == dep["version"]
+                and snapshot.get("digest") == digest)
 
     def compute_gates(
         self,
@@ -424,40 +439,40 @@ class ArtifactKernel:
         """
         subject = self._version_by_ref(subject_ref)
         vref = version_ref(subject)
-        evidence = {e["id"]: e for e in self.state["evidence"]}
+        evidence = self._evidence_index()
         decisions = {d["id"]: d for d in self.state["decisions"]}
         ids = list(evidence_ids)
 
-        # Gate 1 — Technical Verification: content digest verifies now; any
-        # supplied technical evidence must be PASS at >= min level and
-        # record-verified. DOC-only or failed evidence fails the gate.
+        # Gate 1 checks current bytes even when no evidence is requested.
+        # Every supplied ID must resolve uniquely. Callers may raise the TEST floor.
+        if min_evidence_level is not None and min_evidence_level not in self.LEVEL_ORDER:
+            raise KernelError("invalid minimum evidence level")
+        minimum = min_evidence_level or "TEST"
+        if self.LEVEL_ORDER[minimum] < self.LEVEL_ORDER["TEST"]:
+            minimum = "TEST"
         tech_reasons: List[str] = []
         if not self.verify_version_content(subject):
             tech_reasons.append("subject content digest mismatch")
-        tech_ev = [evidence[e] for e in ids if e in evidence]
-        if tech_ev:
-            ok = [
-                e for e in tech_ev
-                if e["result"] == "PASS"
-                and self.verify_evidence_record(e)
-                and (min_evidence_level is None or self.LEVEL_ORDER.get(e["level"], -1) >= self.LEVEL_ORDER[min_evidence_level])
-            ]
-            if not ok:
-                low = [e["level"] for e in tech_ev if self.LEVEL_ORDER.get(e["level"], -1) < self.LEVEL_ORDER[min_evidence_level or "TEST"]]
-                if low:
-                    tech_reasons.append(f"evidence below {min_evidence_level} level: {sorted(set(low))}")
+        for eid in ids:
+            e = evidence.get(eid)
+            if e is None:
+                tech_reasons.append(f"missing or ambiguous evidence {eid}")
+                continue
+            if e["subject"] != vref:
+                tech_reasons.append(f"evidence {eid} subject mismatch")
+            if e["result"] != "PASS":
+                tech_reasons.append(f"evidence {eid} not PASS")
+            if self.LEVEL_ORDER.get(e["level"], -1) < self.LEVEL_ORDER[minimum]:
+                tech_reasons.append(f"evidence {eid} level below {minimum}")
+            if not self.verify_evidence_record(e):
+                tech_reasons.append(f"evidence {eid} digest mismatch")
+            if e.get("dependencies"):
+                if current_dependencies is None:
+                    tech_reasons.append(f"evidence {eid} dependency state not supplied")
                 else:
-                    tech_reasons.append("no passing technical evidence")
-            for e in tech_ev:
-                if not self.verify_evidence_record(e):
-                    tech_reasons.append(f"evidence {e['id']} digest mismatch")
-                if e.get("dependencies"):
-                    if current_dependencies is None:
-                        tech_reasons.append(f"evidence {e['id']} dependency state not supplied")
-                    else:
-                        for dep in e.get("dependencies", []):
-                            if not self._dependency_current(dep, current_dependencies):
-                                tech_reasons.append(f"evidence {e['id']} dependency not current")
+                    for dep in e["dependencies"]:
+                        if not self._dependency_current(dep, current_dependencies):
+                            tech_reasons.append(f"evidence {eid} dependency not current")
         technical = "FAIL" if tech_reasons else "PASS"
 
         # Gate 2 — Content Review: a human review decision approving this
@@ -596,8 +611,10 @@ class ArtifactKernel:
         min_evidence_level: Optional[str] = "TEST",
     ) -> Dict[str, Any]:
         subject = self._version_by_ref(subject_ref)
+        if min_evidence_level is not None and min_evidence_level not in self.LEVEL_ORDER:
+            raise KernelError("invalid minimum evidence level")
         reasons: List[str] = []
-        evidence = {e["id"]: e for e in self.state["evidence"]}
+        evidence = self._evidence_index()
         decisions = {d["id"]: d for d in self.state["decisions"]}
         ids = list(evidence_ids)
         if not ids:
@@ -605,7 +622,7 @@ class ArtifactKernel:
         for eid in ids:
             e = evidence.get(eid)
             if not e:
-                reasons.append(f"missing evidence {eid}")
+                reasons.append(f"missing or ambiguous evidence {eid}")
                 continue
             if e["subject"] != version_ref(subject):
                 reasons.append(f"evidence {eid} subject mismatch")
@@ -651,6 +668,8 @@ class ArtifactKernel:
         min_evidence_level: Optional[str] = "TEST",
     ) -> Dict[str, Any]:
         subject = self._version_by_ref(subject_ref)
+        # The legacy check, six gates and stored references share one snapshot.
+        evidence_ids = list(evidence_ids)
         check = self.acceptance_check(version_ref(subject), evidence_ids, decision_id, current_dependencies, expected_action_digest, min_evidence_level)
         gates = self.compute_gates(version_ref(subject), evidence_ids, decision_id, current_dependencies, expected_action_digest, min_evidence_level)
         acc = {
@@ -702,4 +721,15 @@ class ArtifactKernel:
         k = cls(content_root=content_root)
         with open(path, encoding="utf-8") as f:
             k.state = json.load(f)
+        # A newly appended record must never take over an old persisted ID.
+        for kind, collection, field in (
+            ("artifact", "artifacts", "id"), ("evidence", "evidence", "id"),
+            ("decision", "decisions", "id"), ("acceptance", "acceptances", "id"),
+            ("release", "releases", "id"), ("grant", "grants", "grantId"),
+            ("delivery", "deliveryReceipts", "deliveryId"),
+        ):
+            for row in k.state.get(collection, []):
+                suffix = row[field].rsplit("_", 1)[-1]
+                if suffix.isdecimal():
+                    k._seq[kind] = max(k._seq[kind], int(suffix))
         return k

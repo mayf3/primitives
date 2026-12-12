@@ -152,6 +152,44 @@ LEAN
 | `formal/m5distributed/differential/LedgerCases.lean` | `8310af64b19f7d811de33ea587d649452ef7fcc53dababbf111cc440827eae74` |
 | `formal/m5distributed/differential/SensorCases.lean` | `92acefb3dc7bbc700122d165c86adfa841fe59d917d2a71b63627440310bfb39` |
 
+## 实例绑定与重试边界（2026-12-12，模型审查 v1）
+
+[WorkflowBoundary.lean](AgentWorkflow/WorkflowBoundary.lean) 复核两项适用范围。本次只增加反例、候选检查和对照，不改变原有转移或消费项目。
+
+- **绑定身份**（`agent-workflow.bind-identity`）。[Binding.ofOriginal](AgentWorkflow/M5Evidence.lean) 从原义务取实例号。把访问记录的实例号从 17 改为 99，投影仍相同。`no_instance_decision` 证明只看投影无法判断两者是否同实例，范围限于未约束的输入对。[lawfulSuccessor](AgentWorkflow/OriginalObligation.lean) 已有实例约束，不能由反例推断合法后继或真实调用会传入错配。候选 `checkedBinding` 在投影前比较实例号，`checked_binding_iff` 和 `binding_controls` 给出充要条件及正反例。尚未替换原构造器，定义版本与权威代次仍由上游提供。
+- **重试上限**（`agent-workflow.reconcile-unknown`）。[原要求](../KICK_DUE_FEED_VALIDATION_20261127.md) 把 Kick 的上限设为 12 次持久化失败结算。固定事件键 7、工作者 5 和开启的通道，`LegacyKickStep` 仅保留基线中普通认领和重试两种边。`legacy_all_pending` 与 `legacy_claim_after_cap` 证明从零开始可到任意失败计数，12 次后仍能再认领。`twelfth_outcome_controls` 对照历史普通重试与当前 `unknown` 在第 12 次进入死信的分支。反例限于固定模型。消费方仍需核对实际结算分类、持久化与回滚，不能据此认定服务发生第 13 次推送。
+
+### 单独复核历史转移
+
+在包含基线 Git 对象的仓库根运行下列命令。它将本次检查文件与固定版本的 [Outbox.lean](AgentWorkflow/Outbox.lean) 及依赖在临时目录中编译，逐边核对命令与前后状态。基线文件 SHA-256 为 `39e58ab895c95b4e6d3299a38ccc09b21787b1b4b9d528a3c6340f41a83e0698`。这一步只核对历史反例，后续修正无需继续允许旧重试边。
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+from subprocess import run
+from tempfile import TemporaryDirectory
+
+rev = "5a389dc9aa233e8014522565d68321c200d87240"
+src = Path("domains/agent-workflow/lean/AgentWorkflow/WorkflowBoundary.lean")
+proof = src.read_text() + """
+open AgentWorkflow AgentWorkflow.AuditBoundary
+theorem baseline_step {s t : Outbox.Row} {cmd : Outbox.Command}
+    (h : LegacyKickStep s cmd t) : Outbox.Step (fun _ => true) s cmd t := by
+  cases h with
+  | claim _ => exact .claim rfl rfl rfl
+  | retry _ => exact .retry rfl rfl rfl
+#print axioms baseline_step
+"""
+with TemporaryDirectory() as tmp:
+    run(["git", "archive", "-o", str(Path(tmp) / "base.tar"), rev], check=True)
+    run(["tar", "-xf", "base.tar"], cwd=tmp, check=True)
+    run(["lake", "build", "AgentWorkflow.M5Evidence", "AgentWorkflow.Outbox",
+         "PrimitiveCore.Refinement", "PrimitiveCore.Abstraction"], cwd=tmp, check=True)
+    run(["lake", "env", "lean", "-DwarningAsError=true", "--stdin"],
+        cwd=tmp, check=True, input=proof, text=True)
+PY
+```
+
 ## 公理与可信边界
 
 本地证明没有 `sorry`、`admit`、自定义 `axiom` 或 `native_decide`。允许的传递公理仅为 Lean 标准的 `propext`、`Classical.choice`、`Quot.sound`；无依赖的定理在回执中记为 `[]`。审计覆盖所有本地 `theorem` 声明，其引用的定义和证书会被传递检查。

@@ -28,3 +28,4 @@ import AgentWorkflow.M5GateCases
 import AgentWorkflow.M5LedgerCases
 import AgentWorkflow.M5SensorCases
 import AgentWorkflow.M5DistributedOracle
+import AgentWorkflow.WorkflowBoundary

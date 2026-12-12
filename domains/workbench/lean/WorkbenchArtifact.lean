@@ -100,4 +100,54 @@ theorem action_digest_mismatch_not_applicable (d : Decision) (v : ArtifactVersio
   intro hx
   exact h hx.2
 
+/- Technical gate profile for supplied technical evidence. Missing IDs remain none.
+   The empty-list policy is kept explicit. Content verification, canonicalization,
+   full digest equality, ID resolution and dependency freshness remain caller duties.
+   Other gates are out of scope. -/
+structure TechSample where
+  ev : Evidence
+  digestOK : Bool
+  levelOK : Bool
+  dependenciesOK : Bool
+
+def techCheckOne (v : ArtifactVersion) : Option TechSample → Bool
+  | none => false
+  | some s =>
+    decide (s.ev.subject.artifact = v.artifact) &&
+    decide (s.ev.subject.version = v.version) &&
+    decide (s.ev.subject.digest = v.digest) && s.ev.result &&
+    s.digestOK && s.levelOK && s.dependenciesOK
+
+def techAcceptable (v : ArtifactVersion) (entry : Option TechSample) : Prop :=
+  ∃ s : TechSample, entry = some s ∧ evidenceApplies s.ev v ∧
+    s.digestOK = true ∧ s.levelOK = true ∧ s.dependenciesOK = true
+
+theorem tech_check_one_exact (v : ArtifactVersion) (x : Option TechSample) :
+    techCheckOne v x = true ↔ techAcceptable v x := by
+  cases x <;> simp [techCheckOne, techAcceptable, evidenceApplies, and_assoc]
+
+def techCheck (v : ArtifactVersion) (contentOK requireEvidence : Bool)
+    (entries : List (Option TechSample)) : Bool :=
+  contentOK && (!requireEvidence || !entries.isEmpty) && entries.all (techCheckOne v)
+
+theorem tech_check_exact (v : ArtifactVersion) (ok required : Bool)
+    (xs : List (Option TechSample)) :
+    techCheck v ok required xs = true ↔
+    ok = true ∧ (required = true → xs ≠ []) ∧ ∀ x ∈ xs, techAcceptable v x := by
+  cases required <;> cases xs <;>
+    simp [techCheck, List.all_eq_true, tech_check_one_exact, and_assoc]
+
+theorem stale_blocks_even_with_other_passes (v : ArtifactVersion) (s : TechSample)
+    (ok req : Bool) (xs : List (Option TechSample)) (mem : some s ∈ xs)
+    (stale : s.ev.subject.version ≠ v.version) :
+    techCheck v ok req xs ≠ true := by
+  intro passes
+  obtain ⟨other, eq, applies, _⟩ := ((tech_check_exact v ok req xs).mp passes).2.2 _ mem
+  cases eq
+  exact stale_evidence_not_applicable _ _ stale applies
+
+theorem current_evidence_positive (v : ArtifactVersion) :
+    techCheck v true true [some ⟨⟨v, true⟩, true, true, true⟩] = true := by
+  simp [techCheck, techCheckOne]
+
 end WorkbenchArtifact
