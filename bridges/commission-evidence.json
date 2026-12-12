@@ -1,0 +1,43 @@
+{
+  "id": "bridge.commission-evidence",
+  "title": "从本人决定到委托验收",
+  "example_status": "synthetic",
+  "outcome": "not-run",
+  "module_versions": {"life": "0.1.1", "agent-workflow": "0.3.1", "workbench": "0.1.3"},
+  "steps": [
+    {
+      "id": "action-basis",
+      "domain": "life",
+      "uses": ["life.observation", "life.claim", "life.evidence", "life.decision"],
+      "input": "某人的单一决定链、当前可用的依据、单独的具体动作授权记录",
+      "output": "在明确要求三项条件时，对该动作在当前快照下的判定及缺失条件"
+    },
+    {
+      "id": "assign",
+      "domain": "agent-workflow",
+      "uses": ["agent-workflow.freeze-goal", "agent-workflow.bind-identity", "agent-workflow.persist-obligation"],
+      "input": "原委托、受益方、原验收条件、指定验收人、负责人与执行范围",
+      "output": "可再次发现的原义务、操作身份、制品要求和复用约定"
+    },
+    {
+      "id": "produce",
+      "domain": "workbench",
+      "uses": ["workbench.artifact-contract", "workbench.action-digest", "workbench.acceptance-gates"],
+      "input": "原委托、输入版本、方案、验收条件、是否允许复用、实际执行与审核记录",
+      "output": "版本化产物、实际生产者或显式复用依据、当前委托的检查记录"
+    },
+    {
+      "id": "settle",
+      "domain": "agent-workflow",
+      "uses": ["agent-workflow.observe-effect", "agent-workflow.reconcile-unknown", "agent-workflow.verify-handoff"],
+      "input": "原操作的效果账本、原任务的持久终点、交付凭证及有权方对本次交付的验收记录",
+      "output": "原验收结论，或仍缺的证据、继续负责者与合法的下一步"
+    }
+  ],
+  "handoffs": [
+    {"from": "action-basis", "to": "assign", "relation": "informs", "payload": "当事人、事项、决定版本与动作范围", "requires": "只对依赖该决定的动作适用，执行前仍核实有效授权"},
+    {"from": "assign", "to": "produce", "relation": "informs", "payload": "原委托、计划、输入与复用约定", "requires": "固定版本，新执行与复用分别留证"},
+    {"from": "produce", "to": "settle", "relation": "evaluates", "payload": "具体制品、生产及审核回执", "requires": "按原义务单独检查实际交付、受益方与验收方，禁止自动升级技术结论"}
+  ],
+  "observations": []
+}

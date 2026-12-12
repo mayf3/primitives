@@ -11,7 +11,8 @@
         "PrimitiveCore.Abstraction",
         "PrimitiveCore.Contracts",
         "PrimitiveCore.Refinement",
-        "PrimitiveCore.TaskBasis"
+        "PrimitiveCore.TaskBasis",
+        "PrimitiveCore.Justification"
       ]
     },
     {
@@ -27,8 +28,10 @@
         "AgentWorkflow.Outbox",
         "AgentWorkflow.DueFeedHandoff",
         "AgentWorkflow.OriginalObligation",
+        "AgentWorkflow.DirectedAcceptance",
         "AgentWorkflow.GovernanceRecovery",
         "AgentWorkflow.GovernanceTakeover",
+        "AgentWorkflow.AbsenceFence",
         "AgentWorkflow.ReflexiveAutonomy",
         "AgentWorkflow.M5Evidence",
         "AgentWorkflow.M5Delegation",
@@ -99,7 +102,8 @@
       "modules": [
         "Life",
         "Life.Commitments",
-        "Life.Current"
+        "Life.Current",
+        "Life.ActionBasis"
       ]
     },
     {
@@ -119,7 +123,8 @@
       "modules": [
         "WorkbenchArtifact",
         "WorkbenchArtifact.Provisioning",
-        "WorkbenchArtifact.HostingAndOps"
+        "WorkbenchArtifact.HostingAndOps",
+        "WorkbenchArtifact.Production"
       ],
       "checks": [
         {

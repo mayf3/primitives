@@ -1,8 +1,8 @@
 # WorkbenchArtifact — 有限模型
 
-`WorkbenchArtifact.lean` 在 namespace `WorkbenchArtifact` 中定义 `Digest`、`ArtifactId`、`Locator`、`ArtifactVersion`、`Evidence`、`Decision` 与技术门判定，共 15 条定理，全部为有限模型性质，无 `sorry`/`axiom`。
+`WorkbenchArtifact.lean` 在 namespace `WorkbenchArtifact` 中定义 `Digest`、`ArtifactId`、`Locator`、`ArtifactVersion`、`Evidence`、`Decision` 与技术门判定，共 18 条定理，全部为有限模型性质，无 `sorry`/`axiom`。
 
-`WorkbenchArtifact/Provisioning.lean` 在 namespace `WorkbenchArtifact.Provisioning` 中定义 Workflow 迁移载荷、按域派生工作台、内核不变量、按引用制品交换与 git 底座部署的有限模型，含 24 条定理（含辅助引理、正控与反例），同样无 `sorry`/`axiom`。两模块由库根 `WorkbenchArtifact.lean` 汇总。
+`WorkbenchArtifact/Provisioning.lean` 在 namespace `WorkbenchArtifact.Provisioning` 中定义 Workflow 迁移载荷、按域派生工作台、内核不变量、按引用制品交换与 git 底座部署的有限模型，含 24 条定理（含辅助引理、正控与反例），同样无 `sorry`/`axiom`。这些模块由库根 `WorkbenchArtifact.lean` 汇总。
 
 `WorkbenchArtifact/HostingAndOps.lean` 在 namespace `WorkbenchArtifact.HostingAndOps` 中定义托管形态（`embeddedRoute`/`standaloneService`）、仓储落位（`baseSubdir`/`externalRepo`）、IT 运维账本（`ItOpsLedger`）与受保护 `CorePorts` 的有限模型，含 19 条定理（4 条核心 + 正控 + 反例），同样无 `sorry`/`axiom`。
 
@@ -90,6 +90,16 @@
 
 模型假设与前提：端口、摘要与提交为 Nat 抽象占位；账本纪律为有限列表谓词；运行态身份唯一由上游幂等派生器保证。
 
+## 同一输出和同一委托
+
+[Production.lean](WorkbenchArtifact/Production.lean) 是 `workbench.artifact-contract` 与 `workbench.acceptance-gates` 的补充模型 v1（2026-12-12）。当验收标准要求区分重新制作和授权复用时才采用。制品版本键 `pin` 由逻辑 ID、版次和摘要组成，位置变化不影响该键。
+
+1. `check_iff` 与 `commission_exact` 分别核对生产依据，以及它与原技术检查的合取。同一个成功执行须匹配实际输入、方案和输出，正面审核绑定该执行、原委托、标准和审核人。
+2. `fresh_acceptance_has_bound_producer` 对必须新制的委托推出本次执行。`approval_without_production_iff` 在本次未生产时要求允许复用、同输入同方案、明确批准复用那次执行、并按本次约定验收。
+3. `technical_pass_without_producer`、`output_and_review_insufficient`、`reviewed_wrong_run` 和 `explicit_reuse_example` 覆盖技术通过但无生产回执、相同输出、方案偷换和不同执行间挪用凭证。
+
+成功执行、复用许可和验收记录都来自外部可信快照。模型内审核记录直接携带原执行。实际系统用引用时，还需证明按引用能唯一解析同一执行、输入清单完整、方案为实际执行版本。该附加检查没有接入 Python 技术门，不推导发布许可。
+
 ## 边界
 
 - 模型没有真实存储、时钟、并发或文件系统，不证明 Python 实现。
@@ -105,4 +115,3 @@ lake build WorkbenchArtifact
 lake env lean <外部审计文件>   # 对五条核心定理逐一 #print axioms
 python3 tools/verify_lean.py   # 全仓验证（含公理白名单 propext/Classical.choice/Quot.sound）
 ```
-
