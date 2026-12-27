@@ -141,6 +141,50 @@
         "展开"
       ],
       "path": "PRIMITIVES.md#progressive-disclosure"
+    },
+    {
+      "id": "design.attention-hierarchy",
+      "title": "建立注意层级",
+      "kind": "action",
+      "summary": "在同屏必留元素中拉开主焦点、次要支撑与背景元信息的显著性梯度。",
+      "tags": [
+        "注意层级",
+        "视觉焦点",
+        "主次",
+        "显著性",
+        "扫描"
+      ],
+      "path": "PRIMITIVES.md#attention-hierarchy"
+    },
+    {
+      "id": "design.self-evident-signifiers",
+      "title": "显明操作意符与模式",
+      "kind": "action",
+      "summary": "通过控件自身意符与焦点内模式线索让可操作性和当下模式自明，减少外挂旁白。",
+      "tags": [
+        "意符",
+        "能指",
+        "模式",
+        "可操作性",
+        "自明",
+        "防呆"
+      ],
+      "path": "PRIMITIVES.md#self-evident-signifiers"
+    },
+    {
+      "id": "design.single-focus-scope",
+      "title": "限定单屏任务焦点",
+      "kind": "action",
+      "summary": "将多阶段或并行主任务隔离为单视口单焦点工作面，降低跨任务认知负担。",
+      "tags": [
+        "单点聚焦",
+        "分阶段",
+        "阶段隔离",
+        "认知负荷",
+        "任务容量",
+        "工作面"
+      ],
+      "path": "PRIMITIVES.md#single-focus-scope"
     }
   ]
 }

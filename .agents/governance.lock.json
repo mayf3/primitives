@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "distribution": "development-governance-v0",
+  "version": "2.0.0-rc.12",
+  "source_repository": "mayf3/agent-development-governance",
+  "source_commit": "83844d16a6250351b0f15bb68a8c82f5402b0453",
+  "distribution_manifest_sha256": "fb16985096c9850f85b328189c84e2c61bc8f205f6469b545a2abcf7d702afda",
+  "adoption": {
+    "mode": "vendored",
+    "status": "proposed",
+    "prepared_by": "yanfenma",
+    "prepared_at": "2026-12-27T14:41:17Z",
+    "accepted_by": null,
+    "accepted_at": null
+  },
+  "files": [
+    {
+      "path": ".agents/README.md",
+      "sha256": "cc102d613c20007927ebe7512a4073ee0753fdce55cfbda3d3d2be0ecd7e5f2a",
+      "size": 32027
+    },
+    {
+      "path": ".agents/protocol/SPEC_GOVERNANCE_V0.md",
+      "sha256": "4f6deb623ccd38336d1ae5313fcb1f1bbccd41c175e1474f390d643ed12ca41b",
+      "size": 930
+    },
+    {
+      "path": ".agents/protocol/SPEC_GOVERNANCE_V1.md",
+      "sha256": "28c2053118669468253e2b88a8de9bddf68caf2fca34e9b261e6c0b9f5110414",
+      "size": 15943
+    },
+    {
+      "path": ".agents/protocol/MODEL_CODE_CONFORMANCE_V1.md",
+      "sha256": "0086a7226a9e66ebbbc664ef555087e068ef8174f1d647e10f0689bf36f9f8b9",
+      "size": 37275
+    },
+    {
+      "path": ".agents/protocol/REPOSITORY_QUALITY_V1.md",
+      "sha256": "9efb5394bc97225cddd488ca137bc993e86f58db3aeb9ffe064f64514663b656",
+      "size": 15282
+    },
+    {
+      "path": ".agents/protocol/SPEC_FORMAT_V0.md",
+      "sha256": "027b7600e240d33602e3e75ece381e82d097fdf3d5aa6f907fe46ccfff249ec4",
+      "size": 13245
+    },
+    {
+      "path": ".agents/skills/spec-governance/SKILL.md",
+      "sha256": "a26f27a6f37a40984d8f80be0eea67bcf99d5055b96d840a3116a58e9603be4f",
+      "size": 2589
+    },
+    {
+      "path": ".agents/skills/spec-governance/modes/PREFLIGHT.md",
+      "sha256": "27b6dc86a750967c5aa6a493949a5191c4585c43031dcf2a585cebe09e3c1a93",
+      "size": 6867
+    },
+    {
+      "path": ".agents/skills/spec-governance/modes/AUTHOR.md",
+      "sha256": "317b28afb24b4dd657671215de705bf9f631842c38b1add60c7847ff4d986327",
+      "size": 2495
+    },
+    {
+      "path": ".agents/skills/spec-governance/modes/REVIEW.md",
+      "sha256": "86ba051fddad1e95be6f1e284e53030c4d8a178474c4ad22ec7a964648e4c191",
+      "size": 7433
+    },
+    {
+      "path": ".agents/skills/spec-governance/modes/COMPLIANCE.md",
+      "sha256": "1f26b23f69fef5a1fce219bbc10f23770b5e34a9c026bf05b5abea4bc934881d",
+      "size": 2626
+    },
+    {
+      "path": ".agents/tools/verify_governance.py",
+      "sha256": "1a4b8e3421ad6e3d07d0c11badbc103e9a7646a25015814241a3f29049515937",
+      "size": 7938
+    },
+    {
+      "path": ".agents/tools/repository_layout.py",
+      "sha256": "58b5da30549e7c3afa435a339105d8ae6398408a3fbdb5979661015240e46a63",
+      "size": 9480
+    },
+    {
+      "path": ".agents/tools/review_transfer.py",
+      "sha256": "4648e21a4fa16513b7126432124a9291e7d8791a96af94034e5c5c38d67d0868",
+      "size": 5728
+    },
+    {
+      "path": ".agents/tools/validate_spec_transition.py",
+      "sha256": "5be5fae2ab02b87d1fc138e5da21f91f973b512e2198bcf5149a4ae03331b53e",
+      "size": 18577
+    },
+    {
+      "path": ".agents/tools/validate_verification_evidence.py",
+      "sha256": "992099ce39b06747b860b81970bafeae8699cd670344bef7642a92ea3fb4a5c3",
+      "size": 6364
+    },
+    {
+      "path": ".agents/tools/validate_governance_route.py",
+      "sha256": "f7d78923b94d3593e48f229e19e8a549a592b07b8d820567e21c6691671787f5",
+      "size": 27448
+    },
+    {
+      "path": ".agents/tools/validate_conformance_record.py",
+      "sha256": "66f240b74e337eab199b7f841c069f0d995516388551bbcfda4f30430a361877",
+      "size": 24479
+    },
+    {
+      "path": ".agents/tools/compare_rule_evolution.py",
+      "sha256": "fec88f954a29359447e60080d6d5d8a0bf3d420a6ec36a04a09fbda2e6a28e39",
+      "size": 11017
+    },
+    {
+      "path": ".agents/schemas/distribution-manifest.schema.json",
+      "sha256": "9255c0772bf552b6118b664cd3e7a399b5ccbe6f7bedb711a9049f9716072041",
+      "size": 1113
+    },
+    {
+      "path": ".agents/schemas/spec-frontmatter.schema.json",
+      "sha256": "ba481245cb9a636423f6e6386807f408f81f546553e63fd248c75a3093ece74a",
+      "size": 3945
+    },
+    {
+      "path": ".agents/schemas/governance-lock.schema.json",
+      "sha256": "e21a9b535cfacc20b898e782dbe142c76078f73a76c1bcddae83ea50c0c478a3",
+      "size": 2812
+    },
+    {
+      "path": ".agents/schemas/governance-route.schema.json",
+      "sha256": "92fa23576d27f9ace1755169c5120f9f1f50a3547762cebc2c738877cba425b4",
+      "size": 18274
+    },
+    {
+      "path": ".agents/schemas/conformance-receipt.schema.json",
+      "sha256": "511e1c76582b371e4839bcb1e9416309085de0a40b312ce205a8bcad629e7a81",
+      "size": 6087
+    },
+    {
+      "path": ".agents/templates/SPEC_TEMPLATE.md",
+      "sha256": "fbc45e2996065f3ad9db266d7bf8fad6b0adc3866bbacc6a0e32df9104e5c1e2",
+      "size": 3343
+    },
+    {
+      "path": ".agents/templates/GOVERNANCE_ADOPTION_SPEC_TEMPLATE.md",
+      "sha256": "35061a5e35b5c15118f94d5f86e8805b5e45972c17cc6471729774184d613f09",
+      "size": 11707
+    },
+    {
+      "path": ".agents/templates/CHANGE_BRIEF_TEMPLATE.md",
+      "sha256": "da14901a5b3572950e9db32d9cb8bad60e9fb2a722574c650317f7d3ee606533",
+      "size": 9113
+    },
+    {
+      "path": ".agents/templates/EXEC_PLAN_TEMPLATE.md",
+      "sha256": "edb7252b7416b57a8abea5ce3022d56872e849b5437f1e302c155d8183196196",
+      "size": 1034
+    },
+    {
+      "path": ".agents/templates/EXECUTION_MANDATE_TEMPLATE.md",
+      "sha256": "dedeb24b0f7e53fa962693155a014da4777c8183cc16ff1e9cb138ff9fc62748",
+      "size": 1682
+    },
+    {
+      "path": ".agents/templates/CONTROLLED_RUNBOOK_TEMPLATE.md",
+      "sha256": "4e36d81de5233f834fc745b917111e08f67e132fbb2a78dcdeb82ec9701a9d9b",
+      "size": 1498
+    },
+    {
+      "path": ".agents/templates/REVIEW_RECORD_TEMPLATE.md",
+      "sha256": "d11fcb359020a442b690c5f66901562e9ff436d6455c0c1ed069521a9c48c616",
+      "size": 7850
+    },
+    {
+      "path": ".agents/templates/CONFORMANCE_RECORD_TEMPLATE.md",
+      "sha256": "37202a561494062f18132fc387c43458cf2db6309f122504be8ea563620046b3",
+      "size": 9476
+    },
+    {
+      "path": ".agents/templates/INVESTIGATION_RECORD_TEMPLATE.md",
+      "sha256": "e63e5081b1fb68720784bf6bc6bd35357901d8ed566743a7e1507b5a9c5ca28b",
+      "size": 1394
+    }
+  ]
+}

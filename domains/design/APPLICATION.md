@@ -75,9 +75,23 @@ NN/g 的 [A Link is a Promise](https://www.nngroup.com/articles/link-promise/)�
 
 实现检查覆盖一条样板及受影响回归后即可收口。需要真实读者判断的假设留给相应观察；Agent 操作通过、结构检查通过和真实用户理解保持区别。只有新证据说明当前方案仍有具体问题时，才扩展本轮修改范围。
 
+## 6. 感知延迟、动效预算与防抖动实施规范（0.4.0）
+
+<a id="interaction-craft"></a>
+本节落实 **0.4.0** 顶层约束二（频率门控与动效预算）、`#8` 时间阈值反馈与 `#11` 注意层级稳定性的可检查前端工艺参数。它们属于**实施层约束**，不改变原语编号与语义边界。
+
+| 检查维度 | 可检查实施规范 | 对应原语 / 约束 |
+|---|---|---|
+| **阈值匹配反馈** | `<100ms` 无加载指示；`0.1–1s` 保持流；`2–10s` 安静状态文案与实时计数；`>10s` 必须在固定槽位提供**确定性阶段进度条**（禁止转圈突变进度条）、真实阶段名与取消入口。指示器增加 `150–300ms` 展示延迟防闪烁。 | `#8` 让变化可见、`#9` 保留恢复路径 |
+| **动效频率门控** | 高频切换与键盘动作 `0ms`；禁用隐式 `transition: all`，仅允许合成属性 `transform` / `opacity`；状态过渡 `≤200ms`（`ease-out`）；按压态允许轻微 `scale(0.975)` 物理回弹；完整支持 `prefers-reduced-motion`。 | 顶层约束二 |
+| **排版稳定与光学对齐** | 时间码、百分比、计数等动态数字必须启用 `font-variant-numeric: tabular-nums`；禁止在 `:hover` / `.active` 切换 `font-weight` 引发水平位移；导航字号阶梯严格单调（品牌 > 主线 > 子项 > 分组标题 > 副标题/编号胶囊）；图标与文字锁合做视觉居中。 | `#11` 建立注意层级 |
+| **就地反馈与直接操控** | 动作结果优先在触发控件附近反馈（如就地 ✓），减少视线往返全局状态栏；连续操控（如时间轴/波形拖选）需成对提供精确数字输入回退；长按/拖拽禁用文本误选。 | `#7` 关系外化、`#8` 变化可见（组合候选） |
+
+参考依据（外部一线设计实践，作实施参数参照）：[NN/G Response Time Limits](https://www.nngroup.com/articles/response-times-3-important-limits/)、[Apple HIG Progress Indicators](https://developer.apple.com/design/human-interface-guidelines/progress-indicators)、[Emil Kowalski — You Don't Need Animations](https://emilkowal.ski/ui/you-dont-need-animations)、[Rauno Freiberg — Web Interface Guidelines](https://interfaces.rauno.me/)、[Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines)、[Linear UI Redesign Part II](https://linear.app/now/how-we-redesigned-the-linear-ui)。
+
 ## 来源与维护边界
 
-- 方法边界继承设计 0.2.0 的[版本评审](REVISIONS.md)、[原语卡片](PRIMITIVES.md)与[验证指南](VALIDATION.md)。本页将其落实为实施检查，不另立原语或改变旧调用语义。
+- 方法边界继承设计 0.2.0 的[版本评审](REVISIONS.md)、[原语卡片](PRIMITIVES.md)与[验证指南](VALIDATION.md)。0.4.0 补充实施层 §6，不新增原语编号或改变旧调用语义。
 - 上文两份 W3C 官方 Understanding 页面于 2026-11-13 打开核对相关条款与例外。它们是解释材料，具体符合要求仍以所选标准和实际验收范围为准。此次核对不把旧来源清单中的其他未核对条目自动升级。
 - Fiorella 与 Mayer 的 2021 年章节公开摘要、NN/g 上述文章于同日核对。此处只引用已可见的摘要和文章主张，没有宣称读过付费章节全文；它们支持局部设计判断，不证明本仓库的原语数量最小或任何站点已取得用户效果。
 - 合成案例用于说明检查方法，不能计入真实用户样本，也不能据此声称原语数量最少或设计效果已经成立。
